@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+data/_tmp_result.json
+dist/
+media/bookmarks/meshes/*.stl
+.venv/
+models-cache/
+reference/*.pdf
+cases/*/build/
+cases/*/__pycache__/
+.venv
+models-cache
+perf/

@@ -1,0 +1,650 @@
+{
+ "assets/wall-prints-195mm/CC_1_plaque_body.stl": {
+  "gz": "media/viewer/cc1-195-signed-body.lsm.gz",
+  "bytes": 379989,
+  "triangles_before": 103280,
+  "triangles_after": 59999,
+  "source_sha": "5425c0bb2fa66240",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_1_red_floor.stl": {
+  "gz": "media/viewer/cc1-195-signed-floor.lsm.gz",
+  "bytes": 391777,
+  "triangles_before": 103504,
+  "triangles_after": 59998,
+  "source_sha": "b0d087524e378b6d",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_2_plaque_body.stl": {
+  "gz": "media/viewer/cc2-195-signed-body.lsm.gz",
+  "bytes": 384716,
+  "triangles_before": 166596,
+  "triangles_after": 59997,
+  "source_sha": "f315cc21c4dc24fe",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_2_red_floor.stl": {
+  "gz": "media/viewer/cc2-195-signed-floor.lsm.gz",
+  "bytes": 399241,
+  "triangles_before": 167252,
+  "triangles_after": 59994,
+  "source_sha": "a1c5c7d6a6f0d8a4",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_3_plaque_body.stl": {
+  "gz": "media/viewer/cc3-195-signed-body.lsm.gz",
+  "bytes": 384917,
+  "triangles_before": 150978,
+  "triangles_after": 59997,
+  "source_sha": "e2bcd6068c6f5bd6",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_3_red_floor.stl": {
+  "gz": "media/viewer/cc3-195-signed-floor.lsm.gz",
+  "bytes": 398801,
+  "triangles_before": 151776,
+  "triangles_after": 59996,
+  "source_sha": "a66752e0781b6f52",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_4_plaque_body.stl": {
+  "gz": "media/viewer/cc4-195-signed-body.lsm.gz",
+  "bytes": 381700,
+  "triangles_before": 132874,
+  "triangles_after": 59985,
+  "source_sha": "d4fc804ba969e98f",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_4_red_floor.stl": {
+  "gz": "media/viewer/cc4-195-signed-floor.lsm.gz",
+  "bytes": 395495,
+  "triangles_before": 133580,
+  "triangles_after": 59970,
+  "source_sha": "fd1d18de353f2e5c",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_5_plaque_body.stl": {
+  "gz": "media/viewer/cc5-195-signed-body.lsm.gz",
+  "bytes": 387516,
+  "triangles_before": 190164,
+  "triangles_after": 59997,
+  "source_sha": "baedbe3135efe858",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_5_red_floor.stl": {
+  "gz": "media/viewer/cc5-195-signed-floor.lsm.gz",
+  "bytes": 396000,
+  "triangles_before": 192148,
+  "triangles_after": 59994,
+  "source_sha": "48989fc88e2c982c",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_6_plaque_body.stl": {
+  "gz": "media/viewer/cc6-195-signed-body.lsm.gz",
+  "bytes": 381841,
+  "triangles_before": 128320,
+  "triangles_after": 59999,
+  "source_sha": "5172441a0fecd09f",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_6_red_floor.stl": {
+  "gz": "media/viewer/cc6-195-signed-floor.lsm.gz",
+  "bytes": 395803,
+  "triangles_before": 128824,
+  "triangles_after": 59998,
+  "source_sha": "5e76af38456b7843",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_7_plaque_body.stl": {
+  "gz": "media/viewer/cc7-195-signed-body.lsm.gz",
+  "bytes": 383781,
+  "triangles_before": 133834,
+  "triangles_after": 59980,
+  "source_sha": "49800a5d3cb0aac8",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_7_red_floor.stl": {
+  "gz": "media/viewer/cc7-195-signed-floor.lsm.gz",
+  "bytes": 397724,
+  "triangles_before": 134644,
+  "triangles_after": 59960,
+  "source_sha": "a784fc0844d5c548",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_8_plaque_body.stl": {
+  "gz": "media/viewer/cc8-195-signed-body.lsm.gz",
+  "bytes": 385071,
+  "triangles_before": 156752,
+  "triangles_after": 59997,
+  "source_sha": "41302e43b43d7821",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_8_red_floor.stl": {
+  "gz": "media/viewer/cc8-195-signed-floor.lsm.gz",
+  "bytes": 397524,
+  "triangles_before": 158052,
+  "triangles_after": 59998,
+  "source_sha": "146125ef12d5360a",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_9_plaque_body.stl": {
+  "gz": "media/viewer/cc9-195-signed-body.lsm.gz",
+  "bytes": 382747,
+  "triangles_before": 115804,
+  "triangles_after": 59986,
+  "source_sha": "87f0b44135ba6cb1",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_9_red_floor.stl": {
+  "gz": "media/viewer/cc9-195-signed-floor.lsm.gz",
+  "bytes": 394662,
+  "triangles_before": 116588,
+  "triangles_after": 59974,
+  "source_sha": "8e47d1c8aa803db7",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_10_plaque_body.stl": {
+  "gz": "media/viewer/cc10-195-signed-body.lsm.gz",
+  "bytes": 383789,
+  "triangles_before": 135896,
+  "triangles_after": 59993,
+  "source_sha": "d3119381d902a578",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_10_red_floor.stl": {
+  "gz": "media/viewer/cc10-195-signed-floor.lsm.gz",
+  "bytes": 396597,
+  "triangles_before": 137132,
+  "triangles_after": 59988,
+  "source_sha": "4497e6bdd0dd9be6",
+  "max": 60000
+ },
+ "assets/signature-prototype/CC_11_plaque_body.stl": {
+  "gz": "media/viewer/cc11-195-signed-body.lsm.gz",
+  "bytes": 377881,
+  "triangles_before": 90658,
+  "triangles_after": 59999,
+  "source_sha": "236528db455a50cb",
+  "max": 60000
+ },
+ "assets/signature-prototype/CC_11_red_floor.stl": {
+  "gz": "media/viewer/cc11-195-signed-floor.lsm.gz",
+  "bytes": 387720,
+  "triangles_before": 90744,
+  "triangles_after": 59998,
+  "source_sha": "b5e2cfd58f993b38",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_12_plaque_body.stl": {
+  "gz": "media/viewer/cc12-195-signed-body.lsm.gz",
+  "bytes": 379475,
+  "triangles_before": 104376,
+  "triangles_after": 60000,
+  "source_sha": "207ab9bfe908564c",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_12_red_floor.stl": {
+  "gz": "media/viewer/cc12-195-signed-floor.lsm.gz",
+  "bytes": 390905,
+  "triangles_before": 104460,
+  "triangles_after": 60000,
+  "source_sha": "c1bfab0bff8bd980",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_13_plaque_body.stl": {
+  "gz": "media/viewer/cc13-195-signed-body.lsm.gz",
+  "bytes": 379245,
+  "triangles_before": 103868,
+  "triangles_after": 59999,
+  "source_sha": "ed529089aec18dcd",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_13_red_floor.stl": {
+  "gz": "media/viewer/cc13-195-orange-stars-floor.lsm.gz",
+  "bytes": 392328,
+  "triangles_before": 104064,
+  "triangles_after": 59998,
+  "source_sha": "0dd4e82c4c4a647f",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_13_3color_body.stl": {
+  "gz": "media/viewer/cc13-195-orange-stars-body.lsm.gz",
+  "bytes": 379686,
+  "triangles_before": 110124,
+  "triangles_after": 59999,
+  "source_sha": "1c7a0a6115641bc4",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_13_3color_orange_stars.stl": {
+  "gz": "media/viewer/cc13-195-orange-stars-stars.lsm.gz",
+  "bytes": 36177,
+  "triangles_before": 6188,
+  "triangles_after": 6188,
+  "source_sha": "e8364c16f0fbc936",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_13_moons_body.stl": {
+  "gz": "media/viewer/cc13-orange-moons-border-body.lsm.gz",
+  "bytes": 381063,
+  "triangles_before": 122428,
+  "triangles_after": 59999,
+  "source_sha": "6b52774968c879b4",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_13_moons_floor.stl": {
+  "gz": "media/viewer/cc13-orange-moons-border-floor.lsm.gz",
+  "bytes": 386776,
+  "triangles_before": 96240,
+  "triangles_after": 59990,
+  "source_sha": "b4e4decac7deeac6",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_13_moons_orange_stars.stl": {
+  "gz": "media/viewer/cc13-orange-moons-border-stars.lsm.gz",
+  "bytes": 155590,
+  "triangles_before": 26860,
+  "triangles_after": 26852,
+  "source_sha": "05accb12912f257e",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_14_plaque_body.stl": {
+  "gz": "media/viewer/cc14-195-signed-body.lsm.gz",
+  "bytes": 381935,
+  "triangles_before": 114128,
+  "triangles_after": 59999,
+  "source_sha": "5260d482800b8e5f",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_14_red_floor.stl": {
+  "gz": "media/viewer/cc14-195-signed-floor.lsm.gz",
+  "bytes": 394295,
+  "triangles_before": 114272,
+  "triangles_after": 59998,
+  "source_sha": "63432460164bde0b",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_15_plaque_body.stl": {
+  "gz": "media/viewer/cc15-195-signed-body.lsm.gz",
+  "bytes": 383874,
+  "triangles_before": 134116,
+  "triangles_after": 59998,
+  "source_sha": "69e3529e4e940c49",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_15_red_floor.stl": {
+  "gz": "media/viewer/cc15-195-signed-floor.lsm.gz",
+  "bytes": 398521,
+  "triangles_before": 134324,
+  "triangles_after": 59998,
+  "source_sha": "dc51b758d3fe0912",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_16_plaque_body.stl": {
+  "gz": "media/viewer/cc16-195-signed-body.lsm.gz",
+  "bytes": 383397,
+  "triangles_before": 127500,
+  "triangles_after": 59994,
+  "source_sha": "0e3f45a2671f402f",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_16_red_floor.stl": {
+  "gz": "media/viewer/cc16-195-signed-floor.lsm.gz",
+  "bytes": 397471,
+  "triangles_before": 127716,
+  "triangles_after": 59988,
+  "source_sha": "2c39e7e41367e607",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_17_plaque_body.stl": {
+  "gz": "media/viewer/cc17-195-signed-body.lsm.gz",
+  "bytes": 383981,
+  "triangles_before": 119776,
+  "triangles_after": 60000,
+  "source_sha": "3f8e13a081730398",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_17_red_floor.stl": {
+  "gz": "media/viewer/cc17-195-signed-floor.lsm.gz",
+  "bytes": 396920,
+  "triangles_before": 119868,
+  "triangles_after": 60000,
+  "source_sha": "5e396f3814d1de00",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_18_plaque_body.stl": {
+  "gz": "media/viewer/cc18-195-signed-body.lsm.gz",
+  "bytes": 383083,
+  "triangles_before": 117240,
+  "triangles_after": 59991,
+  "source_sha": "c573c19db9ad864a",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_18_red_floor.stl": {
+  "gz": "media/viewer/cc18-195-signed-floor.lsm.gz",
+  "bytes": 396210,
+  "triangles_before": 117712,
+  "triangles_after": 59982,
+  "source_sha": "e316937b6ad1ccc1",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_19_plaque_body.stl": {
+  "gz": "media/viewer/cc19-195-signed-body.lsm.gz",
+  "bytes": 383320,
+  "triangles_before": 116030,
+  "triangles_after": 60000,
+  "source_sha": "6bafcbc05cfde36b",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_19_red_floor.stl": {
+  "gz": "media/viewer/cc19-195-signed-floor.lsm.gz",
+  "bytes": 396444,
+  "triangles_before": 116232,
+  "triangles_after": 60000,
+  "source_sha": "1267a7114f74043d",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_20_plaque_body.stl": {
+  "gz": "media/viewer/cc20-195-signed-body.lsm.gz",
+  "bytes": 386080,
+  "triangles_before": 145516,
+  "triangles_after": 59998,
+  "source_sha": "126874269c2fb121",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_20_red_floor.stl": {
+  "gz": "media/viewer/cc20-195-signed-floor.lsm.gz",
+  "bytes": 400264,
+  "triangles_before": 146060,
+  "triangles_after": 60000,
+  "source_sha": "83fa308ff4d10dff",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_21_plaque_body.stl": {
+  "gz": "media/viewer/cc21-195-signed-body.lsm.gz",
+  "bytes": 375973,
+  "triangles_before": 86652,
+  "triangles_after": 59999,
+  "source_sha": "124604bfbba0744f",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_21_red_floor.stl": {
+  "gz": "media/viewer/cc21-195-signed-floor.lsm.gz",
+  "bytes": 384819,
+  "triangles_before": 86928,
+  "triangles_after": 60000,
+  "source_sha": "ac987e03bc415541",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_22_plaque_body.stl": {
+  "gz": "media/viewer/cc22-195-signed-body.lsm.gz",
+  "bytes": 372551,
+  "triangles_before": 76640,
+  "triangles_after": 59999,
+  "source_sha": "a6164b0cb117d27b",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_22_red_floor.stl": {
+  "gz": "media/viewer/cc22-195-signed-floor.lsm.gz",
+  "bytes": 376805,
+  "triangles_before": 76840,
+  "triangles_after": 59998,
+  "source_sha": "d9b9c028fbeddf2b",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_23_plaque_body.stl": {
+  "gz": "media/viewer/cc23-195-signed-body.lsm.gz",
+  "bytes": 378003,
+  "triangles_before": 93766,
+  "triangles_after": 59999,
+  "source_sha": "bfea947d2c81acee",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_23_red_floor.stl": {
+  "gz": "media/viewer/cc23-195-signed-floor.lsm.gz",
+  "bytes": 386128,
+  "triangles_before": 93964,
+  "triangles_after": 60000,
+  "source_sha": "b0141ec79f879aaf",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_24_plaque_body.stl": {
+  "gz": "media/viewer/cc24-195-signed-body.lsm.gz",
+  "bytes": 380436,
+  "triangles_before": 102068,
+  "triangles_after": 59997,
+  "source_sha": "6492b7086c36c839",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_24_red_floor.stl": {
+  "gz": "media/viewer/cc24-195-signed-floor.lsm.gz",
+  "bytes": 393083,
+  "triangles_before": 102264,
+  "triangles_after": 59994,
+  "source_sha": "d035f979cf380795",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_25_plaque_body.stl": {
+  "gz": "media/viewer/cc25-195-signed-body.lsm.gz",
+  "bytes": 382147,
+  "triangles_before": 102986,
+  "triangles_after": 59998,
+  "source_sha": "b2df1063098c0fe6",
+  "max": 60000
+ },
+ "assets/wall-prints-195mm/CC_25_red_floor.stl": {
+  "gz": "media/viewer/cc25-195-signed-floor.lsm.gz",
+  "bytes": 394446,
+  "triangles_before": 103256,
+  "triangles_after": 59996,
+  "source_sha": "000bb1df6563d6ee",
+  "max": 60000
+ },
+ "assets/print-prototypes/Shelf_stand_4mm_slot.stl": {
+  "gz": "media/viewer/stand.lsm.gz",
+  "bytes": 192,
+  "triangles_before": 28,
+  "triangles_after": 28,
+  "source_sha": "5ec68503b23f9c60",
+  "max": 60000
+ },
+ "cases/iphone-14-pro-max/build/IH1_fibonacci_frame.stl": {
+  "gz": "media/viewer/ih1-frame.lsm.gz",
+  "bytes": 65399,
+  "triangles_before": 11110,
+  "triangles_after": 11110,
+  "source_sha": "ffe11cfe2981343f",
+  "max": 60000
+ },
+ "cases/iphone-14-pro-max/build/IH1_fibonacci_plate_assembled.stl": {
+  "gz": "media/viewer/ih1-fibonacci-plate.lsm.gz",
+  "bytes": 403954,
+  "triangles_before": 285482,
+  "triangles_after": 60000,
+  "source_sha": "e31e1033fa4deedd",
+  "max": 60000
+ },
+ "cases/iphone-14-pro-max/build/IH1_labyrinth_plate_assembled.stl": {
+  "gz": "media/viewer/ih1-labyrinth-plate.lsm.gz",
+  "bytes": 396334,
+  "triangles_before": 283904,
+  "triangles_after": 60000,
+  "source_sha": "5deb0b4697f77496",
+  "max": 60000
+ },
+ "cases/iphone-14-pro-max/build/IH1_scarab_plate_assembled.stl": {
+  "gz": "media/viewer/ih1-scarab-plate.lsm.gz",
+  "bytes": 403611,
+  "triangles_before": 285112,
+  "triangles_after": 60000,
+  "source_sha": "96147186284aff99",
+  "max": 60000
+ },
+ "media/bookmarks/meshes/ichigo-e2.stl": {
+  "gz": "media/viewer/bookmark-ichigo-base.lsm.gz",
+  "bytes": 16186,
+  "triangles_before": 3048,
+  "triangles_after": 3048,
+  "source_sha": "8f66dd4d07e41272",
+  "max": 60000
+ },
+ "media/bookmarks/meshes/ichigo-e1.stl": {
+  "gz": "media/viewer/bookmark-ichigo-art.lsm.gz",
+  "bytes": 339279,
+  "triangles_before": 60796,
+  "triangles_after": 59932,
+  "source_sha": "4b7bcafd90856523",
+  "max": 60000
+ },
+ "media/bookmarks/meshes/hollow-e1.stl": {
+  "gz": "media/viewer/bookmark-hollow-base.lsm.gz",
+  "bytes": 226873,
+  "triangles_before": 28741,
+  "triangles_after": 28741,
+  "source_sha": "d85f9aa1de46c1c3",
+  "max": 60000
+ },
+ "media/bookmarks/meshes/hollow-e2.stl": {
+  "gz": "media/viewer/bookmark-hollow-art.lsm.gz",
+  "bytes": 386586,
+  "triangles_before": 76845,
+  "triangles_after": 60000,
+  "source_sha": "5840ac05b729c82f",
+  "max": 60000
+ },
+ "media/bookmarks/meshes/byakuya-e2.stl": {
+  "gz": "media/viewer/bookmark-byakuya-base.lsm.gz",
+  "bytes": 181317,
+  "triangles_before": 23387,
+  "triangles_after": 23387,
+  "source_sha": "9b9fe28e9a084a40",
+  "max": 60000
+ },
+ "media/bookmarks/meshes/byakuya-e1.stl": {
+  "gz": "media/viewer/bookmark-byakuya-art.lsm.gz",
+  "bytes": 375018,
+  "triangles_before": 60513,
+  "triangles_after": 60000,
+  "source_sha": "2197b85c58529ace",
+  "max": 60000
+ },
+ "anime-art/signed-six/CC_1_plaque_body.stl": {
+  "gz": "media/viewer/zoro-three-swords-1.lsm.gz",
+  "bytes": 371927,
+  "triangles_before": 79866,
+  "triangles_after": 60000,
+  "source_sha": "b9906ea1ee722a7d",
+  "max": 60000
+ },
+ "anime-art/signed-six/CC_1_red_floor.stl": {
+  "gz": "media/viewer/zoro-three-swords-2.lsm.gz",
+  "bytes": 385273,
+  "triangles_before": 79948,
+  "triangles_after": 60000,
+  "source_sha": "b302a392b9760655",
+  "max": 60000
+ },
+ "anime-art/signed-six/CC_2_plaque_body.stl": {
+  "gz": "media/viewer/zoro-battle-stance-1.lsm.gz",
+  "bytes": 372686,
+  "triangles_before": 83872,
+  "triangles_after": 60000,
+  "source_sha": "78f8a72b2607384b",
+  "max": 60000
+ },
+ "anime-art/signed-six/CC_2_red_floor.stl": {
+  "gz": "media/viewer/zoro-battle-stance-2.lsm.gz",
+  "bytes": 384810,
+  "triangles_before": 84092,
+  "triangles_after": 60000,
+  "source_sha": "4f6a6f03254e8e55",
+  "max": 60000
+ },
+ "anime-art/signed-six/CC_3_plaque_body.stl": {
+  "gz": "media/viewer/zoro-swordsman-1.lsm.gz",
+  "bytes": 326515,
+  "triangles_before": 55082,
+  "triangles_after": 55082,
+  "source_sha": "fd263f27c364cad5",
+  "max": 60000
+ },
+ "anime-art/signed-six/CC_3_red_floor.stl": {
+  "gz": "media/viewer/zoro-swordsman-2.lsm.gz",
+  "bytes": 343052,
+  "triangles_before": 55256,
+  "triangles_after": 55256,
+  "source_sha": "fb07d13ed9b43f45",
+  "max": 60000
+ },
+ "anime-art/signed-six/CC_4_plaque_body.stl": {
+  "gz": "media/viewer/shenron-dragon-ball-1.lsm.gz",
+  "bytes": 383061,
+  "triangles_before": 109178,
+  "triangles_after": 60000,
+  "source_sha": "11595922beb7f2a1",
+  "max": 60000
+ },
+ "anime-art/signed-six/CC_4_red_floor.stl": {
+  "gz": "media/viewer/shenron-dragon-ball-2.lsm.gz",
+  "bytes": 395556,
+  "triangles_before": 109252,
+  "triangles_after": 60000,
+  "source_sha": "bf6a9f5a94bf8882",
+  "max": 60000
+ },
+ "anime-art/signed-six/CC_5_plaque_body.stl": {
+  "gz": "media/viewer/shenron-dragon-portrait-1.lsm.gz",
+  "bytes": 381689,
+  "triangles_before": 103368,
+  "triangles_after": 60000,
+  "source_sha": "e6c2a47e5e5cd1fc",
+  "max": 60000
+ },
+ "anime-art/signed-six/CC_5_red_floor.stl": {
+  "gz": "media/viewer/shenron-dragon-portrait-2.lsm.gz",
+  "bytes": 394259,
+  "triangles_before": 103468,
+  "triangles_after": 60000,
+  "source_sha": "9ec8f138a5f0c24b",
+  "max": 60000
+ },
+ "anime-art/shenron-signed-custom-frame/part-1.stl": {
+  "gz": "media/viewer/shenron-dragon-balls-1.lsm.gz",
+  "bytes": 386592,
+  "triangles_before": 141308,
+  "triangles_after": 59998,
+  "source_sha": "b524ac501cdaffa8",
+  "max": 60000
+ },
+ "anime-art/shenron-signed-custom-frame/part-2.stl": {
+  "gz": "media/viewer/shenron-dragon-balls-2.lsm.gz",
+  "bytes": 107971,
+  "triangles_before": 18022,
+  "triangles_after": 18019,
+  "source_sha": "8693ad4deb969751",
+  "max": 60000
+ },
+ "anime-art/shenron-signed-custom-frame/part-3.stl": {
+  "gz": "media/viewer/shenron-dragon-balls-3.lsm.gz",
+  "bytes": 363154,
+  "triangles_before": 117308,
+  "triangles_after": 60000,
+  "source_sha": "e51b020ac1ea6422",
+  "max": 60000
+ },
+ "anime-art/shenron-signed-custom-frame/part-4.stl": {
+  "gz": "media/viewer/shenron-dragon-balls-4.lsm.gz",
+  "bytes": 62983,
+  "triangles_before": 10600,
+  "triangles_after": 10600,
+  "source_sha": "fef19dbb417f7a02",
+  "max": 60000
+ },
+ "anime-art/shenron-signed-custom-frame/part-5.stl": {
+  "gz": "media/viewer/shenron-dragon-balls-5.lsm.gz",
+  "bytes": 7317,
+  "triangles_before": 1280,
+  "triangles_after": 1280,
+  "source_sha": "ce294b71fb38b6ab",
+  "max": 60000
+ }
+}

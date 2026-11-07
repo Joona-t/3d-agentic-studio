@@ -1,0 +1,445 @@
+{
+ "method": "Concept-to-print fidelity score: how much of a concept's visible structure survives in the printable version.\n\nMethod (a proxy, not a perceptual truth):\n  1. Find the object in each image (pixels that differ from the image's border colour), crop to its bounding box and\n     resize both to the same frame, so position and scale match.\n  2. Edge map = top 12 % of Sobel gradient magnitude inside the object (lighting-independent shape outlines).\n  3. Precision = share of print edges within TOL px of a concept edge; recall = share of concept edges within TOL px\n     of a print edge; score = F1 (0..1).\nControls: every pair is also scored against a *mismatched* concept (another design of the same kind). A useful metric\nmust score matched pairs clearly above mismatched ones; the report states whether it does.",
+ "tolerance_px": 4,
+ "edge_percentile": 88,
+ "summary": {
+  "phone": {
+   "n": 3,
+   "mean_f1": 0.471,
+   "mean_mismatched_f1": 0.43,
+   "matched_beats_control": "2/3"
+  },
+  "phone-anime": {
+   "n": 10,
+   "mean_f1": 0.483,
+   "mean_mismatched_f1": 0.477,
+   "matched_beats_control": "5/10"
+  },
+  "plaque": {
+   "n": 25,
+   "mean_f1": 0.041,
+   "mean_mismatched_f1": 0.038,
+   "matched_beats_control": "8/25"
+  }
+ },
+ "rows": [
+  {
+   "kind": "phone",
+   "name": "Neon Labyrinth",
+   "concept": "media/phone/neon-green-10/15-neon-labyrinth.jpg",
+   "print": "media/phone/selected/Neon_Labyrinth_actual_mesh.jpg",
+   "f1": 0.477,
+   "precision": 0.479,
+   "recall": 0.476,
+   "mismatched_control_f1": 0.448,
+   "control_concept": "media/phone/neon-green-10/12-cyber-scarab.jpg"
+  },
+  {
+   "kind": "phone",
+   "name": "Cyber Scarab",
+   "concept": "media/phone/neon-green-10/12-cyber-scarab.jpg",
+   "print": "media/phone/selected/Cyber_Scarab_actual_mesh.jpg",
+   "f1": 0.469,
+   "precision": 0.476,
+   "recall": 0.462,
+   "mismatched_control_f1": 0.351,
+   "control_concept": "media/phone/neon-green-10/18-fibonacci-bloom.jpg"
+  },
+  {
+   "kind": "phone",
+   "name": "Fibonacci Blossom",
+   "concept": "media/phone/neon-green-10/18-fibonacci-bloom.jpg",
+   "print": "media/phone/selected/Fibonacci_Blossom_actual_mesh.jpg",
+   "f1": 0.466,
+   "precision": 0.465,
+   "recall": 0.467,
+   "mismatched_control_f1": 0.492,
+   "control_concept": "media/phone/neon-green-10/15-neon-labyrinth.jpg"
+  },
+  {
+   "kind": "phone-anime",
+   "name": "Neliel",
+   "concept": "media/phone/anime-neon-10/01-neliel.jpg",
+   "print": "media/phone/anime-v6/01_Neliel_V6_Engraved_actual_mesh.jpg",
+   "f1": 0.463,
+   "precision": 0.483,
+   "recall": 0.446,
+   "mismatched_control_f1": 0.489,
+   "control_concept": "media/phone/anime-neon-10/05-midoriya.jpg"
+  },
+  {
+   "kind": "phone-anime",
+   "name": "Tatsumaki",
+   "concept": "media/phone/anime-neon-10/02-tatsumaki.jpg",
+   "print": "media/phone/anime-v6/02_Tatsumaki_V6_Engraved_actual_mesh.jpg",
+   "f1": 0.527,
+   "precision": 0.52,
+   "recall": 0.534,
+   "mismatched_control_f1": 0.482,
+   "control_concept": "media/phone/anime-neon-10/06-piccolo.jpg"
+  },
+  {
+   "kind": "phone-anime",
+   "name": "C.C.",
+   "concept": "media/phone/anime-neon-10/03-cc.jpg",
+   "print": "media/phone/anime-v6/03_Cc_V6_Engraved_actual_mesh.jpg",
+   "f1": 0.458,
+   "precision": 0.467,
+   "recall": 0.449,
+   "mismatched_control_f1": 0.465,
+   "control_concept": "media/phone/anime-neon-10/07-spike.jpg"
+  },
+  {
+   "kind": "phone-anime",
+   "name": "Zoro",
+   "concept": "media/phone/anime-neon-10/04-zoro.jpg",
+   "print": "media/phone/anime-v6/04_Zoro_V6_Engraved_actual_mesh.jpg",
+   "f1": 0.552,
+   "precision": 0.542,
+   "recall": 0.562,
+   "mismatched_control_f1": 0.525,
+   "control_concept": "media/phone/anime-neon-10/08-senku.jpg"
+  },
+  {
+   "kind": "phone-anime",
+   "name": "Midoriya",
+   "concept": "media/phone/anime-neon-10/05-midoriya.jpg",
+   "print": "media/phone/anime-v6/05_Midoriya_V6_Engraved_actual_mesh.jpg",
+   "f1": 0.511,
+   "precision": 0.484,
+   "recall": 0.54,
+   "mismatched_control_f1": 0.392,
+   "control_concept": "media/phone/anime-neon-10/09-cell.jpg"
+  },
+  {
+   "kind": "phone-anime",
+   "name": "Piccolo",
+   "concept": "media/phone/anime-neon-10/06-piccolo.jpg",
+   "print": "media/phone/anime-v6/06_Piccolo_V6_Engraved_actual_mesh.jpg",
+   "f1": 0.494,
+   "precision": 0.471,
+   "recall": 0.52,
+   "mismatched_control_f1": 0.475,
+   "control_concept": "media/phone/anime-neon-10/10-eva.jpg"
+  },
+  {
+   "kind": "phone-anime",
+   "name": "Spike",
+   "concept": "media/phone/anime-neon-10/07-spike.jpg",
+   "print": "media/phone/anime-v6/07_Spike_V6_Engraved_actual_mesh.jpg",
+   "f1": 0.451,
+   "precision": 0.448,
+   "recall": 0.453,
+   "mismatched_control_f1": 0.445,
+   "control_concept": "media/phone/anime-neon-10/01-neliel.jpg"
+  },
+  {
+   "kind": "phone-anime",
+   "name": "Senku",
+   "concept": "media/phone/anime-neon-10/08-senku.jpg",
+   "print": "media/phone/anime-v6/08_Senku_V6_Engraved_actual_mesh.jpg",
+   "f1": 0.538,
+   "precision": 0.524,
+   "recall": 0.552,
+   "mismatched_control_f1": 0.557,
+   "control_concept": "media/phone/anime-neon-10/02-tatsumaki.jpg"
+  },
+  {
+   "kind": "phone-anime",
+   "name": "Cell",
+   "concept": "media/phone/anime-neon-10/09-cell.jpg",
+   "print": "media/phone/anime-v6/09_Cell_V6_Engraved_actual_mesh.jpg",
+   "f1": 0.405,
+   "precision": 0.342,
+   "recall": 0.497,
+   "mismatched_control_f1": 0.472,
+   "control_concept": "media/phone/anime-neon-10/03-cc.jpg"
+  },
+  {
+   "kind": "phone-anime",
+   "name": "EVA-01",
+   "concept": "media/phone/anime-neon-10/10-eva.jpg",
+   "print": "media/phone/anime-v6/10_Eva_V6_Engraved_actual_mesh.jpg",
+   "f1": 0.43,
+   "precision": 0.437,
+   "recall": 0.425,
+   "mismatched_control_f1": 0.473,
+   "control_concept": "media/phone/anime-neon-10/04-zoro.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 1",
+   "concept": "media/concepts/cc1.jpg",
+   "print": "media/thumbs/cc1.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.006,
+   "control_concept": "media/concepts/cc15.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 2",
+   "concept": "media/concepts/cc2.jpg",
+   "print": "media/thumbs/cc2.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc16.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 3",
+   "concept": "media/concepts/cc3.jpg",
+   "print": "media/thumbs/cc3.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc17.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 4",
+   "concept": "media/concepts/cc4.jpg",
+   "print": "media/thumbs/cc4.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc18.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 5",
+   "concept": "media/concepts/cc5.jpg",
+   "print": "media/thumbs/cc5.jpg",
+   "f1": 0.156,
+   "precision": 0.146,
+   "recall": 0.166,
+   "mismatched_control_f1": 0.078,
+   "control_concept": "media/concepts/cc19.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 6",
+   "concept": "media/concepts/cc6.jpg",
+   "print": "media/thumbs/cc6.jpg",
+   "f1": 0.002,
+   "precision": 0.15,
+   "recall": 0.001,
+   "mismatched_control_f1": 0.006,
+   "control_concept": "media/concepts/cc20.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 7",
+   "concept": "media/concepts/cc7.jpg",
+   "print": "media/thumbs/cc7.jpg",
+   "f1": 0.009,
+   "precision": 0.846,
+   "recall": 0.004,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc21.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 8",
+   "concept": "media/concepts/cc8.jpg",
+   "print": "media/thumbs/cc8.jpg",
+   "f1": 0.003,
+   "precision": 1.0,
+   "recall": 0.002,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc22.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 9",
+   "concept": "media/concepts/cc9.jpg",
+   "print": "media/thumbs/cc9.jpg",
+   "f1": 0.115,
+   "precision": 0.45,
+   "recall": 0.066,
+   "mismatched_control_f1": 0.07,
+   "control_concept": "media/concepts/cc23.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 10",
+   "concept": "media/concepts/cc10.jpg",
+   "print": "media/thumbs/cc10.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc24.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 11",
+   "concept": "media/concepts/cc11.jpg",
+   "print": "media/thumbs/cc11.jpg",
+   "f1": 0.059,
+   "precision": 0.069,
+   "recall": 0.051,
+   "mismatched_control_f1": 0.055,
+   "control_concept": "media/concepts/cc25.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 12",
+   "concept": "media/concepts/cc12.jpg",
+   "print": "media/thumbs/cc12.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc1.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 13",
+   "concept": "media/concepts/cc13.jpg",
+   "print": "media/thumbs/cc13.jpg",
+   "f1": 0.212,
+   "precision": 0.165,
+   "recall": 0.298,
+   "mismatched_control_f1": 0.136,
+   "control_concept": "media/concepts/cc2.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 14",
+   "concept": "media/concepts/cc14.jpg",
+   "print": "media/thumbs/cc14.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc3.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 15",
+   "concept": "media/concepts/cc15.jpg",
+   "print": "media/thumbs/cc15.jpg",
+   "f1": 0.091,
+   "precision": 0.127,
+   "recall": 0.07,
+   "mismatched_control_f1": 0.137,
+   "control_concept": "media/concepts/cc4.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 16",
+   "concept": "media/concepts/cc16.jpg",
+   "print": "media/thumbs/cc16.jpg",
+   "f1": 0.017,
+   "precision": 0.188,
+   "recall": 0.009,
+   "mismatched_control_f1": 0.023,
+   "control_concept": "media/concepts/cc5.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 17",
+   "concept": "media/concepts/cc17.jpg",
+   "print": "media/thumbs/cc17.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc6.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 18",
+   "concept": "media/concepts/cc18.jpg",
+   "print": "media/thumbs/cc18.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc7.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 19",
+   "concept": "media/concepts/cc19.jpg",
+   "print": "media/thumbs/cc19.jpg",
+   "f1": 0.039,
+   "precision": 0.052,
+   "recall": 0.032,
+   "mismatched_control_f1": 0.112,
+   "control_concept": "media/concepts/cc8.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 20",
+   "concept": "media/concepts/cc20.jpg",
+   "print": "media/thumbs/cc20.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc9.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 21",
+   "concept": "media/concepts/cc21.jpg",
+   "print": "media/thumbs/cc21.jpg",
+   "f1": 0.319,
+   "precision": 0.292,
+   "recall": 0.351,
+   "mismatched_control_f1": 0.24,
+   "control_concept": "media/concepts/cc10.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 22",
+   "concept": "media/concepts/cc22.jpg",
+   "print": "media/thumbs/cc22.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.083,
+   "control_concept": "media/concepts/cc11.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 23",
+   "concept": "media/concepts/cc23.jpg",
+   "print": "media/thumbs/cc23.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc12.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 24",
+   "concept": "media/concepts/cc24.jpg",
+   "print": "media/thumbs/cc24.jpg",
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc13.jpg"
+  },
+  {
+   "kind": "plaque",
+   "name": "Concept 25",
+   "concept": "media/concepts/cc25.jpg",
+   "print": "media/thumbs/cc25.jpg",
+   "f1": 0.008,
+   "precision": 1.0,
+   "recall": 0.004,
+   "mismatched_control_f1": 0.0,
+   "control_concept": "media/concepts/cc14.jpg"
+  }
+ ]
+}

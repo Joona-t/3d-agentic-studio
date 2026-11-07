@@ -1,0 +1,12 @@
+# Build tools for 3D Agentic Studio (python3 -m venv .venv && .venv/bin/pip install -r requirements.txt)
+# Site build: catalog, pages, media, viewer meshes
+numpy
+Pillow
+trimesh
+fast-simplification      # quadric decimation for the viewer meshes (scripts/viewer_meshes.py)
+# Phone-case geometry (cases/iphone-14-pro-max/build_all.sh) and plaque builds
+manifold3d
+shapely
+scipy
+scikit-image
+# scripts/fidelity.py (concept-vs-render LPIPS) also needs: torch torchvision lpips  (large; install only when used)

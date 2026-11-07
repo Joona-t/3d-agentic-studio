@@ -1,0 +1,20 @@
+{
+ "name": "IH1_Cyber_Scarab_plate",
+ "file": "exports/IH1_Cyber_Scarab_plate_A1_TPU.3mf",
+ "sha256": "8f3b4f9c492b86a21e44dfae89e6f85086b0441d07ab72ae772dfa6cd14e4a7d",
+ "slicer": "BambuStudio CLI --slice 0",
+ "return_code": 0,
+ "error": "Success.",
+ "warning": "",
+ "hours": 1.32,
+ "grams": 13.54,
+ "support_toolpaths": false,
+ "printer": "Bambu Lab A1",
+ "filament": [
+  "Bambu TPU for AMS @BBL A1"
+ ],
+ "layer_height": "0.16",
+ "supports_enabled": "0",
+ "physical_print": "not printed",
+ "ok": true
+}

@@ -1,0 +1,4 @@
+{
+ "_how_to": "Joona's ratings: 1 = nothing like the concept, 5 = matches it. Plaques rated 3 or lower get their stencil redrawn. Paste the output of \"Copy my ratings\" on the plaques page here, then run python3 scripts/build_catalog.py.",
+ "ratings": []
+}

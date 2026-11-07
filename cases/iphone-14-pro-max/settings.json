@@ -1,0 +1,5 @@
+{
+ "fibonacci": {"title": "Fibonacci Blossom", "concept": "neon-green-10/18-fibonacci-bloom.png", "depth": 1.2, "base_mm": 15, "eq": 0.6, "sharp": 1.5, "crease": 0.5},
+ "labyrinth": {"title": "Neon Labyrinth", "concept": "neon-green-10/15-neon-labyrinth.png", "depth": 1.2, "base_mm": 15, "eq": 0.5, "sharp": 2.0, "crease": 0.8},
+ "scarab": {"title": "Cyber Scarab", "concept": "neon-green-10/12-cyber-scarab.png", "depth": 1.2, "base_mm": 15, "eq": 0.5, "sharp": 2.0, "crease": 0.8}
+}

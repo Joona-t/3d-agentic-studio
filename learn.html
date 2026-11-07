@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-v="e475ac82313b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Learn · 3D Agentic Studio</title>
+<meta name="description" content="How a picture becomes a 3D print, in plain words, with real examples of what went wrong and answers to beginner questions.">
+<meta name="color-scheme" content="light">
+
+<meta property="og:title" content="Learn · 3D Agentic Studio">
+<meta property="og:description" content="How a picture becomes a 3D print, in plain words, with real examples of what went wrong and answers to beginner questions.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preload" href="fonts/GowunDodum-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/BlackHanSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* Self-hosted Google Fonts subsets (SIL Open Font License). Korean glyphs fall back to system fonts. */
+@font-face { font-family: 'Black Han Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/BlackHanSans-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Gaegu'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/Gaegu-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Gaegu'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/Gaegu-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Gowun Dodum'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/GowunDodum-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
+<link rel="stylesheet" href="css/studio.css?v=d5bb6788">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="3D Agentic Studio, home"><span class="mark" aria-hidden="true">✦</span><span>3D Agentic Studio</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="learn.html" aria-current="page">Learn</a><a href="make.html">Make your own</a><a href="projects.html">Projects</a><a href="resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero hero-sm"><div class="wrap wrap-single"><div>
+<p class="eyebrow">Learn the basics</p><h1>How a picture becomes a print</h1><p class="lead">You don't need to know 3D printing or CAD to follow this. Here is the whole path in plain words, what the agent does and what you do, the real mistakes along the way, and the questions beginners ask.</p>
+</div></div></section><section class="block" id="path" aria-labelledby="path-h"><div class="wrap">
+<p class="eyebrow">The path</p><h2 id="path-h">Six steps</h2>
+<ol class="steps-plain">
+<li><h3>Idea or picture</h3><p>Start with an image. On this site many concepts were first drawn by an AI image generator; they are pictures of an idea, not files you can print.</p></li>
+<li><h3>Printable drawing</h3><p>The picture is redrawn as clean shapes: black lines on white, like a stencil. Lines must be thicker than the printer's nozzle (0.4 mm here), so detail gets simplified.</p></li>
+<li><h3>3D shape</h3><p>A small program turns the drawing into a 3D model: a flat plate with the lines carved in or raised up, maybe in two colours.</p></li>
+<li><h3>Slicer check</h3><p>The slicer (here Bambu Studio) cuts the model into layers, plans the printer's path, and estimates time and plastic. A clean slice means the printer <em>can</em> make it, not that it will look right.</p></li>
+<li><h3>Print a test</h3><p>Print something small first: one bookmark, a detail sample, a test frame. Look closely at fine lines and how parts fit.</p></li>
+<li><h3>Fix and repeat</h3><p>Change one thing and print again. The phone cases on this site went through six versions after the first one didn't fit.</p></li>
+</ol>
+</div></section><section class="block" id="wrong" aria-labelledby="wrong-h"><div class="wrap">
+<p class="eyebrow">Real examples</p><h2 id="wrong-h">What went wrong, and what it taught</h2>
+<div class="lessons">
+<div class="sticker"><h3>The phone case that didn't fit</h3><p>The first TPU case sliced perfectly, then printed too tight. Its inside was 160.50 mm long; the phone is 160.71 mm. It was built on someone else's model, so we designed our own from Apple's published numbers instead.</p><p class="small"><strong>Lesson:</strong> measure against the real object, and test the fit with the frame first. <a href="phone-cases.html">See our own case →</a></p></div>
+<div class="sticker"><h3>The slicer said no</h3><p>A sculpted back carved into a one-piece case looked right in 3D. The slicer warned “floating regions”: printed face-down, the carved surfaces would start in mid-air. As a separate plate printed relief-up, the same shape needs no supports.</p><p class="small"><strong>Lesson:</strong> read the slicer's warnings before printing; they are free test prints. <a href="phone-cases.html#ih1">See the two-part case →</a></p></div>
+<div class="sticker"><h3>Too big for the bed, once the tower is counted</h3><p>A 240 mm plaque fits a 256 mm printer bed on paper, but a two-colour print also needs a “prime tower” to clean the nozzle. At 240, 230 and 227 mm they collided; 225 mm worked.</p><p class="small"><strong>Lesson:</strong> leave room for more than the model. <a href="plaques.html">See the plaques →</a></p></div>
+<div class="sticker"><h3>Lines thinner than the nozzle</h3><p>Hair strands and eyelashes in the concept art were finer than the 0.4 mm nozzle can draw. They had to be thickened or removed, so every printable drawing differs from its concept.</p><p class="small"><strong>Lesson:</strong> compare the drawing with the idea before printing. <a href="bookmarks.html">See the bookmarks →</a></p></div>
+</div>
+</div></section><section class="block" id="agent" aria-labelledby="agent-h"><div class="wrap">
+<p class="eyebrow">Where the agent comes in</p><h2 id="agent-h">What the agent does, and what you do</h2>
+<div class="split">
+<div class="sticker soft"><h3>The agent</h3><ul><li>Writes the scripts that trace drawings and build 3D shapes</li><li>Prepares the printer project file</li><li>Runs the slicer and reads its report</li><li>Writes down what passed, what failed and why</li></ul></div>
+<div class="sticker soft"><h3>You</h3><ul><li>Choose the picture and say what you want</li><li>Look at every result: does it still look like your idea?</li><li>Print the test and judge it with your own eyes</li><li>Decide what to change next</li></ul></div>
+</div><p class="notice ok" style="margin-top:16px">Agents make confident mistakes. Ask them to show evidence (a picture, a slicer report, a measurement), not just to say “done”.</p>
+</div></section><section class="block" id="proof" aria-labelledby="proof-h"><div class="wrap">
+<p class="eyebrow">Five stages of proof</p><h2 id="proof-h">How sure are we?</h2>
+<div class="ladder">
+      <div class="rung"><h3>Concept artwork</h3><p>The rendered concept sheet. A picture of an idea, not a file you can print.</p></div>
+      <div class="rung"><h3>Engraving source</h3><p>A black-and-white stencil reconstructed from the concept. A reinterpretation, not a tracing.</p></div>
+      <div class="rung"><h3>3D geometry</h3><p>Watertight plaque body plus a separate recessed-floor mesh, generated from the stencil.</p></div>
+      <div class="rung"><h3>Slicer check</h3><p>Bambu Studio CLI sliced the 3MF with two PLA Matte profiles and reported no error or warning.</p></div>
+      <div class="rung"><h3>Physical print</h3><p>A finished plaque in hand, recorded with date, printer, filament and notes.</p></div>
+    </div><p class="small muted" style="margin-top:12px">Every design on this site is labelled with the stages it has actually reached.</p>
+</div></section><section class="block" id="words" aria-labelledby="words-h"><div class="wrap">
+<p class="eyebrow">Glossary</p><h2 id="words-h">Words you will meet</h2>
+<details class="under"><summary>Open the glossary (fourteen words)</summary>
+    <dl class="glossary">
+      <div><dt>Plaque</dt><dd>The flat square slab itself. Here 225 mm wide, 4 mm thick, flat on the back.</dd></div>
+      <div><dt>Stencil / engraving source</dt><dd>The black-and-white drawing that gets carved. Black is carved, white stays.</dd></div>
+      <div><dt>STL</dt><dd>A plain 3D shape file: just triangles. The viewer on this page loads these.</dd></div>
+      <div><dt>3MF</dt><dd>A project file for the printer software. It holds the shape, the two colours and the print settings together.</dd></div>
+      <div><dt>Slicer</dt><dd>The program that cuts a 3D shape into printable layers and predicts time and material. Here: Bambu Studio.</dd></div>
+      <div><dt>Layer height</dt><dd>How thick each printed layer is. 0.2 mm here, so a 4 mm plaque is 20 layers.</dd></div>
+      <div><dt>Filament</dt><dd>The plastic spool the printer melts. PLA is the common, easy kind.</dd></div>
+      <div><dt>Prime tower</dt><dd>A small sacrificial block printed next to the plaque so the colour change comes out clean. It needs room on the bed.</dd></div>
+      <div><dt>Watertight</dt><dd>A 3D shape with no holes or gaps, which printers need. The scripts check this.</dd></div>
+      <div><dt>TPU</dt><dd>A soft, bendy filament used for phone cases. Harder to print than PLA.</dd></div>
+      <div><dt>Two-colour print</dt><dd>One nozzle, two filaments: the printer pauses, swaps colour and carries on.</dd></div>
+      <div><dt>CAD</dt><dd>Computer-aided design: software for drawing objects in 3D. On this site the agent writes small programs that build the shapes instead, so you don't need to learn a CAD program first.</dd></div>
+      <div><dt>Agent</dt><dd>An AI assistant that can read files, write small programs and run them on your computer when you ask.</dd></div>
+      <div><dt>AMS</dt><dd>Bambu Lab's automatic material system. The AMS lite on an A1 holds four spools, so one print can use up to four colours. The 3D viewers on this site let you try that with the official colours.</dd></div>
+    </dl></details><details class="under">
+      <summary>Under the hood: the shelf-plaque pipeline, step by step with real settings</summary>
+      <p class="muted small" style="margin:10px 0 14px">Every card names its source file in the prototype folder so you can check it.</p>
+      <div class="steps">
+      <div class="step"><h3>Concept art</h3><p>Five rendered sheets show the 25 concepts as finished-looking plaques (two colourways: green/cream/red for 1–10, yellow/orange/red for 11–25). They are the brief, not the model.</p><p class="src">concepts/CC_concepts_*.png</p></div>
+      <div class="step"><h3>Stencil reconstruction</h3><p>Each concept is redrawn as a black-and-white engraving source at 1254 × 1254 px. Lines are thick enough for a 0.4 mm nozzle. Eight of the first ten were redone; the earlier versions are kept.</p><p class="src">cc1-artwork.png … cc25-artwork.png · previous-reconstructions/</p></div>
+      <div class="step"><h3>Image to outlines</h3><p>The stencil is resized to 1100 px, thresholded (grey &lt; 145 = ink), skeletonised, then thickened so every line is at least ~2.2 px ≈ 0.42 mm wide. Specks under 5 px are dropped and contours are traced.</p><p class="src">build_plaque.py: skeletonize + distance ≤ 1.12 px</p></div>
+      <div class="step"><h3>3D geometry</h3><p>The outlines become an even-odd 2D cross-section scaled to the artwork area (plaque size − 16 mm). A 4 mm slab minus a 1.24 mm extrusion from z = 2.76 is the body; the same outline extruded 0.24 mm is the floor. Both are checked watertight.</p><p class="src">manifold3d + trimesh · CC_n_geometry.json</p></div>
+      <div class="step"><h3>Packaging the 3MF</h3><p>Body and floor go into one 3MF object as two parts on extruders 1 and 2, placed at plate position (141, 128). Project settings come from an existing Bambu A1 template: PLA Matte on both slots, no supports.</p><p class="src">package_plaque.py</p></div>
+      <div class="step"><h3>Slicing and layer heights</h3><p>Bambu Studio CLI slices each 3MF at 0.2 mm layers with a 0.4 mm nozzle: 20 layers for a 4 mm plaque. The red floor lands on one layer: the tool changes to T1 at layer 15 and back to T0 at layer 16.</p><p class="src">batch_slice.py · slice-checks/CC_n/result.json · QUALITY_REPORT.json</p></div>
+      <div class="step"><h3>The prime tower</h3><p>Two colours on an A1 need a purge tower on the same 256 × 256 mm bed. At 240, 230 and 227 mm the plaque collided with it; 225 mm with a 20 mm tower at (2, 200) is the size that slices clean for all 25.</p><p class="src">SHOWCASE.md · slice-checks/size-test-227, -230</p></div>
+      <div class="step"><h3>Material profiles</h3><p>All generated files use the Bambu PLA Matte @BBL A1 profile on both slots. The orange/yellow variants only swap the colour fields; they keep the same placeholder profile, so the translucent orange spool still needs its real profile set and a reslice.</p><p class="src">colour_variants.py · *_VERIFY_FILAMENT.3mf</p></div>
+      <div class="step"><h3>Physical test prints</h3><p>None are recorded in the project files. Slicing clean is not printing clean: fine details may merge, adhesion and the stand fit are untested. This site will show a sixth badge once a real print exists.</p><p class="src">CC_n_geometry.json caveat · SHOWCASE.md</p></div>
+    </div>
+    </details>
+</div></section><section class="block" id="faq" aria-labelledby="faq-h"><div class="wrap">
+<p class="eyebrow">Questions</p><h2 id="faq-h">Beginner questions</h2>
+<div class="faq"><h3 style="margin-top:22px">Starting out</h3><details><summary>I don&#x27;t code and I have never 3D-printed. Is this for me?</summary><div class="a"><p>Yes. Read <a href="learn.html">Learn</a> first, look at the <a href="projects.html">projects</a>, then use a prompt from <a href="make.html">Make your own</a>. The agent does the typing; you do the looking and deciding.</p></div></details><details><summary>What is an “agent”, in plain words?</summary><div class="a"><p>An AI assistant that can do more than chat: it can read files, write small programs and run them on your computer when you ask. Claude Code, Codex and Gemini CLI are examples. It will make mistakes, so ask it to show evidence.</p></div></details><details><summary>Does it cost money?</summary><div class="a"><p>The guide, the code and the prompts are free. Claude Code and Codex need a paid plan; Gemini CLI has a free tier. A bookmark uses a few grams of plastic; a 225 mm plaque about 150 g, around 5–6 hours of printing (slicer estimates).</p></div></details><details><summary>What do I actually need?</summary><div class="a"><p>An image, a computer with an agent, and access to a printer: your own, a friend's, a makerspace, a library or an online print service that accepts STL or 3MF files.</p></div></details><details><summary>Can I use my own pictures, photos or logos?</summary><div class="a"><p>That is the point. Use images you made or have the right to use. The fan art on this site stays here.</p></div></details><details><summary>Where should I start?</summary><div class="a"><p>With something flat and small, like a bookmark. Copy the “Just curious” prompt, give it to an agent with your image and read the answer. Nothing gets built until you say so.</p></div></details><h3 style="margin-top:22px">Safety and honesty</h3><details><summary>Is 3D printing safe at home?</summary><div class="a"><p>With care. The nozzle and bed get hot; keep fingers away while printing, and keep the printer away from children and pets. Print in a ventilated room. Printed PLA is not food-safe, and a TPU phone case has not been tested as drop protection. The <a href="https://wiki.bambulab.com/en/home" rel="noopener">Bambu Lab Wiki</a> and <a href="https://help.prusa3d.com/" rel="noopener">Prusa Knowledge Base</a> have safety guides.</p></div></details><details><summary>Are the pictures on this site real?</summary><div class="a"><p>The photos of prints are real. Pictures tagged “AI-generated concept” were made with an image generator to explore ideas. Renders of 3D models are pictures of the real files, not photos.</p></div></details><details><summary>Why do some designs say “not printed yet”?</summary><div class="a"><p>Because they haven't been. A clean slicer check means the printer can make it, not that it will come out well. Each design says exactly how far it got.</p></div></details><details><summary>Can I sell prints of these designs?</summary><div class="a"><p>Not the fan art: the characters belong to their rights holders. The code is MIT, so a version with your own designs is yours.</p></div></details><details><summary>Can I download the phone cases?</summary><div class="a"><p>Yes. The IH1 case is our own design, made from Apple's published phone dimensions, and free under CC BY 4.0. Print the frame first to check the fit; nothing has been printed yet. The older V1–V6 cases were built on another designer's model, so those files stay private.</p></div></details><details><summary>Why isn&#x27;t the phone case as deep as the concept picture?</summary><div class="a"><p>Apple's drawing allows at most 2.1 mm of case on the back so MagSafe and wireless charging work. The concept looks several millimetres deep; ours fits its relief into 1.2 mm and relies on sharp edges and creases to catch the light.</p></div></details><h3 style="margin-top:22px">Printing questions</h3><details><summary>What is a slicer?</summary><div class="a"><p>The program that cuts a 3D model into thin layers and tells the printer where to move. Bambu Studio and PrusaSlicer are free slicers.</p></div></details><details><summary>Why print a test first?</summary><div class="a"><p>Because the first print of anything teaches you something: a fit that is too tight, lines that merge, colours that bleed. A small test costs minutes instead of hours.</p></div></details><details><summary>How do two colours work with one nozzle?</summary><div class="a"><p>The printer prints the first layers in one colour, pauses, swaps the filament, purges the old colour into a small waste tower, then carries on with the second colour.</p></div></details></div><p class="small muted" style="margin-top:14px">Technical questions about specific files are on each project page.</p>
+</div></section>
+</main>
+<footer>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h3>About this site</h3>
+      <p>A one-off guide to creating things with your own AI agent, with 3D printing as the example. Made by Joona (Tyrninoksa), designing together with AI agents.</p>
+      <p class="small"><strong>Fan art:</strong> many pieces here show characters I don't own (Code Geass, Bleach and others). They are made for fun, not official, and not for sale. <strong>AI images:</strong> concept pictures marked “AI-generated concept” were made with an image generator; prints and photos are real.</p>
+      <p class="small">Code: MIT. Artwork and models: personal, non-commercial use only (ARTWORK-LICENSE.md). Fonts: SIL Open Font License. 3D viewer: three.js (MIT).</p>
+    </div>
+    <div>
+      <h3>Honest by design</h3>
+      <ul class="small">
+        <li>Every design shows what is proven: idea, drawing, 3D shape, slicer check, real print.</li>
+        <li>A clean slicer check is not a finished print.</li>
+        <li>No ads, no tracking, no accounts. Nothing here loads from other sites.</li>
+      </ul>
+      <p class="small">Built 2026-11-07.</p>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" hidden role="status"></div>
+<script src="js/common.js?v=f1fae19a" defer></script>
+
+</body>
+</html>

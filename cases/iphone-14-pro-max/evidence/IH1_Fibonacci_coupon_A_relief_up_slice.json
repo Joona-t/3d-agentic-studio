@@ -1,0 +1,20 @@
+{
+ "name": "IH1_Fibonacci_coupon_A_relief_up",
+ "file": "exports/IH1_Fibonacci_coupon_A_relief_up_A1_TPU.3mf",
+ "sha256": "428a98eccdee6898eb999b965690d1055a28dec85cb4138daee3d08ebe90ff6e",
+ "slicer": "BambuStudio CLI --slice 0",
+ "return_code": 0,
+ "error": "Success.",
+ "warning": "",
+ "hours": 0.24,
+ "grams": 2.15,
+ "support_toolpaths": false,
+ "printer": "Bambu Lab A1",
+ "filament": [
+  "Bambu TPU for AMS @BBL A1"
+ ],
+ "layer_height": "0.16",
+ "supports_enabled": "0",
+ "physical_print": "not printed",
+ "ok": true
+}

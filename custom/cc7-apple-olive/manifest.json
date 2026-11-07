@@ -1,0 +1,39 @@
+{
+ "title": "C.C. 7 Apple Green, olive and orange",
+ "template": "custom/cc7-apple-olive/template.json",
+ "colours": [
+  "#C2E189",
+  "#DE4343",
+  "#748C45",
+  "#FF911A"
+ ],
+ "filaments": [
+  "PLA Matte Apple Green",
+  "PLA Matte Scarlet Red",
+  "PETG Translucent Olive",
+  "PETG Translucent Orange"
+ ],
+ "out": "custom/cc7-apple-olive/CC_7_195mm_apple_olive_orange.3mf",
+ "parts": [
+  {
+   "name": "Base (Apple Green)",
+   "filament": 1,
+   "stl": "assets/wall-prints-195mm/CC_7_plaque_body.stl"
+  },
+  {
+   "name": "Lines (Scarlet Red)",
+   "filament": 2,
+   "stl": "custom/cc7-apple-olive/CC_7_red.stl"
+  },
+  {
+   "name": "Hair (Translucent Olive)",
+   "filament": 3,
+   "stl": "custom/cc7-apple-olive/CC_7_olive.stl"
+  },
+  {
+   "name": "Moons, stars, circles (Translucent Orange)",
+   "filament": 4,
+   "stl": "custom/cc7-apple-olive/CC_7_orange.stl"
+  }
+ ]
+}

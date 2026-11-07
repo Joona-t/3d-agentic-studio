@@ -1,0 +1,20 @@
+{
+ "name": "IH1_Fibonacci_coupon_B_face_down",
+ "file": "exports/IH1_Fibonacci_coupon_B_face_down_A1_TPU.3mf",
+ "sha256": "69e546c3282e676e516e69bb2e00d9f8750fe9e8fb490d0a07e5c1ef6b0c3137",
+ "slicer": "BambuStudio CLI --slice 0",
+ "return_code": 0,
+ "error": "Success.",
+ "warning": "It seems object IH1_Fibonacci_coupon_B_face_down.stl has floating regions. Please re-orient the object or enable support generation.",
+ "hours": 0.26,
+ "grams": 2.12,
+ "support_toolpaths": false,
+ "printer": "Bambu Lab A1",
+ "filament": [
+  "Bambu TPU for AMS @BBL A1"
+ ],
+ "layer_height": "0.16",
+ "supports_enabled": "0",
+ "physical_print": "not printed",
+ "ok": false
+}
