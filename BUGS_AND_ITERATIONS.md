@@ -354,3 +354,18 @@ hero and "why" section render, no horizontal overflow on home, projects and lear
   missing). Restored from the bundle made just before (`git clone` of the bundle, `rsync` back without deletes,
   `git status` clean against 53840b3). Prevention: make the orphan with `git checkout --orphan`, and check
   `git ls-files | wc -l` against the old HEAD before committing.
+
+## 2026-11-07 — v0.8.3, "It doesn't stop at 3D printing" (not published)
+
+Home gains a short section after "Why this site exists": Claude has also been teaching Joona electronics and
+robotics (that gets its own site later), the barrier to entry is lower than ever with a Claude Code subscription, and
+Joona's view that frontier intelligence costs money now but should reach everyone, with local models as his part in
+that. A longer version with an exploded FreeCAD render was cut on Joona's call: this site stays educational.
+
+- **ITER-805 (open)** The longer draft's image was missing from `dist/` (`build_site.py` copies a fixed list of
+  `media/` folders) and no check caught it: Lighthouse skips lazy images and `check_links.py` checks outbound links
+  only. Found by hand in the browser. The image is gone, so nothing is broken now, but a check that every local
+  `src`/`href` in `dist/` resolves to a file is still missing.
+
+Checks: `check.sh` (full) green; home 134/250 KB, Lighthouse 99/100. Browser on the `/3d-agentic-studio/` preview,
+desktop and 375 px: section renders, no overflow, no broken images, every request 200/304.

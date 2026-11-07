@@ -184,6 +184,10 @@ def home(prints, phone, bm, cat, anime):
 <p>If you've never used CAD, that's fine. CAD (computer-aided design) is the software people use to draw objects in 3D, and it takes time to learn. Working with an agent, you don't have to start there: you say what you want, the agent writes the code that builds the shape, and you judge what comes back.</p>
 <p><strong>Whether you see yourself as creative or not, if you have an idea, AI can help you make it.</strong> That's the beauty of AI, and it's where things are heading.</p>
 </div>''')}
+{section("robotics", "Beyond printing", "It doesn't stop at 3D printing", '''<div class="plain-prose">
+<p>Claude has also been teaching me electronics and robotics, and now we're designing 3D-printed parts for a small robot together. That will get its own site. The point for here: with a Claude Code subscription, the barrier to entry is lower than it's ever been. You learn by building, one tested step at a time.</p>
+<p>I know frontier intelligence comes at a price right now, and not everyone can afford it. I believe that in the future this knowledge and intelligence will be available to everyone. That's the world I envision. It's part of why I work with local models, AI that runs free on your own computer. Maybe, through that work, I can help it happen.</p>
+</div>''')}
 {section("three-steps", "How it works in one line", "Picture, agent, print, check", '''<div class="plain">
 <div class="plain-card"><span class="plain-icon" aria-hidden="true">🎨</span><h3>You bring a picture</h3><p>A drawing, a logo, a photo, or just an idea you describe in words.</p></div>
 <div class="plain-card"><span class="plain-icon" aria-hidden="true">🤖</span><h3>An agent does the technical part</h3><p>It turns the picture into a 3D shape, prepares the printer file and checks it, while you look at every step.</p></div>
