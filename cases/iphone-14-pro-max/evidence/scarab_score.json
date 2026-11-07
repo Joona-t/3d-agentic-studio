@@ -1,0 +1,15 @@
+{
+ "render": "build/IH1_scarab_assembled_grey.png",
+ "concept": "../../archive/iphone-14-pro-max-tpu-concepts/concepts/neon-green-10/12-cyber-scarab.png",
+ "lpips": 0.6448,
+ "mismatched": {
+  "11-reactor-core.png": 0.5984,
+  "13-waveform.png": 0.6216,
+  "14-xenobot.png": 0.65,
+  "15-neon-labyrinth.png": 0.7207,
+  "16-flux-lines.png": 0.6681,
+  "17-emerald-forge.png": 0.6171
+ },
+ "control_passed": false,
+ "margin": -0.0464
+}

@@ -1,0 +1,15 @@
+{
+ "render": "build/IH1_labyrinth_assembled_grey.png",
+ "concept": "../../archive/iphone-14-pro-max-tpu-concepts/concepts/neon-green-10/15-neon-labyrinth.png",
+ "lpips": 0.5898,
+ "mismatched": {
+  "11-reactor-core.png": 0.6289,
+  "12-cyber-scarab.png": 0.6986,
+  "13-waveform.png": 0.6654,
+  "14-xenobot.png": 0.698,
+  "16-flux-lines.png": 0.6864,
+  "17-emerald-forge.png": 0.6414
+ },
+ "control_passed": true,
+ "margin": 0.0391
+}

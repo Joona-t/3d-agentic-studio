@@ -1,0 +1,98 @@
+# 3D Agentic Studio
+
+A one-off guide to creating things with your own AI agent (Claude, Codex or similar), with 3D printing as the
+example. It is not a portfolio: the prints are examples Joona and an agent designed together, picked because each one
+teaches something. The point is to show non-technical people that CAD and 3D printing are within reach: if you have an
+idea, an agent can help you make it. Static site, no tracking, nothing loaded from other sites. **Not published.**
+
+## Run it locally
+
+```bash
+cd ~/Projects/3d-agentic-studio && python3 -m http.server 8778 --bind 127.0.0.1
+```
+
+Open <http://127.0.0.1:8778/>. Pages must be served over HTTP (the 3D viewers use ES modules and fetch).
+The working copy lives outside iCloud Drive on purpose: iCloud evicts files, and every evicted file costs about a
+second on first read (measured 2026-10-30; `scripts/budget.py` fails on any evicted file).
+
+## Pages
+
+| Page | Built from |
+|---|---|
+| `index.html`, `learn.html` (with the FAQ), `make.html`, `projects.html` (with the real prints), `resources.html`, `404.html` | `scripts/build_pages.py` (text) |
+| `plaques.html` | `pages/_legacy-index.html` sections + `data/catalog.json` (viewer: `js/app.js`) |
+| `anime-plaques.html` | `data/anime-plaques.json` (viewer: `js/anime.js`) |
+| `phone-cases.html` | `data/phone-cases.json` (viewer: `js/phone.js`) |
+| `bookmarks.html` | `data/bookmarks.json` (viewer: `js/bookmarks.js`) |
+
+Every 3D view starts as a picture with an **Open in 3D** button; `js/viewer.js` and `vendor/three.bundle.js`
+(three.js, one minified module from `scripts/bundle_three.sh`) load only after that click. Viewer meshes are
+decimated, gzipped copies in `media/viewer/` (`scripts/viewer_meshes.py`); the print-resolution files are the downloads.
+
+## Sources (symlinks, never edited)
+
+- `assets -> ../cc-bookshelf-art` — the C.C. plaque prototype (STL, 3MF, slice checks)
+- `archive -> ../forge-print-archive/projects` — phone cases, Bleach bookmarks, Harribel stand
+- `anime-art -> ../forge-print-archive/projects/anime-plaques` — the Zoro & Shenron plaques
+
+## Rebuild after a source changes
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # once
+scripts/check.sh --fast
+```
+
+`check.sh` runs, in order: the budget self-test, `build_catalog.py`, `viewer_meshes.py`, `build_catalog.py` again
+(now pointing at the viewer meshes), `build_projects.py`, `build_pages.py`, `build_site.py --check-links`,
+`budget.py dist`, the contrast audit, and (without `--fast`) `perf.sh` (Lighthouse, mobile, on `dist/`).
+`make_media.py` (plaque thumbnails and concept crops, WebP) runs only when the concept sheets or stencils change.
+
+## Gates (all must pass before a commit)
+
+- `scripts/budget.py dist`: per-page first-visit budget (guide pages ≤ 150 KB, project pages ≤ 600 KB, no
+  three.js or mesh before a click), site ≤ 60 MB, no iCloud-evicted file in the repo. `--selftest` proves it can fail.
+- `scripts/perf.sh`: Lighthouse mobile, Performance ≥ 95 (guide) / ≥ 90 (project), Accessibility ≥ 95,
+  LCP ≤ 2.0 s, CLS < 0.05, TBT ≤ 200 ms. Reports in `perf/<stamp>/`.
+- `scripts/build_site.py --check-links`: every outbound link alive (MakerWorld must be opened by hand), no home
+  paths, file ≤ 95 MB.
+
+## Recording a print
+
+Put a photo in `media/prints/` and add an entry to `data/prints.json` (`project`, optional `version` such as
+`cc11-195-signed`, `title`, `date`, `printer`, `filaments`, `result` = success | issues | failed | printed, `notes`,
+`photos`, `fan_art`, `source`). Run `scripts/check.sh --fast`. The build re-saves every photo as a 1200 px WebP
+without metadata and points `prints.json` at it. The newest successful print with a photo becomes the home-page hero.
+
+## Publish-ready build
+
+`scripts/build_site.py --check-links` writes `dist/` (pages, WebP media, viewer meshes, robots.txt, sitemap.xml for
+`https://lovespark.love/3d-agentic-studio/`) and stages the download files in `dist/release/` with SHA256SUMS.
+Preview: `python3 -m http.server 8779 --bind 127.0.0.1 --directory dist`.
+
+## Publishing: Joona's steps (nothing here has been done)
+
+1. **Decide when.** The earlier plan held publishing until the test prints; say whether that still applies.
+2. **Code repo.** Create a public `Joona-t/3d-agentic-studio` on GitHub and add it as `origin`. **Before the first
+   push, decide on history:** commits v0.4.0 to v0.8.0 contain a scratch path with the macOS username (BUG-802, fixed
+   in the files, not in history). Simplest: push a fresh orphan branch with one commit of the current tree; otherwise
+   rewrite history (back up first). Branch: `master` here; the suite convention is `main`.
+   `scripts/no_private_paths.sh` must print ok.
+3. **Print files.** Make a GitHub Release on that repo and upload `dist/release/*` (with `SHA256SUMS`). Rebuild with
+   `scripts/build_site.py --check-links --release-base https://github.com/Joona-t/3d-agentic-studio/releases/download/<tag>/`
+   so the download buttons point at the release instead of shipping the files in the site.
+4. **Hosting.** `lovespark.love` is served by GitHub Pages from `Joona-t/Joona-t.github.io` (its `CNAME`). Copy
+   `dist/` (without `release/`) into a `3d-agentic-studio/` folder there, commit, push. No new domain or DNS change
+   needed. A different domain or path means rebuilding with `--site-url <url>` so canonical links and the sitemap match.
+5. **Check it live.** Open the published pages on a phone and a desktop, try one 3D viewer and one download, and
+   open the MakerWorld link by hand (the link checker cannot).
+6. **Record it.** Add a line to the Shipped list in `~/NOW.md`.
+
+## Tools kept out of the site
+
+`tools/paint/`: the colour studio (click-to-paint, brush, height colour changes, Bambu 3MF export with real filament
+settings) and its Bambu-Studio-backed tests. Taken off the site on 2026-10-31; see its README.
+
+## Licences
+
+Code: MIT (`LICENSE`). Artwork and models: fan art, personal non-commercial use (`ARTWORK-LICENSE.md`); the IH1 phone
+case is our own design, CC BY 4.0. three.js: MIT (`vendor/THREE-LICENSE.txt`). Fonts: SIL OFL 1.1 (`fonts/OFL-*.txt`).

@@ -1,0 +1,20 @@
+{
+ "name": "IH1_Neon_Labyrinth_plate",
+ "file": "exports/IH1_Neon_Labyrinth_plate_A1_TPU.3mf",
+ "sha256": "e9f5042cee70e75e3244c232b41ee7579d116f73610b32e4a7eba88777f735a7",
+ "slicer": "BambuStudio CLI --slice 0",
+ "return_code": 0,
+ "error": "Success.",
+ "warning": "",
+ "hours": 1.27,
+ "grams": 14.47,
+ "support_toolpaths": false,
+ "printer": "Bambu Lab A1",
+ "filament": [
+  "Bambu TPU for AMS @BBL A1"
+ ],
+ "layer_height": "0.16",
+ "supports_enabled": "0",
+ "physical_print": "not printed",
+ "ok": true
+}

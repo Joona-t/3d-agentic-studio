@@ -1,0 +1,20 @@
+{
+ "name": "IH1_Fibonacci_Blossom_plate",
+ "file": "exports/IH1_Fibonacci_Blossom_plate_A1_TPU.3mf",
+ "sha256": "c712143e092e81172db39bd6b4104e0ab453e74c9dbd564368828f019b8604c1",
+ "slicer": "BambuStudio CLI --slice 0",
+ "return_code": 0,
+ "error": "Success.",
+ "warning": "",
+ "hours": 1.41,
+ "grams": 14.7,
+ "support_toolpaths": false,
+ "printer": "Bambu Lab A1",
+ "filament": [
+  "Bambu TPU for AMS @BBL A1"
+ ],
+ "layer_height": "0.16",
+ "supports_enabled": "0",
+ "physical_print": "not printed",
+ "ok": true
+}

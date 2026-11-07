@@ -1,0 +1,15 @@
+{
+ "render": "build/IH1_fibonacci_assembled_grey.png",
+ "concept": "../../archive/iphone-14-pro-max-tpu-concepts/concepts/neon-green-10/18-fibonacci-bloom.png",
+ "lpips": 0.6215,
+ "mismatched": {
+  "11-reactor-core.png": 0.6501,
+  "12-cyber-scarab.png": 0.695,
+  "13-waveform.png": 0.6304,
+  "14-xenobot.png": 0.6584,
+  "15-neon-labyrinth.png": 0.7488,
+  "16-flux-lines.png": 0.7161
+ },
+ "control_passed": true,
+ "margin": 0.0089
+}

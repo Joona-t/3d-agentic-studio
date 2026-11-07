@@ -1,0 +1,20 @@
+{
+ "name": "IH1_fit_test_frame",
+ "file": "exports/IH1_fit_test_frame_A1_TPU.3mf",
+ "sha256": "f8d9cedd5f0f58f2eb160674c59ffbdc0ce140b171a3a19f9f4915659c14ee74",
+ "slicer": "BambuStudio CLI --slice 0",
+ "return_code": 0,
+ "error": "Success.",
+ "warning": "",
+ "hours": 1.54,
+ "grams": 19.18,
+ "support_toolpaths": false,
+ "printer": "Bambu Lab A1",
+ "filament": [
+  "Bambu TPU for AMS @BBL A1"
+ ],
+ "layer_height": "0.16",
+ "supports_enabled": "0",
+ "physical_print": "not printed",
+ "ok": true
+}

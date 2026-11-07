@@ -1,0 +1,88 @@
+{
+ "file": "cc-bookshelf-art/signature-prototype/CC11_artist_195_FINAL.3mf",
+ "sha256": "dcbc3854b567681601b587abb040f32c09982f3e8da5dea5fca506ae7bd94e26",
+ "size": 1938371,
+ "file_mtime": "2026-10-28T19:06",
+ "sliced_at": "2026-10-28T19:18+02:00",
+ "slicer": "BambuStudio 02.08.02.61 CLI --slice 1 (macOS)",
+ "result": {
+  "error_string": "Success.",
+  "export_time": 0,
+  "layer_height": 0.20000000298023224,
+  "plate_index": 1,
+  "prepare_time": 250,
+  "return_code": 0,
+  "sliced_plates": [
+   {
+    "feature_type_times": {
+     "Bottom surface": 903.55224609375,
+     "Bridge": 2108.39697265625,
+     "Custom": 369.4061584472656,
+     "Flush": 176.24996948242188,
+     "Gap infill": 405.628662109375,
+     "Inner wall": 1116.5631103515625,
+     "Internal solid infill": 4178.34814453125,
+     "Outer wall": 1963.1348876953125,
+     "Prime tower": 119.80461120605469,
+     "Sparse infill": 911.8919677734375,
+     "Top surface": 1269.0048828125,
+     "Travel": 1099.21826171875,
+     "Undefined": 1082.344482421875
+    },
+    "filament_change_times": 2,
+    "filaments": [
+     {
+      "filament_id": "GFA01",
+      "id": 1,
+      "main_used_g": 109.22949981689453,
+      "total_used_g": 110.53187561035156
+     },
+     {
+      "filament_id": "GFA01",
+      "id": 2,
+      "main_used_g": 2.9383609294891357,
+      "total_used_g": 3.2291574478149414
+     }
+    ],
+    "generate_support_material_time": 314,
+    "id": 1,
+    "infill_time": 8087,
+    "layer_filament_change": 0,
+    "main_predication": 13943.015625,
+    "make_perimeters_time": 2285,
+    "obj_cached_cnt": 0,
+    "objects": [
+     {
+      "bbox": {
+       "depth": 195.0,
+       "height": 4.0,
+       "width": 195.0,
+       "x": 43.5,
+       "y": 30.5,
+       "z": 0.0
+      },
+      "id": 5,
+      "name": "CC 11 plaque prototype",
+      "triangle_count": 181402
+     }
+    ],
+    "sliced_time": 12375,
+    "sliced_time_with_cache": 1484,
+    "total_predication": 14616.6025390625,
+    "triangle_count": 181402,
+    "warning_message": ""
+   }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+   "Bambu Lab H2D 0.4 nozzle",
+   "Bambu Lab H2D Pro 0.4 nozzle",
+   "Bambu Lab H2S 0.4 nozzle",
+   "Bambu Lab P2S 0.4 nozzle",
+   "Bambu Lab H2C 0.4 nozzle",
+   "Bambu Lab X2D 0.4 nozzle",
+   "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 2
+ }
+}
