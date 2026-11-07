@@ -369,3 +369,15 @@ that. A longer version with an exploded FreeCAD render was cut on Joona's call: 
 
 Checks: `check.sh` (full) green; home 134/250 KB, Lighthouse 99/100. Browser on the `/3d-agentic-studio/` preview,
 desktop and 375 px: section renders, no overflow, no broken images, every request 200/304.
+
+## 2026-11-08 — published
+
+Live at https://lovespark.love/3d-agentic-studio/ (Joona-t.github.io 88f5cdf); code public here; print files on
+release v0.8.3 (175 assets, sizes match the local files). Checked live: all 9 pages and key assets 200, the
+phone-case 3D viewer opens (1.1 s), 41/41 images load on the phone-cases page, no console errors, no overflow at
+375 px on 5 pages. Downloads point at the release (174 URLs, all present).
+
+- **ITER-806** `build_site.py --check-links` run with `.venv/bin/python3` reported all 22 checked links dead
+  (URLError on every HTTPS request); the system `python3` reported 24/24 alive. `check.sh` already uses `python3` for
+  this step; the README's update steps now say so. Root cause of the venv failure not investigated [unverified:
+  likely its SSL certificate setup].
