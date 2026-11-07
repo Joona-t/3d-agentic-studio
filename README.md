@@ -71,12 +71,12 @@ Preview: `python3 -m http.server 8779 --bind 127.0.0.1 --directory dist`.
 
 ## Publishing: Joona's steps (nothing here has been done)
 
-1. **Decide when.** The earlier plan held publishing until the test prints; say whether that still applies.
-2. **Code repo.** Create a public `Joona-t/3d-agentic-studio` on GitHub and add it as `origin`. **Before the first
-   push, decide on history:** commits v0.4.0 to v0.8.0 contain a scratch path with the macOS username (BUG-802, fixed
-   in the files, not in history). Simplest: push a fresh orphan branch with one commit of the current tree; otherwise
-   rewrite history (back up first). Branch: `master` here; the suite convention is `main`.
-   `scripts/no_private_paths.sh` must print ok.
+1. **When:** planned for 2026-11-08, after the print photos are updated (new Bleach and bamboo bookmarks, C.C.
+   plaques). Git history was already squashed to one clean commit on `main` (2026-11-07; old history in a private
+   bundle in `~/Backups`).
+2. **Code repo.** Create a public `Joona-t/3d-agentic-studio` on GitHub and add it as `origin`, push `main`. **Before the first
+   push:** `scripts/no_private_paths.sh` must print ok. (The history problem from BUG-802 is solved: `main` starts
+   from a clean commit.)
 3. **Print files.** Make a GitHub Release on that repo and upload `dist/release/*` (with `SHA256SUMS`). Rebuild with
    `scripts/build_site.py --check-links --release-base https://github.com/Joona-t/3d-agentic-studio/releases/download/<tag>/`
    so the download buttons point at the release instead of shipping the files in the site.
