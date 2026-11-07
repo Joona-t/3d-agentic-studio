@@ -3,7 +3,7 @@
 A one-off guide to creating things with your own AI agent (Claude, Codex or similar), with 3D printing as the
 example. It is not a portfolio: the prints are examples Joona and an agent designed together, picked because each one
 teaches something. The point is to show non-technical people that CAD and 3D printing are within reach: if you have an
-idea, an agent can help you make it. Static site, no tracking, nothing loaded from other sites. **Not published.**
+idea, an agent can help you make it. Static site, no tracking, nothing loaded from other sites. **Live at <https://lovespark.love/3d-agentic-studio/>.**
 
 ## Run it locally
 
@@ -69,23 +69,21 @@ without metadata and points `prints.json` at it. The newest successful print wit
 `https://lovespark.love/3d-agentic-studio/`) and stages the download files in `dist/release/` with SHA256SUMS.
 Preview: `python3 -m http.server 8779 --bind 127.0.0.1 --directory dist`.
 
-## Publishing: Joona's steps (nothing here has been done)
+## Publishing (live since 2026-11-08)
 
-1. **When:** planned for 2026-11-08, after Joona has the new prints on his MakerWorld (so nobody claims them
-   first) and the site's print photos are updated (new Bleach and bamboo bookmarks, C.C. plaques). Git history was already squashed to one clean commit on `main` (2026-11-07; old history in a private
-   bundle in `~/Backups`).
-2. **Code repo.** Create a public `Joona-t/3d-agentic-studio` on GitHub and add it as `origin`, push `main`. **Before the first
-   push:** `scripts/no_private_paths.sh` must print ok. (The history problem from BUG-802 is solved: `main` starts
-   from a clean commit.)
-3. **Print files.** Make a GitHub Release on that repo and upload `dist/release/*` (with `SHA256SUMS`). Rebuild with
-   `scripts/build_site.py --check-links --release-base https://github.com/Joona-t/3d-agentic-studio/releases/download/<tag>/`
-   so the download buttons point at the release instead of shipping the files in the site.
-4. **Hosting.** `lovespark.love` is served by GitHub Pages from `Joona-t/Joona-t.github.io` (its `CNAME`). Copy
-   `dist/` (without `release/`) into a `3d-agentic-studio/` folder there, commit, push. No new domain or DNS change
-   needed. A different domain or path means rebuilding with `--site-url <url>` so canonical links and the sitemap match.
-5. **Check it live.** Open the published pages on a phone and a desktop, try one 3D viewer and one download, and
-   open the MakerWorld link by hand (the link checker cannot).
-6. **Record it.** Add a line to the Shipped list in `~/NOW.md`.
+- **Site:** `dist/` without `release/` is copied into the `3d-agentic-studio/` folder of `Joona-t/Joona-t.github.io`
+  (GitHub Pages, `lovespark.love`).
+- **Print files:** GitHub Release `v0.8.3` on this repo (175 files). Pages link there.
+
+**To ship an update** (for example new print photos):
+
+1. `scripts/check.sh`: must end "check: all green".
+2. If any print file changed, make a new release tag and upload the changed `dist/release/*` files; otherwise keep `v0.8.3`.
+3. `python3 scripts/build_site.py --check-links --release-base https://github.com/Joona-t/3d-agentic-studio/releases/download/<tag>/`
+   (system `python3`: the venv's Python failed every HTTPS request in the link check on 2026-11-08).
+4. Copy `dist/` (no `release/`) over `3d-agentic-studio/` in `Joona-t.github.io`, commit, run the `~/CLAUDE.md` pre-push
+   grep, push `main`, wait for the Pages build, then check the live pages on desktop and at 375 px.
+5. Commit and push this repo, and add a line to the Shipped list in `~/NOW.md`.
 
 ## Tools kept out of the site
 
