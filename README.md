@@ -71,8 +71,8 @@ Preview: `python3 -m http.server 8779 --bind 127.0.0.1 --directory dist`.
 
 ## Publishing: Joona's steps (nothing here has been done)
 
-1. **When:** planned for 2026-11-08, after the print photos are updated (new Bleach and bamboo bookmarks, C.C.
-   plaques). Git history was already squashed to one clean commit on `main` (2026-11-07; old history in a private
+1. **When:** planned for 2026-11-08, after Joona has the new prints on his MakerWorld (so nobody claims them
+   first) and the site's print photos are updated (new Bleach and bamboo bookmarks, C.C. plaques). Git history was already squashed to one clean commit on `main` (2026-11-07; old history in a private
    bundle in `~/Backups`).
 2. **Code repo.** Create a public `Joona-t/3d-agentic-studio` on GitHub and add it as `origin`, push `main`. **Before the first
    push:** `scripts/no_private_paths.sh` must print ok. (The history problem from BUG-802 is solved: `main` starts
