@@ -30,6 +30,9 @@ ATTR = re.compile(r"""([a-zA-Z-]+)\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))""")
 STATIC_IMPORT = re.compile(r"""^\s*(?:import|export)\b[^;'"]*?from\s*['"]([^'"]+)['"]|^\s*import\s*['"]([^'"]+)['"]""", re.M)
 FETCH = re.compile(r"""fetch\(\s*['"]([^'"]+)['"]""")
 FONT_URL = re.compile(r"""url\(\s*['"]?([^'")]+)['"]?\s*\)""")
+# A data: URI is inline (no request), and an SVG inside one can hold its own url(#id) references (a film-grain filter):
+# strip quoted data URIs before looking for url() so those are not read as missing files (BUG-813).
+DATA_URI = re.compile(r"""url\(\s*(["'])data:.*?\1\s*\)""", re.S)
 
 
 def attrs(s):
@@ -59,7 +62,7 @@ def page_loads(site, page):
 
     scripts = []
     for style in re.findall(r"<style[^>]*>(.*?)</style>", html, re.S | re.I):   # inlined font-face rules
-        for u in FONT_URL.findall(style):
+        for u in FONT_URL.findall(DATA_URI.sub('', style)):
             add(resolve(page, u), "font (inline css)")
     for tag, rest in TAG.findall(html):
         a = attrs(rest)
@@ -67,7 +70,7 @@ def page_loads(site, page):
             css = resolve(page, a.get("href", ""))
             add(css, "stylesheet")
             if css and css.exists():
-                for u in FONT_URL.findall(css.read_text(errors="ignore")):
+                for u in FONT_URL.findall(DATA_URI.sub("", css.read_text(errors="ignore"))):
                     add(resolve(css, u), "font")
         elif tag.lower() == "link" and "icon" in a.get("rel", "").lower():
             add(resolve(page, a.get("href", "")), "icon")
@@ -159,10 +162,16 @@ def selftest():
         for i in range(10):
             (site / f"js/i{i}.png").write_bytes(b"\x89PNG")
         (site / "faq.html").write_text(head + "".join(f'<img src="js/i{i}.png">' for i in range(10)))
+        grain = """body::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'/%3E%3Crect filter='url(%23n)'/%3E%3C/svg%3E")}"""
+        (site / "css/grain.css").write_text(grain)
+        (site / "resources.html").write_text('<!doctype html><link rel="stylesheet" href="css/grain.css">')
+        (site / "prints.html").write_text('<!doctype html><link rel="stylesheet" href="css/gone.css">')
         cases = [("learn.html", False, "lazy import of three.js passes"),
                  ("make.html", True, "static import chain reaching three.js fails"),
                  ("plaques.html", True, "fetch() of a 700 KB file over a 600 KB budget fails"),
-                 ("faq.html", True, "12 requests over a budget of 10 fails")]
+                 ("faq.html", True, "12 requests over a budget of 10 fails"),
+                 ("resources.html", False, "url(#id) inside a data: URI is not a missing file (BUG-813)"),
+                 ("prints.html", True, "a stylesheet that does not exist fails")]
         for name, should_fail, label in cases:
             fails = gate(site, budgets={name: BUDGETS[name]}, quiet=True)
             failed = bool(fails)
@@ -171,7 +180,8 @@ def selftest():
         fails = gate(site, budgets={}, site_cap=100 * KB, quiet=True)
         print(("PASS " if fails else "FAIL ") + "site over the cap fails")
         bad += not fails
-    print(f"selftest: {5 - bad}/5 passed")
+    total = len(cases) + 1
+    print(f"selftest: {total - bad}/{total} passed")
     return bad == 0
 
 

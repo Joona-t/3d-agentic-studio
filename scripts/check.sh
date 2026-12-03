@@ -29,6 +29,9 @@ python3 scripts/build_site.py --check-links
 step "page-weight budget on dist/ (+ iCloud eviction check)"
 python3 scripts/budget.py dist
 
+step "layout + contrast: every page x 4 widths x 7 themes, every reading font (headless Chrome, self-tests must fail)"
+LAYOUT="$(node scripts/layout_check.mjs)" || { echo "$LAYOUT" | python3 -c 'import json,sys; r=json.load(sys.stdin); [print(k, v) for k, v in r.items() if k not in ("runs", "total") and v]'; exit 1; }
+
 # Contrast and other accessibility checks come from Lighthouse's accessibility category in perf.sh (gate: >= 95);
 # the LoveSpark audit-contrast.py script audits the browser extensions' token sheets, not this site.
 

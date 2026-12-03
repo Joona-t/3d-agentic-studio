@@ -423,3 +423,57 @@ the live site (not published), the release upload (not made).
 
 RSI: one session -> the top loss was a check that passed what a screenshot caught (BUG-808) -> covered/cramped tests
 added, each proven on a real defect; the flaky single-run Lighthouse gate (2 false failures) -> median of three on failure.
+
+## 2026-12-04 — v0.8.5, themes, reading fonts, only what was printed
+
+Joona, 2026-12-04: "let us get our glyph grid themes and our Korean themes onto 3D Agentic Studio. Have the different
+fonts as well ... We'll only list the prints that I have printed. So check the printer history for everything that I've
+printed through there."
+
+- **ITER-815** Theme and font menu in the top bar (`js/theme.js`, `picker()` in `build_pages.py`): Studio (default),
+  Glyph Cream and Glyph Basalt (the lovespark.love glyph field, Cinzel + EB Garamond, film grain), and the four Korean
+  themes from the fleet dashboard (Seoul Y2K, Gingham Sticker, Holo Mochi, Neon Usagi, read in Lexend). Reading fonts:
+  Studio, Serif, Sans, Lexend, Comfortaa, Atkinson Hyperlegible, OpenDyslexic (all OFL, copied from the fleet
+  dashboard; `fonts/OFL-theme-fonts.txt`). The choice is kept in `localStorage` (`studio-prefs`) and applied before
+  first paint by one inline boot script whose SHA-256 is in the CSP (`script-src 'self' 'sha256-…'`). The optional
+  fonts live in `css/theme-fonts.css`, loaded only once a theme or font other than the default is picked, so the
+  default pages keep their request budget (home: 10 requests, 140 KB). The CSS was tokenised for this: every border is
+  `--frame`, every hard shadow `--shade`, text on ink `--on-ink`, plus `--heading`, `--topbar-bg`, `--pic-bg`,
+  `--tag-ink`, `--page-bg`. The glyph field (`js/glyph-field.js`, ported from lovespark.love) runs only in the Glyph
+  and Korean themes and re-tints on a theme change.
+- **ITER-816** Only printed work is listed (`data/listing.json`), checked against the A1's storage list in Bambu Studio
+  (2025-07-30 to 2026-12-04). Off the site until there are prints and photos: the 25 current C.C. plaque concepts
+  (`plaques.html`; older 195 mm versions of CC 7, 11, 13, 15 and 18 were printed, no photos yet), the IH1 phone case
+  (`phone-cases.html`; the first printed case stays in Projects), the three Zoro plaques, Shenron Dragon Ball and Dragon
+  Portrait, and the Roman Caesar, she-wolf and Colosseum files, the standalone koi and axolotl files. `build_pages.py`
+  drops links to unlisted pages; `build_site.py` stops staging their release files (192 files, 1,371 MB -> 14 files,
+  325 MB) and filters the anime viewer's data, so the viewer cannot load an unprinted mesh.
+- The Pantheon's lead photo is now the red one (Joona, 2026-12-04: "I prefer the red one. The contrast came out
+  amazing for that."): home hero, home and Projects cards, the print log and the Sculptures gallery.
+- **BUG-812** Themes broke contrast in places the light theme never showed: tag pills in Basalt and Neon (1.04–1.5:1),
+  board captions on a white mat under dark ink, the hero sticker, the ✦ logo mark (Neon 2.52:1; Cream, Seoul Y2K and Holo Mochi 3.46–3.86:1, found by the full matrix: one fixed near-black ink on its pastel-to-orange fill), the pressed
+  version tab keeping `#fff`, notices taking the theme's light ink on their pale fill. Root cause: colours written as
+  literals or as `--ink` where the meaning was "dark text on a pastel fill". Fixed with `--tag-ink`, `--pill-pink`,
+  mats on `--sheet`, notices pinned to dark ink. Class fix: the layout check gained a `contrast` test (WCAG AA,
+  translucent fills composited, a gradient judged by its worst stop) and now runs every page in all 7 themes.
+- **BUG-813** `budget.py` read the `url(#n)` inside the grain's SVG data URI as a missing file `css/%23n`. Quoted data
+  URIs are now stripped before scanning; two self-test cases added (data URI passes, a missing stylesheet fails).
+- **BUG-814** In OpenDyslexic the eyebrow ran into the h1 and headings sat on the cards below (its tall ascenders at
+  line-height 1.12). Dyslexic headings get line-height 1.4 and .6em below; a self-test undoes it.
+- **ITER-817** The layout check runs headless (`scripts/layout_check.mjs`: serves `dist/`, drives headless Chrome over
+  the DevTools protocol, removes its scripts from `dist/` on exit) and is a step in `check.sh`. In the desktop app's
+  browser pane a hidden tab throttled timers and the matrix crawled; headless does the full matrix (504 page loads) in 337 s. It removes its two scripts from `dist/` on exit, and
+  on SIGINT/SIGTERM too (a killed run had left a 182 MB Chrome profile behind).
+- The phone-width "Theme" label is hidden under 700 px (the check flagged it clipped and covered at 320 px).
+- The Sculptures notice renders only when a piece has an honest note (it rendered empty for the koi).
+
+Checks: `check.sh` (full): budgets ok (home 10 requests / 139 KB, sculptures 134 KB, site 46.4 MB of 60), 18 links
+0 dead; layout + contrast 504 runs, 0 problems, 9/9 self-tests fail as they should (table in `scripts/layout_check.md`);
+Lighthouse mobile on 8 pages perf 98–100, a11y 95–100, LCP 1517–1818 ms, CLS 0, TBT 0 (one run each). The first full
+`check.sh` run stopped after the layout step on a quoting error in a summary line I added (removed; the driver prints
+that line itself); Lighthouse was then run on the same `dist/`. Screenshots looked at: home in all 7 themes, the menu
+open in Neon Usagi + Lexend, Sculptures at 375 px in Glyph Cream.
+
+RSI: one session -> top loss: a contrast class (BUG-812) that only shows in themes the old check never ran, and
+the first matrix run was against a stale build (killed and rerun, ~3 min lost) -> contrast test + every theme and font in
+the gate, 9 self-tests each proven to fail; the build now runs inside `check.sh` before the matrix, so it cannot be stale.

@@ -20,14 +20,25 @@ second on first read (measured 2026-10-30; `scripts/budget.py` fails on any evic
 | Page | Built from |
 |---|---|
 | `index.html`, `learn.html` (with the FAQ), `make.html`, `projects.html` (with the real prints), `resources.html`, `404.html` | `scripts/build_pages.py` (text) |
-| `plaques.html` | `pages/_legacy-index.html` sections + `data/catalog.json` (viewer: `js/app.js`) |
+| `plaques.html` | `pages/_legacy-index.html` sections + `data/catalog.json` (viewer: `js/app.js`); **unlisted** until printed |
 | `anime-plaques.html` | `data/anime-plaques.json` (viewer: `js/anime.js`) |
-| `phone-cases.html` | `data/phone-cases.json` (viewer: `js/phone.js`) |
+| `phone-cases.html` | `data/phone-cases.json` (viewer: `js/phone.js`); **unlisted** until printed |
+| `sculptures.html` | `data/sculptures.json` |
 | `bookmarks.html` | `data/bookmarks.json` (viewer: `js/bookmarks.js`) |
 
 Every 3D view starts as a picture with an **Open in 3D** button; `js/viewer.js` and `vendor/three.bundle.js`
 (three.js, one minified module from `scripts/bundle_three.sh`) load only after that click. Viewer meshes are
 decimated, gzipped copies in `media/viewer/` (`scripts/viewer_meshes.py`); the print-resolution files are the downloads.
+
+**Only printed work is listed.** `data/listing.json` names the pages and anime items that stay off the site until they
+have been printed and photographed (checked against the printer's history in Bambu Studio). The build drops links to
+unlisted pages, skips their release files and filters the viewers' data. To list one, take it out of that file.
+
+**Themes and reading fonts** (top-bar menu, `js/theme.js`): Studio, Glyph Cream, Glyph Basalt and four Korean themes;
+seven reading fonts including Atkinson Hyperlegible and OpenDyslexic. Kept in `localStorage`, applied before first
+paint by an inline script whose hash is in the CSP (`THEME_BOOT` in `build_pages.py`: change the script and the hash
+follows). The extra fonts (`css/theme-fonts.css`) load only after a non-default pick. Colours are tokens in
+`css/studio.css` (`--frame`, `--shade`, `--tag-ink`, …): a new theme sets every token, then passes the layout check.
 
 ## Sources (symlinks, never edited)
 
@@ -44,7 +55,8 @@ scripts/check.sh --fast
 
 `check.sh` runs, in order: the budget self-test, `build_catalog.py`, `viewer_meshes.py`, `build_catalog.py` again
 (now pointing at the viewer meshes), `build_projects.py`, `build_pages.py`, `build_site.py --check-links`,
-`budget.py dist`, the contrast audit, and (without `--fast`) `perf.sh` (Lighthouse, mobile, on `dist/`).
+`budget.py dist`, the headless layout and contrast check (`layout_check.mjs`: every page × 4 widths × 7 themes, every
+reading font, self-tests that must fail), and (without `--fast`) `perf.sh` (Lighthouse, mobile, on `dist/`).
 `make_media.py` (plaque thumbnails and concept crops, WebP) runs only when the concept sheets or stencils change.
 
 ## Gates (all must pass before a commit)
@@ -53,6 +65,8 @@ scripts/check.sh --fast
   three.js or mesh before a click), site ≤ 60 MB, no iCloud-evicted file in the repo. `--selftest` proves it can fail.
 - `scripts/perf.sh`: Lighthouse mobile, Performance ≥ 95 (guide) / ≥ 90 (project), Accessibility ≥ 95,
   LCP ≤ 2.0 s, CLS < 0.05, TBT ≤ 200 ms. Reports in `perf/<stamp>/`.
+- `node scripts/layout_check.mjs`: no sideways scroll, clipped, overlapping, covered or cramped text and WCAG AA
+  contrast on every page, width, theme and font; `total: 0` and every self-test above 0 (`scripts/layout_check.md`).
 - `scripts/build_site.py --check-links`: every outbound link alive (MakerWorld must be opened by hand), no home
   paths, file ≤ 95 MB.
 
@@ -81,7 +95,6 @@ Preview: `python3 -m http.server 8779 --bind 127.0.0.1 --directory dist`.
 2. If any print file changed, make a new release tag and upload the changed `dist/release/*` files; otherwise keep the last tag.
    The sculptures downloads (`data/sculptures.json`) are read from the `3d-prints` worktrees that sit beside this repo
    (`../forge-print-archive`, `../3dp-koi`, `../3dp-pantheon`) and from `downloads/` (git-ignored); the build stops if one is missing.
-   Run the layout check too (`scripts/layout_check.md`): `total: 0` at 1280/768/375/320 px.
 3. `python3 scripts/build_site.py --check-links --release-base https://github.com/Joona-t/3d-agentic-studio/releases/download/<tag>/`
    (system `python3`: the venv's Python failed every HTTPS request in the link check on 2026-11-08).
 4. Copy `dist/` (no `release/`) over `3d-agentic-studio/` in `Joona-t.github.io`, commit, run the `~/CLAUDE.md` pre-push

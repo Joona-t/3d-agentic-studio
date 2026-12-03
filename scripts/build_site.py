@@ -71,6 +71,9 @@ def main():
 
     cat = json.loads((ROOT / "data" / "catalog.json").read_text())
     release, seen = {}, {}
+    # Pages not listed (data/listing.json: their designs were never printed) are not built, so their files are not
+    # staged for the release either; their data still ships because the pages' builders read it.
+    unlisted = set(json.loads((ROOT / "data" / "listing.json").read_text())["unlisted_pages"])
 
     def stage(src_rel, name):
         src = (ROOT / src_rel).resolve()
@@ -93,13 +96,13 @@ def main():
                     v["meshes"][f"{part}_source"] = m     # download-only version: no 3D preview, no path into assets/
                     v["meshes"][part] = None
             for f in v["files"]:
-                if f["exists"]:
+                if f["exists"] and "plaques.html" not in unlisted:
                     f["source_path"] = f["path"]
                     f["path"] = stage(f["path"], release_name(f, v))
             if v.get("signature", {}).get("image"):
                 shutil.copy2(ROOT / v["signature"]["image"], DIST / "media" / "signature.png")
                 v["signature"]["image"] = "media/signature.png"
-    for f in phone_data.get("ih1", {}).get("files", []):
+    for f in ([] if "phone-cases.html" in unlisted else phone_data.get("ih1", {}).get("files", [])):
         f["source_path"] = f["path"]
         f["path"] = stage(f["path"], Path(f["path"]).name)
     (DIST / "data" / "phone-cases.json").write_text(json.dumps(phone_data, indent=1, ensure_ascii=False))
@@ -116,12 +119,14 @@ def main():
     if x["stand"]["exists"] and not x["stand"]["mesh"].startswith("media/viewer/"):
         raise SystemExit("the stand has no viewer mesh: run scripts/viewer_meshes.py, then build_catalog.py")
     anime = json.loads((ROOT / "data" / "anime-plaques.json").read_text())
+    printed = set(json.loads((ROOT / "data" / "listing.json").read_text())["printed_anime"])
+    anime["items"] = [it for it in anime["items"] if it["id"] in printed]   # only printed plaques ship (data/listing.json)
     for it in anime["items"]:
         if it.get("download_exists"):
             it["download"] = stage(it["download"], f"anime-plaque-{it['id']}{Path(it['download']).suffix}")   # the archive reuses CC_n names
     (DIST / "data" / "anime-plaques.json").write_text(json.dumps(anime, indent=1))
     for k in ("stand", "zip"):
-        if x[k]["exists"]:
+        if x[k]["exists"] and "plaques.html" not in unlisted:
             x[k]["path"] = stage(x[k]["path"], Path(x[k]["path"]).name)
     (DIST / "docs").mkdir()
     for k, p in x["docs"].items():
