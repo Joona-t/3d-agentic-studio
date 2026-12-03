@@ -13,3 +13,4 @@ cases/*/__pycache__/
 .venv
 models-cache
 perf/
+downloads/

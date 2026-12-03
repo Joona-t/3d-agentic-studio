@@ -1,0 +1,256 @@
+{
+ "_how_to": "One object per piece on sculptures.html. files[].path is relative to this repo (the source repos sit beside it); scripts/build_site.py stages each file into the release with its own name and checks it exists. photos and clip come from scripts/add_media.py. Facts come from each piece's project README in the 3d-prints repo.",
+ "licence": {
+  "name": "CC BY-NC 4.0",
+  "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "summary": "Free to download, print, remix and share for non-commercial use, with credit to 3D Agentic Studio."
+ },
+ "pieces": [
+  {
+   "id": "pantheon",
+   "title": "Pantheon lamp cover",
+   "kind": "my_design",
+   "tagline": "A Roman temple that glows",
+   "status": [
+    [
+     "ok",
+     "printed"
+    ],
+    [
+     "ok",
+     "our own design"
+    ]
+   ],
+   "story": "The Pantheon in Rome, as a cover for a small colour-changing LED lamp. It is written as code from the real building's proportions: the drum is as tall as the dome is wide, five rings of coffers step up the dome, and the oculus is open at the top. The coffers are 1.2 mm thin, so the light comes through them. We printed a flat fit gauge first to check it clears the lamp, then the cover.",
+   "facts": {
+    "Size": "207 × 244 × 180 mm, one piece",
+    "Printer": "Bambu Lab A1, 0.4 mm nozzle, 0.20 mm layers",
+    "Filament": "Bambu PETG Translucent, teal",
+    "Print time": "26 h 41 min, about 550 g (slicer estimate)",
+    "Lamp": "Fits a 91 × 150 mm round LED lamp; print the gauge first if yours differs"
+   },
+   "honest": "The print in the photos has tree supports under the porch roof. Peel them slowly: the porch columns are thin.",
+   "photos": [
+    "media/prints/pantheon-green.webp",
+    "media/prints/pantheon-red.webp",
+    "media/prints/pantheon-blue.webp",
+    "media/prints/pantheon-cyan.webp",
+    "media/prints/pantheon-bed.webp",
+    "media/prints/pantheon-gauge.webp"
+   ],
+   "clip": {
+    "src": "media/clips/pantheon-lamp.mp4",
+    "poster": "media/clips/pantheon-lamp.webp",
+    "caption": "From the printer to the lamp: the cover printing, then lit in four colours."
+   },
+   "files": [
+    {
+     "label": "Cover, Bambu Studio project for the A1",
+     "path": "../3dp-pantheon/projects/lamp-lanterns/plates/Pantheon_cover_A1_PETG_Translucent.3mf",
+     "name": "Pantheon_cover_A1_PETG_Translucent.3mf",
+     "printed": true
+    },
+    {
+     "label": "Fit gauge, print this first (31 min)",
+     "path": "downloads/pantheon/Pantheon_fit_gauge_A1_PETG_Translucent.3mf",
+     "name": "Pantheon_fit_gauge_A1_PETG_Translucent.3mf",
+     "printed": true
+    },
+    {
+     "label": "Cover, STL for any slicer",
+     "path": "../3dp-pantheon/projects/lamp-lanterns/stl/pantheon_cover.stl",
+     "name": "pantheon_cover.stl",
+     "printed": "pantheon_cover.stl"
+    },
+    {
+     "label": "Fit gauge, STL",
+     "path": "../3dp-pantheon/projects/lamp-lanterns/stl/pantheon_fit_gauge.stl",
+     "name": "pantheon_fit_gauge.stl",
+     "printed": true
+    }
+   ]
+  },
+  {
+   "id": "roman",
+   "title": "Roman set: bust, statues and Atlas",
+   "kind": "ai3d",
+   "tagline": "Faceted marble, printed in silk",
+   "status": [
+    [
+     "ok",
+     "printed"
+    ],
+    [
+     "lav",
+     "AI image-to-3D"
+    ]
+   ],
+   "story": "A faceted Roman youth raising his arm with a book at his hip, a matching bust, and Atlas kneeling under the celestial globe. Each started as a picture from a local image model on our own computer; a second local model turned the picture into a 3D shape, and our scripts made it a closed, printable solid with a flat base.",
+   "facts": {
+    "Sizes": "Statues 200 mm, bust 120 mm, Atlas 180 mm tall",
+    "Printer": "Bambu Lab A1, 0.4 mm nozzle",
+    "Filament": "Purple silk (the exact spool was not recorded)",
+    "Supports": "Tree supports for the raised arm, the book and the globe"
+   },
+   "honest": "Each model has about a million triangles, so the STL files are around 50 MB. Caesar, the she-wolf and the Colosseum are made and checked but not printed yet.",
+   "photos": [
+    "media/prints/roman-set.webp",
+    "media/prints/roman-statue.webp",
+    "media/prints/roman-shelf.webp",
+    "media/prints/roman-atlas-bed.webp"
+   ],
+   "clip": {
+    "src": "media/clips/atlas.mp4",
+    "poster": "media/clips/atlas.webp",
+    "caption": "Atlas, 180 mm, in the hand."
+   },
+   "files": [
+    {
+     "label": "Statue, orator, 200 mm",
+     "path": "../forge-print-archive/projects/roman-statue/stl/roman_statue_orator_200mm.stl",
+     "name": "roman_statue_orator_200mm.stl",
+     "printed": true
+    },
+    {
+     "label": "Statue, long drapery, 200 mm",
+     "path": "../forge-print-archive/projects/roman-statue/stl/roman_statue_draped_200mm.stl",
+     "name": "roman_statue_draped_200mm.stl",
+     "printed": true
+    },
+    {
+     "label": "Bust, 120 mm",
+     "path": "../forge-print-archive/projects/roman-statue/stl/roman_bust_120mm.stl",
+     "name": "roman_bust_120mm.stl",
+     "printed": true
+    },
+    {
+     "label": "Atlas, 180 mm, Bambu Studio project",
+     "path": "../forge-print-archive/projects/roman-statue/stl/atlas_titan_180mm.3mf",
+     "name": "atlas_titan_180mm.3mf",
+     "printed": true
+    },
+    {
+     "label": "Atlas, 180 mm, STL",
+     "path": "../forge-print-archive/projects/roman-statue/stl/atlas_titan_180mm.stl",
+     "name": "atlas_titan_180mm.stl",
+     "printed": true
+    },
+    {
+     "label": "Caesar with laurel, 130 mm",
+     "path": "../forge-print-archive/projects/roman-statue/stl/roman_caesar_laurel_130mm.stl",
+     "name": "roman_caesar_laurel_130mm.stl",
+     "printed": false
+    },
+    {
+     "label": "She-wolf with the twins, 110 mm",
+     "path": "../forge-print-archive/projects/roman-statue/stl/roman_she_wolf_110mm.stl",
+     "name": "roman_she_wolf_110mm.stl",
+     "printed": false
+    },
+    {
+     "label": "Colosseum ruin, 142 mm across",
+     "path": "../forge-print-archive/projects/roman-statue/stl/roman_colosseum_70mm.stl",
+     "name": "roman_colosseum_70mm.stl",
+     "printed": false
+    }
+   ]
+  },
+  {
+   "id": "koi",
+   "title": "Koi in a book nook",
+   "kind": "ai3d",
+   "tagline": "Leaping out of a carved wave",
+   "status": [
+    [
+     "ok",
+     "printed"
+    ],
+    [
+     "lav",
+     "AI image-to-3D"
+    ]
+   ],
+   "story": "A koi leaping out of an ukiyo-e wave, in translucent teal so the light catches every facet. We scaled it to 164.6 mm so it fills a nook between the books, and checked that it slides in before printing.",
+   "facts": {
+    "Size": "164.6 mm tall (book-nook version); 140 mm stand-alone version",
+    "Printer": "Bambu Lab A1, 0.4 mm nozzle",
+    "Filament": "Bambu PETG Translucent, teal",
+    "Supports": "Tree supports"
+   },
+   "honest": "The 140 mm stand-alone koi is checked in the slicer but not printed yet.",
+   "photos": [
+    "media/prints/koi-bed.webp",
+    "media/prints/koi-nook.webp",
+    "media/prints/koi-nook-top.webp"
+   ],
+   "files": [
+    {
+     "label": "Koi for the book nook, Bambu Studio project",
+     "path": "../3dp-koi/projects/translucent-trio/book-nook/plates/Koi_book_nook_teal_A1_PETG_Translucent.3mf",
+     "name": "Koi_book_nook_teal_A1_PETG_Translucent.3mf",
+     "printed": true
+    },
+    {
+     "label": "Koi for the book nook, STL",
+     "path": "../3dp-koi/projects/translucent-trio/book-nook/stl/koi_nook_teal.stl",
+     "name": "koi_nook_teal.stl",
+     "printed": true
+    },
+    {
+     "label": "Koi, 140 mm, Bambu Studio project",
+     "path": "../3dp-koi/projects/translucent-trio/plates/Koi_teal_140mm_A1_PETG_Translucent.3mf",
+     "name": "Koi_teal_140mm_A1_PETG_Translucent.3mf",
+     "printed": false
+    }
+   ]
+  },
+  {
+   "id": "dragon",
+   "title": "Dragon coiled on a ball",
+   "kind": "ai3d",
+   "tagline": "One colour and two",
+   "status": [
+    [
+     "warn",
+     "printed, with issues"
+    ],
+    [
+     "lav",
+     "AI image-to-3D"
+    ]
+   ],
+   "story": "An East Asian dragon spiralling once around the front of a ball on a cloud base. Our first version hid part of the body behind the ball, and the 3D model came out cut off there, so we changed the picture until the whole body was in view. The two-colour version paints the dragon teal and the ball and clouds orange, swapping filament on one nozzle.",
+   "facts": {
+    "Size": "70 mm tall (two-colour plate)",
+    "Printer": "Bambu Lab A1 with the AMS lite",
+    "Filament": "Bambu PETG Translucent, teal and orange; the one-colour print is translucent pink",
+    "Print time": "12 h 11 min, 127 g (two colours, slicer estimate)"
+   },
+   "honest": "The pink dragon on the right is complete. The two-colour print on the left did not finish: the top of the ball is open and the arch of the body over it is missing. The cause is not recorded yet.",
+   "photos": [
+    "media/prints/dragon-pair.webp",
+    "media/prints/dragon-pair-side.webp"
+   ],
+   "files": [
+    {
+     "label": "Two colours, 70 mm, Bambu Studio project (painted)",
+     "path": "../3dp-koi/projects/translucent-trio/plates/Dragon_teal_on_orange_70mm_A1_PETG_Translucent_2colour.3mf",
+     "name": "Dragon_teal_on_orange_70mm_A1_PETG_Translucent_2colour.3mf",
+     "printed": true
+    },
+    {
+     "label": "One colour, STL (scale as you like)",
+     "path": "../3dp-koi/projects/translucent-trio/stl/dragon_2colour_70mm.stl",
+     "name": "dragon_2colour_70mm.stl",
+     "printed": "dragon_front_coil.stl"
+    },
+    {
+     "label": "Axolotl on a rock, 100 mm, Bambu Studio project",
+     "path": "../3dp-koi/projects/translucent-trio/plates/Axolotl_pink_100mm_A1_PETG_Translucent.3mf",
+     "name": "Axolotl_pink_100mm_A1_PETG_Translucent.3mf",
+     "printed": false
+    }
+   ]
+  }
+ ]
+}

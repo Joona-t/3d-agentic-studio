@@ -15,10 +15,10 @@ SITE = "3D Agentic Studio"
 
 NAV = [("index.html", "Home"), ("learn.html", "Learn"), ("make.html", "Make your own"), ("projects.html", "Projects"),
        ("resources.html", "Resources")]   # FAQ lives on Learn, real prints on Projects (plan 2026-10-30, Step 4)
-PROJECT_PAGES = {"plaques.html", "phone-cases.html", "bookmarks.html", "anime-plaques.html"}
+PROJECT_PAGES = {"plaques.html", "phone-cases.html", "bookmarks.html", "anime-plaques.html", "sculptures.html"}
 
 TAG = {"fan_art": '<span class="tag tag-pink">fan art</span>', "my_design": '<span class="tag tag-mint">my design</span>',
-       "ai": '<span class="tag tag-lav">AI-generated concept</span>'}
+       "ai": '<span class="tag tag-lav">AI-generated concept</span>', "ai3d": '<span class="tag tag-lav">AI image-to-3D</span>'}
 RESULT = {"success": ("ok", "Printed OK"), "printed": ("ok", "Printed"), "issues": ("warn", "Printed, with issues"),
           "failed": ("bad", "Print failed")}
 
@@ -152,6 +152,11 @@ def legacy_sections():
 
 # ---------------------------------------------------------------- pages
 
+def shenron_photo(prints):
+    p = next(p for p in prints["prints"] if p["id"].startswith("shenron"))
+    return sized(p["photos"][0], 600)
+
+
 def best_print(prints):
     """The print to show first: the latest success with a photo, else the first with a photo."""
     with_photo = [p for p in prints["prints"] if p["photos"]]
@@ -162,8 +167,8 @@ def best_print(prints):
 def home(prints, phone, bm, cat, anime):
     p0 = best_print(prints)
     cards = [
-        ("anime-plaques.html", sized(p0["photos"][0], 600), "Zoro & Shenron plaques", "Six engraved plaques; the Shenron one is printed and on the shelf. Two to four colours, one nozzle.", ["fan_art", "ai"], "printed · four colours"),
-        ("plaques.html", "media/thumbs/cc2.webp", "Shelf plaques", "25 flat two-colour plaques with a drawing carved into the face. Good first project: flat, no moving parts.", ["fan_art", "ai"], f"{cat['summary']['sliced_ok']}/25 slice clean · not printed yet"),
+        ("sculptures.html", "media/prints/pantheon-green-600.webp", "Sculptures and lamps", "A glowing Pantheon lamp cover, a Roman set, a koi and a dragon. Printed, photographed, and free to download.", ["my_design", "ai3d"], "printed · free files"),
+        ("anime-plaques.html", shenron_photo(prints), "Zoro & Shenron plaques", "Six engraved plaques; the Shenron one is printed and on the shelf. Two to four colours, one nozzle.", ["fan_art", "ai"], "printed · four colours"),
         ("phone-cases.html", phone["ih1"]["designs"][0]["render"], "Phone cases", "Our own flexible TPU case, designed from Apple's published dimensions, with sculpted backs. Free files.", ["my_design", "ai"], "slice clean · not printed yet"),
         ("bookmarks.html", "media/prints/bleach-9773-600.webp", "Bookmarks", "Thin two-colour bookmarks. Small, quick, cheap: the easiest way to start.", ["fan_art"], "printed and published"),
     ]
@@ -180,7 +185,7 @@ def home(prints, phone, bm, cat, anime):
 <div class="hero-art"><div class="frame"><img src="{E(sized(p0['photos'][0], 800))}" alt="{E(p0['title'])}, a real print" width="600" height="800" fetchpriority="high" decoding="async"></div><div class="note" aria-hidden="true">real print ✦ not a render</div></div>
 </div></section>
 {section("why", "Why this site exists", "Not a portfolio. An invitation.", '''<div class="plain-prose">
-<p>This isn't a showcase of my work. The prints here are only examples. I've made many more that aren't on this site (lately a test frame for a small screen, a 20 cm ruler and the head of a little desk robot), and sharing all of it isn't the point. This is a one-off project, made to give you ideas.</p>
+<p>The prints here are examples to learn from, each with its files, its checks and its mistakes. Our favourites are on <a href="sculptures.html">Sculptures and lamps</a>, free to download and print. There are more that aren't here yet (lately a test frame for a small screen, a 20 cm ruler and the head of a little desk robot).</p>
 <p>If you've never used CAD, that's fine. CAD (computer-aided design) is the software people use to draw objects in 3D, and it takes time to learn. Working with an agent, you don't have to start there: you say what you want, the agent writes the code that builds the shape, and you judge what comes back.</p>
 <p><strong>Whether you see yourself as creative or not, if you have an idea, AI can help you make it.</strong> That's the beauty of AI, and it's where things are heading.</p>
 </div>''')}
@@ -267,13 +272,15 @@ def make(leg):
 def projects(cat, phone, bm, prints, anime):
     p0 = best_print(prints)
     rows = [
-        ("anime-plaques.html", sized(p0["photos"][0], 600), "Zoro & Shenron plaques", "Six fan-art plaques, One Piece and Dragon Ball", "Engraved 195 mm plaques rebuilt from illustrated concepts. The four-colour Shenron is printed and on the shelf.",
+        ("sculptures.html", "media/prints/pantheon-green-600.webp", "Sculptures and lamps", "Pantheon lamp, Roman set, koi, dragon", "Our favourite prints so far, each with photos, what we learned and the files, free. The Pantheon is our own design; the others came from a picture through an image-to-3D model.",
+         ["my_design", "ai3d"], [("ok", "printed"), ("ok", "free files"), ("warn", "one print with issues")]),
+        ("anime-plaques.html", shenron_photo(prints), "Zoro & Shenron plaques", "Six fan-art plaques, One Piece and Dragon Ball", "Engraved 195 mm plaques rebuilt from illustrated concepts. The four-colour Shenron is printed and on the shelf.",
          ["fan_art", "ai"], [("ok", "printed"), ("ok", "3D shapes"), ("warn", "five not printed yet")]),
         ("plaques.html", "media/thumbs/cc11.webp", "Shelf plaques", "C.C. from Code Geass, 25 concepts", "Flat 225 mm two-colour plaques with the artwork carved 1 mm into the face; a signed 195 mm version of every concept.",
          ["fan_art", "ai"], [("ok", "25 concepts"), ("ok", "3D shapes"), ("ok", "25/25 slice clean"), ("none", "not printed yet")]),
         ("phone-cases.html", phone["ih1"]["designs"][0]["render"], "Phone cases", "iPhone 14 Pro Max, flexible TPU", "Our own case from Apple's published numbers, three sculpted backs, free files. The first case we ever printed didn't fit; this page shows what we changed.",
          ["my_design", "ai"], [("ok", "our own design"), ("ok", "3D shapes"), ("ok", "slice clean"), ("none", "not printed yet")]),
-        ("bookmarks.html", "media/prints/bleach-9760-600.webp", "Bookmarks", "Bleach: Ichigo, Hollow, Byakuya", "Thin red-and-yellow bookmarks with a raised two-colour design and a tassel hole.",
+        ("bookmarks.html", "media/prints/bleach-9760-600.webp", "Bookmarks", "Bleach: raised art and bamboo-style engravings", "Two printed collections: Ichigo, Hollow and Byakuya, plus woodgrain Kenpachi, Shinji and Mayuri.",
          ["fan_art"], [("ok", "printed"), ("ok", "published on MakerWorld")]),
     ]
     out = ""
@@ -359,13 +366,15 @@ def phone_page(ph):
 
 
 def bookmarks_page(bm, prints):
+    bamboo = [p for p in prints["prints"] if p["id"] == "bleach-bamboo-trio-2026-09"]
+    bamboo_section = section("bamboo", "Engraved collection", "Bamboo-style bookmarks", '<p>Kenpachi Zaraki, Shinji Hirako and Mayuri Kurotsuchi, with Japanese names, full figures and an engraved woodgrain texture. Printed in yellow and red PLA.</p>' + '<div class="prints">' + prints_cards({"prints": bamboo}) + '</div><figure class="board"><img src="media/prints/bleach-bamboo-concept.webp" alt="AI-generated design concept for the three bamboo-style Bleach bookmarks" loading="lazy" width="1000" height="1200"><figcaption>AI-generated concept · design illustration, not a photograph.</figcaption></figure><p class="notice">MakerWorld upload in preparation. The bamboo set’s download link will be added after publication and source attribution.</p>') if bamboo else ""
     photos = next(p for p in prints["prints"] if p["project"] == "bookmarks")["photos"]
     ph = "".join(f'<figure><a href="{E(x)}"><img src="{E(sized(x, 600))}" alt="Printed Bleach bookmark, photo {i + 1} of {len(photos)}" {"fetchpriority=\"high\"" if i == 0 else "loading=\"lazy\""} width="600" height="800"></a></figure>' for i, x in enumerate(photos))
     tabs = "".join(f'<button type="button" role="tab" aria-selected="{str(i == 0).lower()}" data-bm="{E(it["id"])}">{E(it["name"])}</button>' for i, it in enumerate(bm["items"]))
     board = f'<figure class="board"><img src="{E(bm["concept_board"]["image"])}" alt="AI-generated concept board of red and yellow Bleach bookmark designs" loading="lazy"><figcaption>{TAG["ai"]} The concept board the designs were chosen from.</figcaption></figure>' if bm.get("concept_board") else ""
     return page_hero("Project · fan art", "Bookmarks",
-                     "Three thin bookmarks of characters from Bleach, printed in red and yellow PLA. Small, quick and cheap: the easiest kind of project to start with.",
-                     f'<div class="tags" style="margin:8px 0 0">{TAG["fan_art"]}<span class="stage ok">printed</span><span class="stage ok">published</span></div><div class="btn-row" style="margin-top:16px"><a class="btn btn-primary" href="{E(bm["makerworld"])}" rel="noopener">Download on MakerWorld</a></div>') + \
+                     "Two collections of Bleach bookmarks, printed in red and yellow PLA: raised character artwork and bamboo-style engravings. Small, quick and cheap: an approachable first project.",
+                     f'<div class="tags" style="margin:8px 0 0">{TAG["fan_art"]}<span class="stage ok">printed</span><span class="stage ok">original trio published</span></div><div class="btn-row" style="margin-top:16px"><a class="btn btn-primary" href="{E(bm["makerworld"])}" rel="noopener">Original trio on MakerWorld</a></div>') + \
         section("photos", "Real prints", "Printed and photographed", f'<div class="photos">{ph}</div>') + \
         section("viewer", "In 3D", "The published files, in 3D", f"""<p class="muted">These are the exact files on MakerWorld, split into their two colours. Pick a bookmark, then open it in 3D.</p>
 <div class="version-tabs" role="tablist" aria-label="Bookmark">{tabs}</div>
@@ -374,7 +383,40 @@ def bookmarks_page(bm, prints):
         section("how", "How they're made", "Construction", f"""<p>{E(bm["construction"])}</p>
 <dl class="kv"><dt>Size</dt><dd>{' × '.join(str(x) for x in bm['size_mm'])} mm</dd><dt>Printer</dt><dd>{E(bm['printer'])}</dd><dt>Colours</dt><dd>Ichigo and Byakuya: red base, yellow art. Hollow: yellow base, red art.</dd></dl>
 <p class="small muted">Source: <code>{E(bm["construction_source"])}</code></p>{board}""") + \
-        section("get", "Get the files", "Download", f'<p>The three Bambu Studio projects are free on MakerWorld for personal use. Downloads live there so the files have one home and one licence.</p><p><a class="btn btn-primary" href="{E(bm["makerworld"])}" rel="noopener">Open on MakerWorld</a></p>')
+        bamboo_section + \
+        section("get", "Get the files", "Download the original trio", f'<p>The three Bambu Studio projects are free on MakerWorld for personal use. Downloads live there so the files have one home and one licence.</p><p><a class="btn btn-primary" href="{E(bm["makerworld"])}" rel="noopener">Open on MakerWorld</a></p>')
+
+
+def sculptures_page(sc):
+    lic = sc["licence"]
+    def mb(n):
+        return f"{n / 1e6:.1f} MB" if n >= 1e6 else f"{max(1, round(n / 1e3))} KB"
+    out = ""
+    for i, p in enumerate(sc["pieces"]):
+        first = i == 0
+        ph = "".join(f'<figure><a href="{E(x)}"><img src="{E(sized(x, 600))}" alt="{E(p["title"])}, photo {k + 1} of {len(p["photos"])}" {"fetchpriority=\"high\"" if first and k == 0 else "loading=\"lazy\""} width="600" height="800"></a></figure>' for k, x in enumerate(p["photos"]))
+        clip = ""
+        if p.get("clip"):
+            c = p["clip"]
+            clip = f'<figure class="clip"><video src="{E(c["src"])}" poster="{E(c["poster"])}" controls muted loop playsinline preload="none" width="540" height="960" aria-label="{E(c["caption"])}"></video><figcaption>{E(c["caption"])} Video, no sound.</figcaption></figure>'
+        facts = "".join(f"<dt>{E(k)}</dt><dd>{E(v)}</dd>" for k, v in p["facts"].items())
+        stages = "".join(f'<span class="stage {c}">{E(x)}</span>' for c, x in p["status"] if c != "lav")
+        files = "".join(f'<li><a href="{E(f["path"])}" download>{E(f["label"])}</a> <span class="small muted">{E(f["name"].rsplit(".", 1)[-1].upper())} · {mb(f.get("bytes") or (ROOT / f["path"]).stat().st_size)}{"" if f["printed"] else " · not printed yet"}</span></li>' for f in p["files"])
+        out += section(p["id"], p["tagline"], E(p["title"]), f"""<div class="tags">{TAG[p["kind"]]}{stages}</div>
+<p>{E(p["story"])}</p>
+<div class="photos gallery">{ph}</div>
+<div class="piece-info{' has-clip' if clip else ''}">{clip}<div><dl class="kv">{facts}</dl><p class="notice">{E(p["honest"])}</p></div></div>
+<h3>Download, free</h3><ul class="files">{files}</ul>""")
+    hero = page_hero("Showcase · real prints", "Sculptures and lamps",
+                     "Things we printed and love: a Pantheon that glows, a Roman set in silk, a koi in a book nook and a dragon on a ball. Every photo is a real print. Every file is free.",
+                     f'<div class="tags" style="margin:8px 0 0">{TAG["my_design"]}{TAG["ai3d"]}<span class="stage ok">printed</span><span class="stage ok">free files</span></div>'
+                     + '<p class="small" style="margin-top:12px">Jump to: ' + " · ".join(f'<a href="#{p["id"]}">{E(p["title"])}</a>' for p in sc["pieces"]) + "</p>")
+    how = section("how", "How they were made", "From a picture to a shape you can print", f"""<div class="plain-prose">
+<p>The Pantheon is our own design, written as code: the agent turned the real building's measurements into a script that builds the shape, and checked that every layer stands on the one below.</p>
+<p>The Roman set, the koi and the dragon came from pictures. A local image model (Qwen-Image) made the picture on our own computer, a second local model (TRELLIS.2) turned it into a 3D shape, and our scripts closed every hole, flattened the base and checked it fits the printer. When a part was hidden in the picture, the 3D model had to guess it, and sometimes it guessed wrong: that is what happened to the first dragon.</p>
+<p>The files are free under <a href="{E(lic["url"])}" rel="noopener">{E(lic["name"])}</a>: {E(lic["summary"])}</p>
+</div>""")
+    return hero + out + how
 
 
 def prints_cards(prints):
@@ -383,7 +425,7 @@ def prints_cards(prints):
         cls, label = RESULT[p["result"]]
         imgs = "".join(f'<a href="{E(x)}"><img src="{E(sized(x, 600))}" alt="{E(p["title"])}, photo {i + 1}" loading="lazy" width="600" height="800"></a>' for i, x in enumerate(p["photos"]))
         cards += f"""<article class="print"><div class="ph{' none' if not p['photos'] else ''}">{imgs or '<p class="muted">No photo on file</p>'}</div><div class="body">
-<div class="tags"><span class="stage {cls}">{label}</span>{TAG['fan_art'] if p.get('fan_art') else TAG['my_design']}</div>
+<div class="tags"><span class="stage {cls}">{label}</span>{TAG['fan_art'] if p.get('fan_art') else TAG[p.get('tag', 'my_design')]}</div>
 <h3>{E(p['title'])}</h3><p class="small muted">{E(p['date'])} · {E(p['printer'])} · {E(', '.join(p['filaments']))}</p><p>{E(p['notes'])}</p></div></article>"""
     return cards
 
@@ -456,6 +498,7 @@ def main():
         "bookmarks.html": ("Bookmarks", "Printed two-colour Bleach fan-art bookmarks with the published files in 3D.", bookmarks_page(bm, prints),
                            script_tag("js/bookmarks.js")),
         "anime-plaques.html": ("Zoro & Shenron plaques", "Six engraved fan-art plaques, one printed in four colours, with the files in 3D.", anime_page(anime, prints), script_tag("js/anime.js")),
+        "sculptures.html": ("Sculptures and lamps", "Real prints with free files: a glowing Pantheon lamp cover, a Roman set, a koi and a dragon, with what went right and wrong.", sculptures_page(load("sculptures.json")), ""),
         "resources.html": ("Resources", "Official and free resources for learning about AI agents and 3D printing.", resources_page(res), ""),
         "404.html": ("Not found", "Page not found.", not_found(), ""),
     }

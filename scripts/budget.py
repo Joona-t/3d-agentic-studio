@@ -20,7 +20,7 @@ GUIDE = {"index.html": (250 * KB, 12), "learn.html": (150 * KB, 10), "make.html"
          "resources.html": (150 * KB, 10), "faq.html": (150 * KB, 10), "prints.html": (150 * KB, 10),
          "projects.html": (250 * KB, 12), "404.html": (150 * KB, 10)}
 PROJECT = {"plaques.html": (600 * KB, 15), "phone-cases.html": (600 * KB, 15), "bookmarks.html": (600 * KB, 15),
-           "anime-plaques.html": (600 * KB, 15)}
+           "anime-plaques.html": (600 * KB, 15), "sculptures.html": (600 * KB, 15)}
 BUDGETS = {**GUIDE, **PROJECT}
 SITE_CAP = 60e6
 HEAVY = re.compile(r"vendor/three|three\.module|three\.core|three\.min")

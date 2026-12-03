@@ -454,3 +454,18 @@ footer .stars { position: absolute; inset: 0; pointer-events: none; background-i
 #version-tabs { min-height: 40px; }
 #info { min-height: 320px; }
 #download-table tbody { min-height: 200px; }
+
+/* sculptures.html: up to six photos in one row on desktop, clip beside the facts, downloads list */
+.photos.gallery { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }
+.block .tags + p { margin-top: 14px; }
+.piece-info { display: grid; gap: 18px; margin: 18px 0 26px; align-items: start; }
+.piece-info.has-clip { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+.piece-info .notice { margin-top: 14px; }
+.clip { margin: 0; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 3px 3px 0 var(--ink); background: #000; }
+.clip video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #000; }
+.clip figcaption { padding: 8px 12px; font-size: .9rem; background: var(--sheet); }
+.files { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.files li { border: 2px solid var(--ink); border-radius: 12px; padding: 10px 14px; background: var(--sheet); overflow-wrap: anywhere; }
+.files a { font-weight: 700; }
+@media (max-width: 700px) { .piece-info.has-clip { grid-template-columns: 1fr; } .clip { max-width: 360px; } }
+.board + p { margin-top: 12px; }

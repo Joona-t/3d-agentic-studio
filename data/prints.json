@@ -1,6 +1,85 @@
 {
-  "_how_to": "One object per real physical print. Fields: id (unique), project (plaques | phone-cases | bookmarks | other), version (optional: a version id from the site, e.g. cc11-195-signed), title, date (YYYY-MM-DD or YYYY-MM), printer, filaments (list), result (success | issues | failed | printed = printed, quality not recorded yet), notes, photos (list of paths in media/prints/), fan_art (true/false), source (where this fact comes from). Then run: python3 scripts/build_catalog.py && python3 scripts/build_pages.py",
+  "_how_to": "One object per real physical print. Fields: id (unique), project (plaques | phone-cases | bookmarks | sculptures | other), version (optional: a version id from the site, e.g. cc11-195-signed), title, date (YYYY-MM-DD or YYYY-MM), printer, filaments (list), result (success | issues | failed | printed = printed, quality not recorded yet), notes, photos (list of paths in media/prints/), fan_art (true/false), tag (optional: ai3d for models made with image-to-3D; default my_design), source (where this fact comes from). Then run: python3 scripts/build_catalog.py && python3 scripts/build_pages.py",
   "prints": [
+    {
+      "id": "pantheon-lamp-2026-12",
+      "project": "sculptures",
+      "title": "Pantheon lamp cover",
+      "date": "2026-12-03",
+      "printer": "Bambu Lab A1, 0.4 mm nozzle",
+      "filaments": [
+        "Bambu PETG Translucent, teal"
+      ],
+      "result": "success",
+      "notes": "Our own design, 207 × 244 × 180 mm, one piece, over a colour-changing LED lamp. The coffered dome glows through 1.2 mm skins. The creator says it came out spectacular. A fit gauge was printed first.",
+      "photos": [
+        "media/prints/pantheon-green.webp",
+        "media/prints/pantheon-red.webp",
+        "media/prints/pantheon-bed.webp",
+        "media/prints/pantheon-gauge.webp"
+      ],
+      "fan_art": false,
+      "source": "Joona's photos IMG_1930, IMG_1955, IMG_1961, IMG_1963 and video, 2026-12-03; 3d-prints lamp-pantheon branch projects/lamp-lanterns/README.md"
+    },
+    {
+      "id": "koi-nook-2026-12",
+      "project": "sculptures",
+      "title": "Koi in a book nook",
+      "date": "2026-12-01",
+      "printer": "Bambu Lab A1, 0.4 mm nozzle",
+      "filaments": [
+        "Bambu PETG Translucent, teal"
+      ],
+      "result": "printed",
+      "notes": "A koi leaping from a carved wave, scaled to 164.6 mm to fill a nook on the bookshelf. Made from a picture with an image-to-3D model.",
+      "photos": [
+        "media/prints/koi-bed.webp",
+        "media/prints/koi-nook.webp"
+      ],
+      "fan_art": false,
+      "source": "Joona's photos IMG_1921, IMG_1925, 2026-12-01; 3d-prints koi-two-colour branch, commit b4109df",
+      "tag": "ai3d"
+    },
+    {
+      "id": "dragon-2026-11",
+      "project": "sculptures",
+      "title": "Dragon coiled on a ball, one colour and two",
+      "date": "2026-11-30",
+      "printer": "Bambu Lab A1 with AMS lite",
+      "filaments": [
+        "Bambu PETG Translucent: teal and orange (two-colour)",
+        "translucent pink (one colour)"
+      ],
+      "result": "issues",
+      "notes": "The pink one-colour dragon is complete. The two-colour print did not finish: the top of the ball is open and the arch of the body is missing. Cause not recorded yet.",
+      "photos": [
+        "media/prints/dragon-pair.webp",
+        "media/prints/dragon-pair-side.webp"
+      ],
+      "fan_art": false,
+      "source": "Joona's photos and video IMG_1856 (2026-11-30, printing), 2026-12-03; 3d-prints translucent-trio branch README",
+      "tag": "ai3d"
+    },
+    {
+      "id": "roman-set-2026-11",
+      "project": "sculptures",
+      "title": "Roman set: bust, two statues and Atlas",
+      "date": "2026-11-25",
+      "printer": "Bambu Lab A1, 0.4 mm nozzle",
+      "filaments": [
+        "purple silk (spool not recorded)"
+      ],
+      "result": "success",
+      "notes": "Faceted statues (200 mm), a bust (120 mm) and Atlas under the celestial globe (180 mm), all printed with tree supports. Made from pictures with an image-to-3D model.",
+      "photos": [
+        "media/prints/roman-set.webp",
+        "media/prints/roman-statue.webp",
+        "media/prints/roman-atlas-bed.webp"
+      ],
+      "fan_art": false,
+      "source": "Joona's photos and videos 2026-11-22 to 2026-11-25; 3d-prints roman-statue branch projects/roman-statue/README.md",
+      "tag": "ai3d"
+    },
     {
       "id": "shenron06-2026-10",
       "project": "other",
@@ -41,6 +120,31 @@
       ],
       "fan_art": true,
       "source": "archive/bleach-bookmarks/makerworld-first-trio/STATUS.md; photo conversion record evidence/media-conversion.json"
+    },
+    {
+      "id": "bleach-bamboo-trio-2026-09",
+      "project": "bookmarks",
+      "title": "Bamboo-style Bleach bookmarks: Kenpachi, Shinji and Mayuri",
+      "date": "2026-09-29",
+      "printer": "Bambu Lab A1, 0.4 mm nozzle",
+      "filaments": [
+        "yellow matte PLA",
+        "red matte PLA"
+      ],
+      "result": "printed",
+      "notes": "Full-figure character engravings with Japanese names and a recessed woodgrain texture. These are printed in PLA, not made of wood. Photos show the physical prints; the separate concept board is an AI-generated design illustration. MakerWorld upload is being prepared; files are not available here yet.",
+      "photos": [
+        "media/prints/bleach-bamboo-9803.webp",
+        "media/prints/bleach-bamboo-9808.webp",
+        "media/prints/bleach-bamboo-9809.webp",
+        "media/prints/bleach-bamboo-9810.webp",
+        "media/prints/bleach-bamboo-9811.webp",
+        "media/prints/bleach-bamboo-9814.webp",
+        "media/prints/bleach-bamboo-9815.webp",
+        "media/prints/bleach-bamboo-9817.webp"
+      ],
+      "fan_art": true,
+      "source": "Creator-supplied photographs IMG_9803, IMG_9808, IMG_9809, IMG_9810, IMG_9811, IMG_9814, IMG_9815 and IMG_9817; archived engraved-trio build records."
     },
     {
       "id": "harribel-stand-2026-09",

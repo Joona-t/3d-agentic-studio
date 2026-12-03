@@ -24,7 +24,7 @@
    3,
    8
   ],
-  "generated": "2026-11-07T23:22"
+  "generated": "2026-12-03T21:50"
  },
  "designs": [
   {
@@ -3526,7 +3526,7 @@
        "path": "restored/CC_11_yellow_red_PROTOTYPE.3mf",
        "exists": true,
        "bytes": 1793160,
-       "modified": "2026-10-28T06:29",
+       "modified": "2026-11-07T23:34",
        "colorway": "yellow_red",
        "status": "prototype",
        "restored_from": "assets/CC_Bookshelf_Art_25_Prototypes.zip",

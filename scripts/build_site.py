@@ -58,7 +58,7 @@ def main():
         shutil.copy2(ROOT / "vendor" / name, DIST / "vendor" / name)
     (DIST / "media").mkdir()
     # web media only: WebP pictures and the decimated viewer meshes (media/viewer); never raw STL, JPEG originals or reports
-    for sub in ("thumbs", "concepts", "plates", "prints", "phone", "viewer", "anime"):
+    for sub in ("thumbs", "concepts", "plates", "prints", "phone", "viewer", "anime", "clips"):
         if (ROOT / "media" / sub).exists():
             shutil.copytree(ROOT / "media" / sub, DIST / "media" / sub, ignore=shutil.ignore_patterns("*.jpg", "*.jpeg", "*.png", "meshes", "*.json"))
     (DIST / "media/bookmarks").mkdir(parents=True)
@@ -103,6 +103,15 @@ def main():
         f["source_path"] = f["path"]
         f["path"] = stage(f["path"], Path(f["path"]).name)
     (DIST / "data" / "phone-cases.json").write_text(json.dumps(phone_data, indent=1, ensure_ascii=False))
+    sculptures = json.loads((ROOT / "data" / "sculptures.json").read_text())
+    for p in sculptures["pieces"]:
+        for f in p["files"]:
+            src = ROOT / f["path"]
+            if not src.is_file():
+                raise SystemExit(f"sculptures: missing download {f['path']} (the 3d-prints worktrees sit beside this repo)")
+            f["bytes"] = src.stat().st_size
+            f["path"] = stage(f["path"], f["name"])
+    (DIST / "data" / "sculptures.json").write_text(json.dumps(sculptures, indent=1, ensure_ascii=False))
     x = cat["extras"]
     if x["stand"]["exists"] and not x["stand"]["mesh"].startswith("media/viewer/"):
         raise SystemExit("the stand has no viewer mesh: run scripts/viewer_meshes.py, then build_catalog.py")
