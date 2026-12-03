@@ -381,3 +381,45 @@ phone-case 3D viewer opens (1.1 s), 41/41 images load on the phone-cases page, n
   (URLError on every HTTPS request); the system `python3` reported 24/24 alive. `check.sh` already uses `python3` for
   this step; the README's update steps now say so. Root cause of the venv failure not investigated [unverified:
   likely its SSL certificate setup].
+
+## 2026-12-03 — v0.8.4, Sculptures and lamps (built, not published)
+
+Joona, 2026-12-03: "i want to get 3d agentic studio ready and showcase all of our print ... have them available for
+free on our 3d agentic studio". New page `sculptures.html` (under Projects): the Pantheon lamp cover, the Roman set,
+the koi in a book nook and the two dragons, each with real photos, facts from its project README, an honest note and
+free downloads (18 files, 501 MB, staged into the release by `build_site.py` from the `3d-prints` worktrees beside this
+repo; the build stops if one is missing). Two muted clips (Pantheon printing then lit in four colours, 1.9 MB; Atlas
+in the hand, 0.35 MB) with posters, `preload="none"`. Four new rows in `data/prints.json`; image-to-3D prints carry a
+new `tag: ai3d` ("AI image-to-3D") instead of "my design". Home: the Pantheon is the hero, a Sculptures card replaces
+the not-yet-printed plaques card, and the "why" paragraph now points at the showcase. Licence on the new files:
+CC BY-NC 4.0 (pending Joona's confirmation). Also in this commit: the bamboo Bleach bookmark section left uncommitted
+since 2026-11-08 (it passed the same checks).
+
+- `scripts/add_media.py`: photos (HEIC via `sips`) to 1200/800/600 px WebP with EXIF orientation applied and no
+  metadata (checked: no EXIF/XMP in any new file); clips to muted 540 px H.264 with metadata stripped.
+- The Pantheon fit-gauge 3MF on disk differs from its last commit (saved 13:39, committed 12:12, cause unknown), so
+  the download uses the committed copy (`downloads/`, git-ignored).
+- **ITER-807** Layout check built (`scripts/layout_check.js`, `layout_check_run.js`, `layout_check.md`): sideways
+  scroll, off-screen, clipped, text over text, covered text, text cramped against a bordered box; 11 pages × 4 widths.
+  It fails on the real past defect BUG-011 (6 problems with that fix undone) and passes with it (0).
+- **BUG-808** The first version of that check passed a real defect: the "Download, free" heading started at the video
+  box's bottom edge with no gap, and the box's 3 px hard shadow painted over it (seen in a screenshot). Root cause: the
+  check looked at text against text only. Added the `covered` and `cramped` tests; with `.piece-info`'s margin undone
+  it reports 1 problem; fixed with a 26 px bottom margin.
+- **BUG-809** (pre-existing, found by the new test) The Shenron caption on anime-plaques touched the photo board (both
+  edges at 1438 px). `.board + p { margin-top: 12px }`.
+- **BUG-810** `best_print()` now returns the Pantheon (newest success), and the home and Projects "Zoro & Shenron" card
+  used `best_print()` for its picture, so it would have shown the Pantheon. The card now picks the Shenron print by id.
+- **ITER-811** Lighthouse gate flaked twice in one session on one run per page (anime-plaques LCP 2041 ms, then home
+  2201 ms; home over 5 more runs: 1612–1693 ms, median 1628). `perf.sh` now re-runs a failing page twice and
+  `perf_gate.py` judges the median; one slow run alone still fails (tested both ways). `sculptures` added to the
+  Lighthouse page list (it was missing).
+
+Checks: `check.sh` (full) all green: budgets ok (sculptures 116/600 KB, site 46.0 MB of 60), Lighthouse perf 99–100,
+a11y 95–100, LCP 1484–1743 ms on all 10 pages, one run each. Layout check total 0 (44 runs) plus the 4 self-tests.
+Browser on the built site: every image, poster and clip on the new page 200 (34), every download link 200 (18), no
+console errors; screenshots at 1280 and 375 px. **Not verified:** a real phone, the clips playing on a real network,
+the live site (not published), the release upload (not made).
+
+RSI: one session -> the top loss was a check that passed what a screenshot caught (BUG-808) -> covered/cramped tests
+added, each proven on a real defect; the flaky single-run Lighthouse gate (2 false failures) -> median of three on failure.

@@ -78,7 +78,10 @@ Preview: `python3 -m http.server 8779 --bind 127.0.0.1 --directory dist`.
 **To ship an update** (for example new print photos):
 
 1. `scripts/check.sh`: must end "check: all green".
-2. If any print file changed, make a new release tag and upload the changed `dist/release/*` files; otherwise keep `v0.8.3`.
+2. If any print file changed, make a new release tag and upload the changed `dist/release/*` files; otherwise keep the last tag.
+   The sculptures downloads (`data/sculptures.json`) are read from the `3d-prints` worktrees that sit beside this repo
+   (`../forge-print-archive`, `../3dp-koi`, `../3dp-pantheon`) and from `downloads/` (git-ignored); the build stops if one is missing.
+   Run the layout check too (`scripts/layout_check.md`): `total: 0` at 1280/768/375/320 px.
 3. `python3 scripts/build_site.py --check-links --release-base https://github.com/Joona-t/3d-agentic-studio/releases/download/<tag>/`
    (system `python3`: the venv's Python failed every HTTPS request in the link check on 2026-11-08).
 4. Copy `dist/` (no `release/`) over `3d-agentic-studio/` in `Joona-t.github.io`, commit, run the `~/CLAUDE.md` pre-push
