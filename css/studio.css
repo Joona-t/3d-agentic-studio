@@ -290,6 +290,11 @@ footer .stars { position: absolute; inset: 0; pointer-events: none; background-i
 .notice, .notice :is(p, li, strong) { color: #2a1824; }
 .notice a { color: #a3104a; }
 .notice.ok { background: #d7f5e5; }
+/* site-wide "under construction" strip (Joona, 2026-12-04): fixed pale fill and dark ink, so it reads the same in every theme */
+.construction { background: repeating-linear-gradient(135deg, #fff0cc 0 18px, #ffe7ad 18px 36px); border-bottom: 2px dashed var(--frame); }
+.construction .wrap { padding-top: 10px; padding-bottom: 10px; }
+.construction p { margin: 0; font-size: .92rem; line-height: 1.5; color: #2a1824; max-width: 72ch; }
+.construction strong { color: #2a1824; }
 
 [hidden] { display: none !important; }
 
@@ -591,4 +596,6 @@ footer .stars { position: absolute; inset: 0; pointer-events: none; background-i
 #theme-menu .sw { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 1px solid var(--muted); }
 #theme-menu [data-font] { font-family: var(--f); }
 @media (max-width: 700px) { .picker .pick-text { display: none; } }   /* the button keeps its aria-label */
+@media (max-width: 700px) { :root[data-font="dyslexic"] .brand { font-size: 1rem; } }   /* its wide letters pushed the theme button under the logo (BUG-818) */
+@media (max-width: 360px) { .brand { font-size: 1.1rem; } }   /* at 320 px the brand, gap and button filled the row to the pixel; themes' 2 px wider button wrapped it (BUG-818) */
 :root:not([data-theme]) #glyphField { display: none; }

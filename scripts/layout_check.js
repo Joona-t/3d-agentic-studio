@@ -7,6 +7,7 @@
 //             frame as tall as the page so every line is on screen)
 //   cramped   a line of text closer than 4 px to a bordered or shadowed box it is not part of (box shadows paint
 //             over neighbours without changing their boxes, so a heading with no margin under a card looks cut off)
+//   topbar    the theme button wrapped onto its own row under the logo (OpenDyslexic's wide brand did this at 375 px)
 //   contrast  text below WCAG AA against what is behind it (4.5:1, or 3:1 for large text). The background is the first
 //             ancestor fill, composited when translucent; a gradient counts as its worst stop; a photo (url) is skipped;
 //             the page itself counts as the theme's --paper. Themes are where this breaks (BUG-812), so the runner
@@ -48,6 +49,8 @@ window.__layout = (() => {
     const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
     if (hasText && cs.overflowX !== "visible" && el.scrollWidth > el.clientWidth + 1) out.push(`clipped ${name(el)} "${el.textContent.trim().slice(0, 40)}"`);
   }
+  const brand = document.querySelector(".topbar .brand"), pick = document.querySelector("#theme-btn");
+  if (brand && pick && visible(pick) && Math.abs(pick.getBoundingClientRect().top - brand.getBoundingClientRect().top) > 8) out.push("topbar theme button wrapped under the logo");
   // text boxes: one rect per line of text, so wrapped inline text is measured where it really is
   const boxes = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
