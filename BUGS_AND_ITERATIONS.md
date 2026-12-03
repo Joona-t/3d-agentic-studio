@@ -477,3 +477,32 @@ open in Neon Usagi + Lexend, Sculptures at 375 px in Glyph Cream.
 RSI: one session -> top loss: a contrast class (BUG-812) that only shows in themes the old check never ran, and
 the first matrix run was against a stale build (killed and rerun, ~3 min lost) -> contrast test + every theme and font in
 the gate, 9 self-tests each proven to fail; the build now runs inside `check.sh` before the matrix, so it cannot be stale.
+
+### Published 2026-12-04
+
+- The `3d-agentic-studio` repo had been made private (Joona's 2026-11-22 rule: work in progress stays private until
+  publicised), so every release download on the site 404'd, v0.8.3's included; the link check caught it on the first
+  build against the v0.8.5 release (14 dead). Joona chose "Make repo public" when asked; the full history was scanned
+  first (the only hits for home paths or emails are the leak guards' own patterns). Release v0.8.5: 15 assets, every
+  SHA-256 equal to the local file.
+- Site back at lovespark.love/3d-agentic-studio/ (taken offline 2026-11-08 as unfinished), copied from `dist/` with
+  every file's SHA-256 equal (335 files). Live: 8 pages 200, the two unlisted pages 404, 105 same-site and release URLs
+  on the live pages 200 (14 downloads among them).
+- **BUG-818** On the live site at 375 px in OpenDyslexic the theme button wrapped under the logo (brand 298 px wide,
+  238 px in every other font); seen in a screenshot, not caught by the check. Root cause: nothing checked the top
+  bar's rows. Added a `topbar` test to `layout_check.js` (it reported 2 problems before the fix) and a self-test that
+  puts the full-size brand back; fix: the dyslexic brand is 1rem under 700 px.
+  The new test then found the same wrap at 320 px in all six non-default themes (54 runs): in Studio the brand, gap
+  and button filled the 288 px row to the pixel (238 + 10 + 40) and the themes' button is 2 px wider. Fix: the brand
+  is 1.1rem under 360 px, which leaves room in every theme and font (234 runs, 0 problems).
+- **ITER-819** "Under construction" strip under the top bar on every page (Joona, 2026-12-04: "at the top of the
+  website, still say under construction. And add a note that we're publishing it so that I don't leave it
+  unfinished ... This will be like an archive of my prints, right? That live outside of my Instagram"). Fixed pale
+  stripes and dark ink, so it reads the same in all 7 themes. lovespark.love: the studio left Sneak Peeks and got a
+  card in More from LoveSpark (Joona-t.github.io#86, verify_site OK, home page layout 56 combinations 0 problems).
+- Process miss: the first v0.8.5 copy was pushed straight to the Pages repo's main, skipping its `verify_site.py`
+  gate (it changed only `/3d-agentic-studio/`, which that gate does not load). Later updates go through a PR and
+  `scripts/merge_pr.sh` like every other change there.
+
+Checks after these fixes: `check.sh` (full) all green: layout + contrast 504 runs 0 problems, 10/10 self-tests fail
+as they should, Lighthouse 8 pages perf 99–100, a11y 95–100, LCP 1531–1690 ms, budgets ok, links 0 dead.

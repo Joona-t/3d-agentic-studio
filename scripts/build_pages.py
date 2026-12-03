@@ -128,6 +128,7 @@ def layout(path, title, desc, body, base, scripts="", head_extra=""):
     {picker()}
   </div>
 </header>
+<aside class="construction" aria-label="Under construction"><div class="wrap"><p><strong>Under construction.</strong> I'm putting this online before it's finished, on purpose, so it doesn't sit half-done while I work on everything else. It's the archive of my real prints, a home for them outside Instagram, and it grows slowly: each print joins once it's photographed.</p></div></aside>
 <main id="main">
 {body}
 </main>

@@ -45,6 +45,7 @@
     ["notice takes the theme ink in Neon Usagi (BUG-812)", "/sculptures.html", 1280, "kr-neon", "", ".notice,.notice :is(p,li,strong){color:var(--ink) !important}"],
     ["OpenDyslexic headings at the base line-height (BUG-814)", "/index.html", 375, "", "dyslexic", ":root[data-font=dyslexic] :is(h1,h2,h3,h4){line-height:1.12 !important;margin-bottom:.4em !important} :root[data-font=dyslexic] .eyebrow{margin-bottom:revert !important}"],
     ["logo mark takes the theme ink in Glyph Cream (BUG-812)", "/index.html", 1280, "cream", "", ".brand .mark{color:var(--ink) !important}"],
+    ["OpenDyslexic brand at full size on a phone (BUG-818)", "/index.html", 375, "", "dyslexic", ":root[data-font=dyslexic] .brand{font-size:1.25rem !important;letter-spacing:normal !important}"],
     ["hero sticker takes the theme ink in Neon Usagi (BUG-812)", "/index.html", 1280, "kr-neon", "", ".hero-art .note{color:var(--ink) !important}"],
   ]) selftests[label] = (await run(url, w, t, fo, css)).problems.length;
   const result = { runs, total, selftests, ...out };
