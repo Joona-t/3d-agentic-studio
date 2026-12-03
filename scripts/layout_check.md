@@ -10,22 +10,38 @@ Finds what a person would see as broken, on every page at 1280, 768, 375 and 320
 | `overlap` | two pieces of text drawn over each other (text inside a scroll box is measured where it is visible) |
 | `covered` | another element painted over a line of text (hit test along each line) |
 | `cramped` | a line of text under 4 px from a bordered or hard-shadowed box it is not part of; tag pills are exempt |
+| `contrast` | text below WCAG AA against what is behind it (4.5:1, or 3:1 for large text); translucent fills are composited, a gradient counts as its worst stop, text over a photo is skipped |
 
-The site has one light theme and its own fonts, so width is the only axis.
+Axes: every page at 1280, 768, 375 and 320 px in all 7 themes (Studio, Glyph Cream, Glyph Basalt, Seoul Y2K, Gingham
+Sticker, Holo Mochi, Neon Usagi), then every reading font in the Studio and Glyph Basalt themes at 1280 and 375 px.
+Themes are where contrast breaks (BUG-812) and fonts are where headings collide (BUG-814).
 
 ## Run it
 
-1. `python3 scripts/build_site.py && cp scripts/layout_check.js dist/_layout_check.js`
-2. `python3 scripts/serve_gz.py dist 8779`, open http://localhost:8779/ and paste `layout_check_run.js` into the console
-   (it loads each page in a hidden frame of each width, as tall as the page, and runs the check as a same-origin
-   script, which the site's CSP allows; `eval` is blocked).
-3. Pass = `total: 0`. The same run repeats the self-tests below; each must report problems.
+`node scripts/layout_check.mjs` (a step in `check.sh`). It serves `dist/`, opens headless Chrome over the DevTools
+protocol, loads `layout_check_run.js` as a same-origin script (the CSP blocks `eval`), which opens each page in a frame
+of each width, as tall as the page, and runs `layout_check.js` in it. It prints
+`{runs, total, selftests, "page@width theme font": [problems]}` and exits 1 when `total` is not 0 or a self-test
+reports 0. The two scripts it copies into `dist/` are removed on exit. A narrowed run:
+`node scripts/layout_check.mjs '{"themes":["basalt"],"fonts":[],"fontThemes":[],"pages":["index"]}'`.
 
-## Proof it can fail (2026-12-03)
+Why headless: in the desktop app's browser pane a hidden tab throttles timers and the matrix crawled (2026-12-04).
+
+## Proof it can fail
+
+Each self-test puts a real past defect back with a CSS override and must report problems.
 
 | Self-test | Problems |
 |---|---|
-| BUG-011 undone (download buttons without wrapping, phone-cases at 320 px) | 6 |
-| Sculptures: no gap under the video box (`.piece-info` margin 0, the defect this check first missed) | 1 |
-| Anime plaques: caption touching the photo board (`.board + p` margin 0, found by this check) | 1 |
-| Heading pulled over the lead text | 2 |
+| long download names unwrapped (BUG-011 class) | 14 |
+| no gap under the video box (BUG-808) | 1 |
+| caption touching the board (BUG-809) | 1 |
+| heading over the lead | 2 |
+| pressed tab keeps #fff text in Glyph Basalt (BUG-812) | 1 |
+| notice takes the theme ink in Neon Usagi (BUG-812) | 3 |
+| OpenDyslexic headings at the base line-height (BUG-814) | 3 |
+| logo mark takes the theme ink in Glyph Cream (BUG-812) | 1 |
+| hero sticker takes the theme ink in Neon Usagi (BUG-812) | 1 |
+
+Older counts (2026-12-03, one theme): BUG-011 6, BUG-808 1, BUG-809 1, heading 2. BUG-011 now counts 14 because it runs
+against the sculptures page's longer file names.

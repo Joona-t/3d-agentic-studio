@@ -16,7 +16,7 @@ for _ in 1 2 3 4 5; do curl -s -o /dev/null "http://127.0.0.1:$PORT/" && break; 
 STAMP="$(date +%Y%m%d-%H%M)"
 OUT="$ROOT/perf/$STAMP"
 mkdir -p "$OUT"
-if [ "${1:-}" = "--quick" ]; then PAGES="index plaques"; else PAGES="index learn make projects plaques phone-cases bookmarks anime-plaques sculptures resources"; fi
+if [ "${1:-}" = "--quick" ]; then PAGES="index sculptures"; else PAGES="index learn make projects bookmarks anime-plaques sculptures resources"; fi
 lh() {  # page, output name
   npx -y lighthouse@12 "http://127.0.0.1:$PORT/$1.html" --quiet \
     --chrome-flags="--headless=new --no-sandbox --disable-gpu" --preset=perf --form-factor=mobile \

@@ -1,0 +1,8 @@
+{
+ "_why": "Joona, 2026-12-04: \"We'll only list the prints that I have printed.\" Checked against the A1's own storage list (Bambu Studio > Device > Storage > Model, 2025-07-30 to 2026-12-04). Pages and designs left out here stay in the repo; take them out of these lists to bring them back.",
+ "unlisted_pages": {
+  "plaques.html": "0 of the 25 current C.C. concepts printed; older 195 mm versions of CC 7, 11, 13, 15 and 18 were printed, no photos yet",
+  "phone-cases.html": "the IH1 case is not printed; the printed first case stays in Projects > Real prints"
+ },
+ "printed_anime": ["shenron-dragon-balls"]
+}

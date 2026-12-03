@@ -7,7 +7,7 @@ and print pages need no JavaScript. Only the two 3D viewers (plaques, bookmarks)
   python3 scripts/build_pages.py [--base-url https://lovespark.love/3d-agentic-studio/]
 """
 from pathlib import Path
-import argparse, datetime, hashlib, html, json, re
+import argparse, base64, datetime, hashlib, html, json, re
 
 ROOT = Path(__file__).resolve().parent.parent
 E = html.escape
@@ -16,6 +16,17 @@ SITE = "3D Agentic Studio"
 NAV = [("index.html", "Home"), ("learn.html", "Learn"), ("make.html", "Make your own"), ("projects.html", "Projects"),
        ("resources.html", "Resources")]   # FAQ lives on Learn, real prints on Projects (plan 2026-10-30, Step 4)
 PROJECT_PAGES = {"plaques.html", "phone-cases.html", "bookmarks.html", "anime-plaques.html", "sculptures.html"}
+# What is listed: only work that came off the printer (data/listing.json says why for each page left out).
+LISTING = json.loads((ROOT / "data" / "listing.json").read_text())
+UNLISTED = set(LISTING["unlisted_pages"])
+PRINTED_ANIME = set(LISTING["printed_anime"])
+
+
+def unlink(html_text):
+    """Drop links to unlisted pages, keeping the surrounding text (a lesson can still mention the work)."""
+    for page in UNLISTED:
+        html_text = re.sub(rf'\s*<a href="{re.escape(page)}[^"]*">[^<]*</a>', "", html_text)
+    return html_text
 
 TAG = {"fan_art": '<span class="tag tag-pink">fan art</span>', "my_design": '<span class="tag tag-mint">my design</span>',
        "ai": '<span class="tag tag-lav">AI-generated concept</span>', "ai3d": '<span class="tag tag-lav">AI image-to-3D</span>'}
@@ -51,6 +62,33 @@ def sized(photo, px):
 # html -> fonts.css -> woff2, all render delay).
 FONTS_CSS = (ROOT / "css" / "fonts.css").read_text().replace("url('../fonts/", "url('fonts/").strip()
 
+# The saved theme and font go on <html> before the first paint (no flash of the pink default). It is the only inline
+# script; the CSP allows exactly this text by its hash, so script-src stays 'self' for everything else.
+THEME_FONTS = f"css/theme-fonts.css?v={ver('css/theme-fonts.css')}"
+THEME_BOOT = ("(()=>{try{const p=JSON.parse(localStorage.getItem('studio-prefs')||'{}'),r=document.documentElement;"
+              "if(p.theme)r.dataset.theme=p.theme;if(p.font)r.dataset.font=p.font;"
+              f"if(p.theme||p.font){{const l=document.createElement('link');l.rel='stylesheet';l.href='{THEME_FONTS}';document.head.appendChild(l)}}"
+              "}catch(e){}})();")
+THEME_BOOT_HASH = "sha256-" + base64.b64encode(hashlib.sha256(THEME_BOOT.encode()).digest()).decode()
+THEMES = [("Studio", None, [("", "Studio pink", "#ffd9e8", "#ff4f9a", "")]),
+          ("Glyph Grid", None, [("cream", "Glyph Cream", "#efe6d2", "#5e3a24", ""), ("basalt", "Glyph Basalt", "#16171a", "#d9a23b", "")]),
+          ("Korean", "한국", [("kr-seoul", "Seoul Y2K", "#dff1ff", "#ff5baa", "서울"), ("kr-gingham", "Gingham Sticker", "#fffafc", "#f6a6c4", "깅엄"),
+                              ("kr-holo", "Holo Mochi", "#faf7ff", "#9b6cf0", "모찌"), ("kr-neon", "Neon Usagi", "#120b18", "#ff46d6", "네온")])]
+FONTS = [("", "Theme default", "inherit"), ("studio", "Gowun Dodum", "'Gowun Dodum', sans-serif"), ("serif", "Serif (EB Garamond)", "'EB Garamond', Georgia, serif"),
+         ("sans", "Sans", "'Helvetica Neue', Helvetica, Arial, sans-serif"), ("dyslexic", "OpenDyslexic", "OpenDyslexic, sans-serif"),
+         ("lexend", "Lexend", "Lexend, sans-serif"), ("comfortaa", "Comfortaa", "Comfortaa, sans-serif"), ("atkinson", "Atkinson Hyperlegible", "'Atkinson Hyperlegible', sans-serif")]
+
+
+def picker():
+    out = []
+    for i, (label, ko, items) in enumerate(THEMES):
+        out.append(('<hr role="presentation">' if i else "") + f'<p class="menu-label" role="presentation">{E(label)}{f" <span lang=\"ko\">{ko}</span>" if ko else ""}</p>')
+        out += [f'<button type="button" role="menuitemradio" aria-checked="false" data-theme="{v}" data-name="{E(n)}"><span class="sw" style="background:linear-gradient(135deg,{a} 50%,{b} 50%)" aria-hidden="true"></span>{E(n)}{f"<span class=\"ko\" lang=\"ko\">{k}</span>" if k else ""}</button>' for v, n, a, b, k in items]
+    out.append('<hr role="presentation"><p class="menu-label" role="presentation">Reading font</p>')
+    out += [f'<button type="button" role="menuitemradio" aria-checked="false" data-font="{v}" style="--f:{f}">{E(n)}</button>' for v, n, f in FONTS]
+    return (f'<div class="picker"><button id="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Theme and font" data-field="js/glyph-field.js?v={ver("js/glyph-field.js")}" data-fonts="{THEME_FONTS}">'
+            f'<span aria-hidden="true">◐</span><span class="pick-text">Theme</span></button><div id="theme-menu" role="menu" aria-label="Theme and font" hidden>{"".join(out)}</div></div>')
+
 
 def layout(path, title, desc, body, base, scripts="", head_extra=""):
     active = "projects.html" if path in PROJECT_PAGES else path
@@ -62,7 +100,8 @@ def layout(path, title, desc, body, base, scripts="", head_extra=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' '{THEME_BOOT_HASH}'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script>{THEME_BOOT}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{E(full_title)}</title>
 <meta name="description" content="{E(desc)}">
@@ -86,6 +125,7 @@ def layout(path, title, desc, body, base, scripts="", head_extra=""):
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="{SITE}, home"><span class="mark" aria-hidden="true">✦</span><span>{SITE}</span></a>
     <nav class="nav" aria-label="Main">{nav}</nav>
+    {picker()}
   </div>
 </header>
 <main id="main">
@@ -113,6 +153,7 @@ def layout(path, title, desc, body, base, scripts="", head_extra=""):
 </footer>
 <div class="toast" id="toast" hidden role="status"></div>
 <script src="js/common.js?v={ver('js/common.js')}" defer></script>
+<script src="js/theme.js?v={ver('js/theme.js')}" defer></script>
 {scripts}
 </body>
 </html>
@@ -167,9 +208,8 @@ def best_print(prints):
 def home(prints, phone, bm, cat, anime):
     p0 = best_print(prints)
     cards = [
-        ("sculptures.html", "media/prints/pantheon-green-600.webp", "Sculptures and lamps", "A glowing Pantheon lamp cover, a Roman set, a koi and a dragon. Printed, photographed, and free to download.", ["my_design", "ai3d"], "printed · free files"),
-        ("anime-plaques.html", shenron_photo(prints), "Zoro & Shenron plaques", "Six engraved plaques; the Shenron one is printed and on the shelf. Two to four colours, one nozzle.", ["fan_art", "ai"], "printed · four colours"),
-        ("phone-cases.html", phone["ih1"]["designs"][0]["render"], "Phone cases", "Our own flexible TPU case, designed from Apple's published dimensions, with sculpted backs. Free files.", ["my_design", "ai"], "slice clean · not printed yet"),
+        ("sculptures.html", "media/prints/pantheon-red-600.webp", "Sculptures and lamps", "A glowing Pantheon lamp cover, a Roman set, a koi and a dragon. Printed, photographed, and free to download.", ["my_design", "ai3d"], "printed · free files"),
+        ("anime-plaques.html", shenron_photo(prints), "Shenron plaque", "An engraved four-colour plaque printed on a one-nozzle printer, with a colour swap at every change.", ["fan_art", "ai"], "printed · four colours"),
         ("bookmarks.html", "media/prints/bleach-9773-600.webp", "Bookmarks", "Thin two-colour bookmarks. Small, quick, cheap: the easiest way to start.", ["fan_art"], "printed and published"),
     ]
     card_html = "".join(f"""<a class="pcard" href="{h}"><img src="{E(img)}" alt="" loading="lazy" width="600" height="600"><div class="body">
@@ -198,7 +238,7 @@ def home(prints, phone, bm, cat, anime):
 <div class="plain-card"><span class="plain-icon" aria-hidden="true">🤖</span><h3>An agent does the technical part</h3><p>It turns the picture into a 3D shape, prepares the printer file and checks it, while you look at every step.</p></div>
 <div class="plain-card"><span class="plain-icon" aria-hidden="true">🖨️</span><h3>You print and test</h3><p>Print a small test first, look closely, then fix and print again. That last step is where you learn the most.</p></div>
 </div><p style="margin-top:16px"><a href="learn.html">Read the full guide →</a></p>''')}
-{section("projects", "Examples, not a portfolio", "Four things we made", f'<div class="pgrid">{card_html}</div><p style="margin-top:16px"><a href="projects.html">All projects and real prints →</a></p>')}
+{section("projects", "Examples, not a portfolio", "Three things we made", f'<div class="pgrid">{card_html}</div><p style="margin-top:16px"><a href="projects.html">All projects and real prints →</a></p>')}
 {section("start", "Before you start", "What you need", '''<ul class="checklist">
 <li><strong>An image or idea.</strong> Your own work, or something you are allowed to use.</li>
 <li><strong>An AI agent.</strong> Claude Code or Codex need a paid plan; Gemini CLI has a free tier. See <a href="resources.html">Resources</a>.</li>
@@ -227,7 +267,7 @@ def learn(leg):
 <li><h3>3D shape</h3><p>A small program turns the drawing into a 3D model: a flat plate with the lines carved in or raised up, maybe in two colours.</p></li>
 <li><h3>Slicer check</h3><p>The slicer (here Bambu Studio) cuts the model into layers, plans the printer's path, and estimates time and plastic. A clean slice means the printer <em>can</em> make it, not that it will look right.</p></li>
 <li><h3>Print a test</h3><p>Print something small first: one bookmark, a detail sample, a test frame. Look closely at fine lines and how parts fit.</p></li>
-<li><h3>Fix and repeat</h3><p>Change one thing and print again. The phone cases on this site went through six versions after the first one didn't fit.</p></li>
+<li><h3>Fix and repeat</h3><p>Change one thing and print again. Our phone case went through six versions after the first one didn't fit.</p></li>
 </ol>""") + \
         section("wrong", "Real examples", "What went wrong, and what it taught", """<div class="lessons">
 <div class="sticker"><h3>The phone case that didn't fit</h3><p>The first TPU case sliced perfectly, then printed too tight. Its inside was 160.50 mm long; the phone is 160.71 mm. It was built on someone else's model, so we designed our own from Apple's published numbers instead.</p><p class="small"><strong>Lesson:</strong> measure against the real object, and test the fit with the frame first. <a href="phone-cases.html">See our own case →</a></p></div>
@@ -272,10 +312,10 @@ def make(leg):
 def projects(cat, phone, bm, prints, anime):
     p0 = best_print(prints)
     rows = [
-        ("sculptures.html", "media/prints/pantheon-green-600.webp", "Sculptures and lamps", "Pantheon lamp, Roman set, koi, dragon", "Our favourite prints so far, each with photos, what we learned and the files, free. The Pantheon is our own design; the others came from a picture through an image-to-3D model.",
+        ("sculptures.html", "media/prints/pantheon-red-600.webp", "Sculptures and lamps", "Pantheon lamp, Roman set, koi, dragon", "Our favourite prints so far, each with photos, what we learned and the files, free. The Pantheon is our own design; the others came from a picture through an image-to-3D model.",
          ["my_design", "ai3d"], [("ok", "printed"), ("ok", "free files"), ("warn", "one print with issues")]),
-        ("anime-plaques.html", shenron_photo(prints), "Zoro & Shenron plaques", "Six fan-art plaques, One Piece and Dragon Ball", "Engraved 195 mm plaques rebuilt from illustrated concepts. The four-colour Shenron is printed and on the shelf.",
-         ["fan_art", "ai"], [("ok", "printed"), ("ok", "3D shapes"), ("warn", "five not printed yet")]),
+        ("anime-plaques.html", shenron_photo(prints), "Shenron plaque", "Fan art, Dragon Ball", "An engraved 195 mm plaque rebuilt from an illustrated concept and printed in four colours on a one-nozzle printer.",
+         ["fan_art", "ai"], [("ok", "printed"), ("ok", "3D shapes"), ("ok", "four colours")]),
         ("plaques.html", "media/thumbs/cc11.webp", "Shelf plaques", "C.C. from Code Geass, 25 concepts", "Flat 225 mm two-colour plaques with the artwork carved 1 mm into the face; a signed 195 mm version of every concept.",
          ["fan_art", "ai"], [("ok", "25 concepts"), ("ok", "3D shapes"), ("ok", "25/25 slice clean"), ("none", "not printed yet")]),
         ("phone-cases.html", phone["ih1"]["designs"][0]["render"], "Phone cases", "iPhone 14 Pro Max, flexible TPU", "Our own case from Apple's published numbers, three sculpted backs, free files. The first case we ever printed didn't fit; this page shows what we changed.",
@@ -283,6 +323,7 @@ def projects(cat, phone, bm, prints, anime):
         ("bookmarks.html", "media/prints/bleach-9760-600.webp", "Bookmarks", "Bleach: raised art and bamboo-style engravings", "Two printed collections: Ichigo, Hollow and Byakuya, plus woodgrain Kenpachi, Shinji and Mayuri.",
          ["fan_art"], [("ok", "printed"), ("ok", "published on MakerWorld")]),
     ]
+    rows = [r for r in rows if r[0] not in UNLISTED]
     out = ""
     for h, img, t, sub, d, tags, st in rows:
         out += f"""<article class="prow"><a href="{h}"><img src="{E(img)}" alt="" loading="lazy" width="600" height="600"></a><div>
@@ -295,16 +336,17 @@ def projects(cat, phone, bm, prints, anime):
 
 
 def anime_page(anime, prints):
+    anime = {**anime, "items": [it for it in anime["items"] if it["id"] in PRINTED_ANIME]}
     photo = next((p for p in prints["prints"] if p["id"].startswith("shenron")), None)
     ph = (f'<figure class="board"><a href="{E(photo["photos"][0])}"><img src="{E(sized(photo["photos"][0], 800))}" alt="{E(photo["title"])}: the finished print" width="600" height="800" fetchpriority="high" decoding="async"></a><figcaption>{E(photo["notes"])}</figcaption></figure>' if photo else "")
     tabs = "".join(f'<button type="button" role="tab" aria-selected="{str(i == 0).lower()}" data-design="{E(it["id"])}">{E(it["name"])}</button>' for i, it in enumerate(anime["items"]))
     cards = "".join(f'<figure class="concept"><img src="{E(it["thumb"])}" alt="Engraving stencil for {E(it["name"])}" loading="lazy" width="640" height="640"><figcaption><strong>{E(it["name"])}</strong><span>{E(it["note"])}</span></figcaption></figure>' for it in anime["items"])
-    return page_hero("Project · fan art", "Zoro & Shenron plaques",
-                     "Six engraved bookshelf plaques inspired by One Piece and Dragon Ball, 195 mm square, rebuilt from illustrated concepts. One is printed; the other five are prototypes.",
-                     f'<div class="tags" style="margin:8px 0 0">{TAG["fan_art"]}{TAG["ai"]}<span class="stage ok">one printed</span></div>') + \
+    return page_hero("Project · fan art", "Shenron plaque",
+                     "An engraved bookshelf plaque inspired by Dragon Ball, 195 mm square, rebuilt from an illustrated concept and printed in four colours.",
+                     f'<div class="tags" style="margin:8px 0 0">{TAG["fan_art"]}{TAG["ai"]}<span class="stage ok">printed</span></div>') + \
         section("printed", "Real print", "The Shenron plaque, off the printer", ph + '<p class="small muted">Four colours on a one-nozzle printer: green dragon, yellow belly, red engraving and signature, orange balls, with a swap at every colour change.</p>') + \
-        section("designs", "Six designs", "The stencils", f'<p class="muted">Each design starts as an illustrated concept and is redrawn as a stencil thick enough for a 0.4 mm nozzle.</p><div class="cgrid">{cards}</div>') + \
-        section("viewer", "In 3D", "Spin the real files", f"""<p class="muted">Pick a design, then open it in 3D. The viewer shows the meshes that go into the printer files.</p>
+        section("designs", "The design", "The stencil", f'<p class="muted">The design starts as an illustrated concept and is redrawn as a stencil thick enough for a 0.4 mm nozzle.</p><div class="cgrid">{cards}</div>') + \
+        section("viewer", "In 3D", "Spin the real files", f"""<p class="muted">Open it in 3D. The viewer shows the meshes that go into the printer file.</p>
 <div class="version-tabs" role="tablist" aria-label="Design">{tabs}</div>
 {stage3d("", "3D plaque viewer. Drag to rotate, scroll or pinch to zoom.", "Loads the plaque meshes and the 3D viewer (about 2 MB).", "The 3D viewer needs JavaScript. The stencils above show the designs.", poster=anime["items"][0]["thumb"])}
 <div class="toolbar"><div class="seg" role="group" aria-label="Camera views"><button type="button" data-view="front">Front</button><button type="button" data-view="angled">Angled</button><button type="button" data-view="back">Back</button></div><div class="spacer"></div><a class="btn btn-sm" id="download" href="{E(anime["items"][0]["download"])}" download>Download this 3MF</a></div>
@@ -405,7 +447,7 @@ def sculptures_page(sc):
         out += section(p["id"], p["tagline"], E(p["title"]), f"""<div class="tags">{TAG[p["kind"]]}{stages}</div>
 <p>{E(p["story"])}</p>
 <div class="photos gallery">{ph}</div>
-<div class="piece-info{' has-clip' if clip else ''}">{clip}<div><dl class="kv">{facts}</dl><p class="notice">{E(p["honest"])}</p></div></div>
+<div class="piece-info{' has-clip' if clip else ''}">{clip}<div><dl class="kv">{facts}</dl>{f'<p class="notice">{E(p["honest"])}</p>' if p.get("honest") else ""}</div></div>
 <h3>Download, free</h3><ul class="files">{files}</ul>""")
     hero = page_hero("Showcase · real prints", "Sculptures and lamps",
                      "Things we printed and love: a Pantheon that glows, a Roman set in silk, a koi in a book nook and a dragon on a ball. Every photo is a real print. Every file is free.",
@@ -491,18 +533,22 @@ def main():
                        f'<link rel="preload" as="image" href="{E(sized(best_print(prints)["photos"][0], 800))}">'),
         "learn.html": ("Learn", "How a picture becomes a 3D print, in plain words, with real examples of what went wrong and answers to beginner questions.", learn(leg), ""),
         "make.html": ("Make your own", "Copyable prompts for your own AI agent, and how to get a first print without owning a printer.", make(leg), ""),
-        "projects.html": ("Projects", "Examples of things made with an AI agent, to learn from: plaques, phone cases and bookmarks, with real prints first.", projects(cat, phone, bm, prints, anime), ""),
+        "projects.html": ("Projects", "Examples of things made with an AI agent, to learn from: sculptures, a lamp, a plaque and bookmarks, all printed, with real photos first.", projects(cat, phone, bm, prints, anime), ""),
         "plaques.html": ("Shelf plaques", "25 two-colour shelf plaque concepts (fan art) with a 3D viewer, proof badges and downloads.", plaques(leg),
                          script_tag("js/app.js")),
         "phone-cases.html": ("Phone cases", "Our own TPU phone case with sculpted backs: free files, a 3D viewer with official Bambu colours, and an honest concept-vs-print comparison.", phone_page(phone), script_tag("js/phone.js")),
         "bookmarks.html": ("Bookmarks", "Printed two-colour Bleach fan-art bookmarks with the published files in 3D.", bookmarks_page(bm, prints),
                            script_tag("js/bookmarks.js")),
-        "anime-plaques.html": ("Zoro & Shenron plaques", "Six engraved fan-art plaques, one printed in four colours, with the files in 3D.", anime_page(anime, prints), script_tag("js/anime.js")),
+        "anime-plaques.html": ("Shenron plaque", "An engraved fan-art plaque printed in four colours on a one-nozzle printer, with the file in 3D.", anime_page(anime, prints), script_tag("js/anime.js")),
         "sculptures.html": ("Sculptures and lamps", "Real prints with free files: a glowing Pantheon lamp cover, a Roman set, a koi and a dragon, with what went right and wrong.", sculptures_page(load("sculptures.json")), ""),
         "resources.html": ("Resources", "Official and free resources for learning about AI agents and 3D printing.", resources_page(res), ""),
         "404.html": ("Not found", "Page not found.", not_found(), ""),
     }
+    pages = {k: v for k, v in pages.items() if k not in UNLISTED}
+    for path in UNLISTED:
+        (out / path).unlink(missing_ok=True)   # a stale copy from an earlier build must not ship
     for path, (title, desc, body, scripts, *extra) in pages.items():
+        body = unlink(body)
         (out / path).write_text(layout(path, title, desc, body, a.base_url, scripts, head_extra=extra[0] if extra else ""))
     if a.base_url:
         (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {a.base_url}sitemap.xml\n")

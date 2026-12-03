@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-0+ZJMlp3Mv0KMFtnhDVK3WtSSCwVa4LSyfYyHn6kCYg='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script>(()=>{try{const p=JSON.parse(localStorage.getItem('studio-prefs')||'{}'),r=document.documentElement;if(p.theme)r.dataset.theme=p.theme;if(p.font)r.dataset.font=p.font;if(p.theme||p.font){const l=document.createElement('link');l.rel='stylesheet';l.href='css/theme-fonts.css?v=8fc8dad0';document.head.appendChild(l)}}catch(e){}})();</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Zoro &amp; Shenron plaques · 3D Agentic Studio</title>
-<meta name="description" content="Six engraved fan-art plaques, one printed in four colours, with the files in 3D.">
+<title>Shenron plaque · 3D Agentic Studio</title>
+<meta name="description" content="An engraved fan-art plaque printed in four colours on a one-nozzle printer, with the file in 3D.">
 <meta name="color-scheme" content="light">
 
-<meta property="og:title" content="Zoro &amp; Shenron plaques · 3D Agentic Studio">
-<meta property="og:description" content="Six engraved fan-art plaques, one printed in four colours, with the files in 3D.">
+<meta property="og:title" content="Shenron plaque · 3D Agentic Studio">
+<meta property="og:description" content="An engraved fan-art plaque printed in four colours on a one-nozzle printer, with the file in 3D.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +23,7 @@
 @font-face { font-family: 'Gaegu'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/Gaegu-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Gaegu'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/Gaegu-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Gowun Dodum'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/GowunDodum-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
-<link rel="stylesheet" href="css/studio.css?v=6596d2af">
+<link rel="stylesheet" href="css/studio.css?v=83ccf846">
 
 </head>
 <body>
@@ -31,27 +32,28 @@
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="3D Agentic Studio, home"><span class="mark" aria-hidden="true">✦</span><span>3D Agentic Studio</span></a>
     <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="make.html">Make your own</a><a href="projects.html" aria-current="page">Projects</a><a href="resources.html">Resources</a></nav>
+    <div class="picker"><button id="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Theme and font" data-field="js/glyph-field.js?v=e1277bd8" data-fonts="css/theme-fonts.css?v=8fc8dad0"><span aria-hidden="true">◐</span><span class="pick-text">Theme</span></button><div id="theme-menu" role="menu" aria-label="Theme and font" hidden><p class="menu-label" role="presentation">Studio</p><button type="button" role="menuitemradio" aria-checked="false" data-theme="" data-name="Studio pink"><span class="sw" style="background:linear-gradient(135deg,#ffd9e8 50%,#ff4f9a 50%)" aria-hidden="true"></span>Studio pink</button><hr role="presentation"><p class="menu-label" role="presentation">Glyph Grid</p><button type="button" role="menuitemradio" aria-checked="false" data-theme="cream" data-name="Glyph Cream"><span class="sw" style="background:linear-gradient(135deg,#efe6d2 50%,#5e3a24 50%)" aria-hidden="true"></span>Glyph Cream</button><button type="button" role="menuitemradio" aria-checked="false" data-theme="basalt" data-name="Glyph Basalt"><span class="sw" style="background:linear-gradient(135deg,#16171a 50%,#d9a23b 50%)" aria-hidden="true"></span>Glyph Basalt</button><hr role="presentation"><p class="menu-label" role="presentation">Korean <span lang="ko">한국</span></p><button type="button" role="menuitemradio" aria-checked="false" data-theme="kr-seoul" data-name="Seoul Y2K"><span class="sw" style="background:linear-gradient(135deg,#dff1ff 50%,#ff5baa 50%)" aria-hidden="true"></span>Seoul Y2K<span class="ko" lang="ko">서울</span></button><button type="button" role="menuitemradio" aria-checked="false" data-theme="kr-gingham" data-name="Gingham Sticker"><span class="sw" style="background:linear-gradient(135deg,#fffafc 50%,#f6a6c4 50%)" aria-hidden="true"></span>Gingham Sticker<span class="ko" lang="ko">깅엄</span></button><button type="button" role="menuitemradio" aria-checked="false" data-theme="kr-holo" data-name="Holo Mochi"><span class="sw" style="background:linear-gradient(135deg,#faf7ff 50%,#9b6cf0 50%)" aria-hidden="true"></span>Holo Mochi<span class="ko" lang="ko">모찌</span></button><button type="button" role="menuitemradio" aria-checked="false" data-theme="kr-neon" data-name="Neon Usagi"><span class="sw" style="background:linear-gradient(135deg,#120b18 50%,#ff46d6 50%)" aria-hidden="true"></span>Neon Usagi<span class="ko" lang="ko">네온</span></button><hr role="presentation"><p class="menu-label" role="presentation">Reading font</p><button type="button" role="menuitemradio" aria-checked="false" data-font="" style="--f:inherit">Theme default</button><button type="button" role="menuitemradio" aria-checked="false" data-font="studio" style="--f:'Gowun Dodum', sans-serif">Gowun Dodum</button><button type="button" role="menuitemradio" aria-checked="false" data-font="serif" style="--f:'EB Garamond', Georgia, serif">Serif (EB Garamond)</button><button type="button" role="menuitemradio" aria-checked="false" data-font="sans" style="--f:'Helvetica Neue', Helvetica, Arial, sans-serif">Sans</button><button type="button" role="menuitemradio" aria-checked="false" data-font="dyslexic" style="--f:OpenDyslexic, sans-serif">OpenDyslexic</button><button type="button" role="menuitemradio" aria-checked="false" data-font="lexend" style="--f:Lexend, sans-serif">Lexend</button><button type="button" role="menuitemradio" aria-checked="false" data-font="comfortaa" style="--f:Comfortaa, sans-serif">Comfortaa</button><button type="button" role="menuitemradio" aria-checked="false" data-font="atkinson" style="--f:'Atkinson Hyperlegible', sans-serif">Atkinson Hyperlegible</button></div></div>
   </div>
 </header>
 <main id="main">
 <section class="hero hero-sm"><div class="wrap wrap-single"><div>
-<p class="eyebrow">Project · fan art</p><h1>Zoro & Shenron plaques</h1><p class="lead">Six engraved bookshelf plaques inspired by One Piece and Dragon Ball, 195 mm square, rebuilt from illustrated concepts. One is printed; the other five are prototypes.</p><div class="tags" style="margin:8px 0 0"><span class="tag tag-pink">fan art</span><span class="tag tag-lav">AI-generated concept</span><span class="stage ok">one printed</span></div>
+<p class="eyebrow">Project · fan art</p><h1>Shenron plaque</h1><p class="lead">An engraved bookshelf plaque inspired by Dragon Ball, 195 mm square, rebuilt from an illustrated concept and printed in four colours.</p><div class="tags" style="margin:8px 0 0"><span class="tag tag-pink">fan art</span><span class="tag tag-lav">AI-generated concept</span><span class="stage ok">printed</span></div>
 </div></div></section><section class="block" id="printed" aria-labelledby="printed-h"><div class="wrap">
 <p class="eyebrow">Real print</p><h2 id="printed-h">The Shenron plaque, off the printer</h2>
 <figure class="board"><a href="media/prints/shenron06-finished-20261030.webp"><img src="media/prints/shenron06-finished-20261030-800.webp" alt="Shenron · Dragon Balls, signed four-colour plaque: the finished print" width="600" height="800" fetchpriority="high" decoding="async"></a><figcaption>The creator reported this print came out spectacular. Photo supplied 30 October 2026. Exact spool profiles and project file used for the physical print are not confirmed.</figcaption></figure><p class="small muted">Four colours on a one-nozzle printer: green dragon, yellow belly, red engraving and signature, orange balls, with a swap at every colour change.</p>
 </div></section><section class="block" id="designs" aria-labelledby="designs-h"><div class="wrap">
-<p class="eyebrow">Six designs</p><h2 id="designs-h">The stencils</h2>
-<p class="muted">Each design starts as an illustrated concept and is redrawn as a stencil thick enough for a 0.4 mm nozzle.</p><div class="cgrid"><figure class="concept"><img src="media/anime/cc1.webp" alt="Engraving stencil for Zoro · Three Swords" loading="lazy" width="640" height="640"><figcaption><strong>Zoro · Three Swords</strong><span>two colours, signed</span></figcaption></figure><figure class="concept"><img src="media/anime/cc2.webp" alt="Engraving stencil for Zoro · Battle Stance" loading="lazy" width="640" height="640"><figcaption><strong>Zoro · Battle Stance</strong><span>two colours, signed</span></figcaption></figure><figure class="concept"><img src="media/anime/cc3.webp" alt="Engraving stencil for Zoro · Swordsman" loading="lazy" width="640" height="640"><figcaption><strong>Zoro · Swordsman</strong><span>two colours, signed</span></figcaption></figure><figure class="concept"><img src="media/anime/cc4.webp" alt="Engraving stencil for Shenron · Dragon Ball" loading="lazy" width="640" height="640"><figcaption><strong>Shenron · Dragon Ball</strong><span>two colours, signed</span></figcaption></figure><figure class="concept"><img src="media/anime/cc5.webp" alt="Engraving stencil for Shenron · Dragon Portrait" loading="lazy" width="640" height="640"><figcaption><strong>Shenron · Dragon Portrait</strong><span>two colours, signed</span></figcaption></figure><figure class="concept"><img src="media/anime/cc6.webp" alt="Engraving stencil for Shenron · Dragon Balls" loading="lazy" width="640" height="640"><figcaption><strong>Shenron · Dragon Balls</strong><span>four colours, signed, printed</span></figcaption></figure></div>
+<p class="eyebrow">The design</p><h2 id="designs-h">The stencil</h2>
+<p class="muted">The design starts as an illustrated concept and is redrawn as a stencil thick enough for a 0.4 mm nozzle.</p><div class="cgrid"><figure class="concept"><img src="media/anime/cc6.webp" alt="Engraving stencil for Shenron · Dragon Balls" loading="lazy" width="640" height="640"><figcaption><strong>Shenron · Dragon Balls</strong><span>four colours, signed, printed</span></figcaption></figure></div>
 </div></section><section class="block" id="viewer" aria-labelledby="viewer-h"><div class="wrap">
 <p class="eyebrow">In 3D</p><h2 id="viewer-h">Spin the real files</h2>
-<p class="muted">Pick a design, then open it in 3D. The viewer shows the meshes that go into the printer files.</p>
-<div class="version-tabs" role="tablist" aria-label="Design"><button type="button" role="tab" aria-selected="true" data-design="zoro-three-swords">Zoro · Three Swords</button><button type="button" role="tab" aria-selected="false" data-design="zoro-battle-stance">Zoro · Battle Stance</button><button type="button" role="tab" aria-selected="false" data-design="zoro-swordsman">Zoro · Swordsman</button><button type="button" role="tab" aria-selected="false" data-design="shenron-dragon-ball">Shenron · Dragon Ball</button><button type="button" role="tab" aria-selected="false" data-design="shenron-dragon-portrait">Shenron · Dragon Portrait</button><button type="button" role="tab" aria-selected="false" data-design="shenron-dragon-balls">Shenron · Dragon Balls</button></div>
+<p class="muted">Open it in 3D. The viewer shows the meshes that go into the printer file.</p>
+<div class="version-tabs" role="tablist" aria-label="Design"><button type="button" role="tab" aria-selected="true" data-design="shenron-dragon-balls">Shenron · Dragon Balls</button></div>
 <div class="stage3d " id="stage"><div class="poster" id="poster">
-<img id="poster-img" src="media/anime/cc1.webp" alt="" loading="lazy"><button class="btn btn-primary" id="open-3d" type="button">Open in 3D</button><p class="small">Loads the plaque meshes and the 3D viewer (about 2 MB).</p></div>
+<img id="poster-img" src="media/anime/cc6.webp" alt="" loading="lazy"><button class="btn btn-primary" id="open-3d" type="button">Open in 3D</button><p class="small">Loads the plaque meshes and the 3D viewer (about 2 MB).</p></div>
 <canvas id="scene" tabindex="0" aria-label="3D plaque viewer. Drag to rotate, scroll or pinch to zoom."></canvas>
 <div class="overlay" id="overlay" role="status" aria-live="polite" hidden><div class="box"><div id="overlay-title" data-overlay-title>Loading…</div><div class="bar"><i id="overlay-bar" data-overlay-bar></i></div><div class="small" id="overlay-detail" data-overlay-detail></div></div></div>
 <noscript><div class="overlay"><div class="box">The 3D viewer needs JavaScript. The stencils above show the designs.</div></div></noscript></div>
-<div class="toolbar"><div class="seg" role="group" aria-label="Camera views"><button type="button" data-view="front">Front</button><button type="button" data-view="angled">Angled</button><button type="button" data-view="back">Back</button></div><div class="spacer"></div><a class="btn btn-sm" id="download" href="anime-art/signed-six/CC_1_yellow_red_PROTOTYPE.3mf" download>Download this 3MF</a></div>
+<div class="toolbar"><div class="seg" role="group" aria-label="Camera views"><button type="button" data-view="front">Front</button><button type="button" data-view="angled">Angled</button><button type="button" data-view="back">Back</button></div><div class="spacer"></div><a class="btn btn-sm" id="download" href="anime-art/shenron-signed-custom-frame/Shenron06_signed_frame_DRAFT.3mf" download>Download this 3MF</a></div>
 <p class="small muted" style="margin-top:10px">195 × 195 × 4 mm, 1 mm recessed artwork, 0.4 mm nozzle assumed. Prototype files: check every filament profile in Bambu Studio before printing. The Shenron file is the one that was printed.</p>
 </div></section>
 </main>
@@ -71,12 +73,13 @@
         <li>A clean slicer check is not a finished print.</li>
         <li>No ads, no tracking, no accounts. Nothing here loads from other sites.</li>
       </ul>
-      <p class="small">Built 2026-12-03.</p>
+      <p class="small">Built 2026-12-04.</p>
     </div>
   </div>
 </footer>
 <div class="toast" id="toast" hidden role="status"></div>
 <script src="js/common.js?v=f1fae19a" defer></script>
+<script src="js/theme.js?v=8a6f287a" defer></script>
 <script type="module" src="js/anime.js?v=11a83975"></script>
 </body>
 </html>

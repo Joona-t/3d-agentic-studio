@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-0+ZJMlp3Mv0KMFtnhDVK3WtSSCwVa4LSyfYyHn6kCYg='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script>(()=>{try{const p=JSON.parse(localStorage.getItem('studio-prefs')||'{}'),r=document.documentElement;if(p.theme)r.dataset.theme=p.theme;if(p.font)r.dataset.font=p.font;if(p.theme||p.font){const l=document.createElement('link');l.rel='stylesheet';l.href='css/theme-fonts.css?v=8fc8dad0';document.head.appendChild(l)}}catch(e){}})();</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>3D Agentic Studio</title>
 <meta name="description" content="Learn to create things with your own AI agent, like Claude or Codex. A one-off beginner&#x27;s guide that uses 3D printing as the example: no coding or CAD needed, with real examples and copyable prompts.">
@@ -22,8 +23,8 @@
 @font-face { font-family: 'Gaegu'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/Gaegu-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Gaegu'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/Gaegu-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Gowun Dodum'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/GowunDodum-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
-<link rel="stylesheet" href="css/studio.css?v=6596d2af">
-<link rel="preload" as="image" href="media/prints/pantheon-green-800.webp">
+<link rel="stylesheet" href="css/studio.css?v=83ccf846">
+<link rel="preload" as="image" href="media/prints/pantheon-red-800.webp">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,6 +32,7 @@
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="3D Agentic Studio, home"><span class="mark" aria-hidden="true">✦</span><span>3D Agentic Studio</span></a>
     <nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="learn.html">Learn</a><a href="make.html">Make your own</a><a href="projects.html">Projects</a><a href="resources.html">Resources</a></nav>
+    <div class="picker"><button id="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Theme and font" data-field="js/glyph-field.js?v=e1277bd8" data-fonts="css/theme-fonts.css?v=8fc8dad0"><span aria-hidden="true">◐</span><span class="pick-text">Theme</span></button><div id="theme-menu" role="menu" aria-label="Theme and font" hidden><p class="menu-label" role="presentation">Studio</p><button type="button" role="menuitemradio" aria-checked="false" data-theme="" data-name="Studio pink"><span class="sw" style="background:linear-gradient(135deg,#ffd9e8 50%,#ff4f9a 50%)" aria-hidden="true"></span>Studio pink</button><hr role="presentation"><p class="menu-label" role="presentation">Glyph Grid</p><button type="button" role="menuitemradio" aria-checked="false" data-theme="cream" data-name="Glyph Cream"><span class="sw" style="background:linear-gradient(135deg,#efe6d2 50%,#5e3a24 50%)" aria-hidden="true"></span>Glyph Cream</button><button type="button" role="menuitemradio" aria-checked="false" data-theme="basalt" data-name="Glyph Basalt"><span class="sw" style="background:linear-gradient(135deg,#16171a 50%,#d9a23b 50%)" aria-hidden="true"></span>Glyph Basalt</button><hr role="presentation"><p class="menu-label" role="presentation">Korean <span lang="ko">한국</span></p><button type="button" role="menuitemradio" aria-checked="false" data-theme="kr-seoul" data-name="Seoul Y2K"><span class="sw" style="background:linear-gradient(135deg,#dff1ff 50%,#ff5baa 50%)" aria-hidden="true"></span>Seoul Y2K<span class="ko" lang="ko">서울</span></button><button type="button" role="menuitemradio" aria-checked="false" data-theme="kr-gingham" data-name="Gingham Sticker"><span class="sw" style="background:linear-gradient(135deg,#fffafc 50%,#f6a6c4 50%)" aria-hidden="true"></span>Gingham Sticker<span class="ko" lang="ko">깅엄</span></button><button type="button" role="menuitemradio" aria-checked="false" data-theme="kr-holo" data-name="Holo Mochi"><span class="sw" style="background:linear-gradient(135deg,#faf7ff 50%,#9b6cf0 50%)" aria-hidden="true"></span>Holo Mochi<span class="ko" lang="ko">모찌</span></button><button type="button" role="menuitemradio" aria-checked="false" data-theme="kr-neon" data-name="Neon Usagi"><span class="sw" style="background:linear-gradient(135deg,#120b18 50%,#ff46d6 50%)" aria-hidden="true"></span>Neon Usagi<span class="ko" lang="ko">네온</span></button><hr role="presentation"><p class="menu-label" role="presentation">Reading font</p><button type="button" role="menuitemradio" aria-checked="false" data-font="" style="--f:inherit">Theme default</button><button type="button" role="menuitemradio" aria-checked="false" data-font="studio" style="--f:'Gowun Dodum', sans-serif">Gowun Dodum</button><button type="button" role="menuitemradio" aria-checked="false" data-font="serif" style="--f:'EB Garamond', Georgia, serif">Serif (EB Garamond)</button><button type="button" role="menuitemradio" aria-checked="false" data-font="sans" style="--f:'Helvetica Neue', Helvetica, Arial, sans-serif">Sans</button><button type="button" role="menuitemradio" aria-checked="false" data-font="dyslexic" style="--f:OpenDyslexic, sans-serif">OpenDyslexic</button><button type="button" role="menuitemradio" aria-checked="false" data-font="lexend" style="--f:Lexend, sans-serif">Lexend</button><button type="button" role="menuitemradio" aria-checked="false" data-font="comfortaa" style="--f:Comfortaa, sans-serif">Comfortaa</button><button type="button" role="menuitemradio" aria-checked="false" data-font="atkinson" style="--f:'Atkinson Hyperlegible', sans-serif">Atkinson Hyperlegible</button></div></div>
   </div>
 </header>
 <main id="main">
@@ -42,7 +44,7 @@
   <p class="small fanart">Many designs here are fan art of characters I don't own. Not official, not for sale.</p>
   <div class="btn-row"><a class="btn btn-primary" href="make.html">Start: make your own</a><a class="btn" href="learn.html">How it works</a></div>
 </div>
-<div class="hero-art"><div class="frame"><img src="media/prints/pantheon-green-800.webp" alt="Pantheon lamp cover, a real print" width="600" height="800" fetchpriority="high" decoding="async"></div><div class="note" aria-hidden="true">real print ✦ not a render</div></div>
+<div class="hero-art"><div class="frame"><img src="media/prints/pantheon-red-800.webp" alt="Pantheon lamp cover, a real print" width="600" height="800" fetchpriority="high" decoding="async"></div><div class="note" aria-hidden="true">real print ✦ not a render</div></div>
 </div></section>
 <section class="block" id="why" aria-labelledby="why-h"><div class="wrap">
 <p class="eyebrow">Why this site exists</p><h2 id="why-h">Not a portfolio. An invitation.</h2>
@@ -68,11 +70,10 @@
 </div><p style="margin-top:16px"><a href="learn.html">Read the full guide →</a></p>
 </div></section>
 <section class="block" id="projects" aria-labelledby="projects-h"><div class="wrap">
-<p class="eyebrow">Examples, not a portfolio</p><h2 id="projects-h">Four things we made</h2>
-<div class="pgrid"><a class="pcard" href="sculptures.html"><img src="media/prints/pantheon-green-600.webp" alt="" loading="lazy" width="600" height="600"><div class="body">
+<p class="eyebrow">Examples, not a portfolio</p><h2 id="projects-h">Three things we made</h2>
+<div class="pgrid"><a class="pcard" href="sculptures.html"><img src="media/prints/pantheon-red-600.webp" alt="" loading="lazy" width="600" height="600"><div class="body">
 <h3>Sculptures and lamps</h3><p>A glowing Pantheon lamp cover, a Roman set, a koi and a dragon. Printed, photographed, and free to download.</p><div class="tags"><span class="tag tag-mint">my design</span><span class="tag tag-lav">AI image-to-3D</span></div><p class="small muted">printed · free files</p></div></a><a class="pcard" href="anime-plaques.html"><img src="media/prints/shenron06-finished-20261030-600.webp" alt="" loading="lazy" width="600" height="600"><div class="body">
-<h3>Zoro &amp; Shenron plaques</h3><p>Six engraved plaques; the Shenron one is printed and on the shelf. Two to four colours, one nozzle.</p><div class="tags"><span class="tag tag-pink">fan art</span><span class="tag tag-lav">AI-generated concept</span></div><p class="small muted">printed · four colours</p></div></a><a class="pcard" href="phone-cases.html"><img src="media/phone/ih1/fibonacci_assembled.webp" alt="" loading="lazy" width="600" height="600"><div class="body">
-<h3>Phone cases</h3><p>Our own flexible TPU case, designed from Apple&#x27;s published dimensions, with sculpted backs. Free files.</p><div class="tags"><span class="tag tag-mint">my design</span><span class="tag tag-lav">AI-generated concept</span></div><p class="small muted">slice clean · not printed yet</p></div></a><a class="pcard" href="bookmarks.html"><img src="media/prints/bleach-9773-600.webp" alt="" loading="lazy" width="600" height="600"><div class="body">
+<h3>Shenron plaque</h3><p>An engraved four-colour plaque printed on a one-nozzle printer, with a colour swap at every change.</p><div class="tags"><span class="tag tag-pink">fan art</span><span class="tag tag-lav">AI-generated concept</span></div><p class="small muted">printed · four colours</p></div></a><a class="pcard" href="bookmarks.html"><img src="media/prints/bleach-9773-600.webp" alt="" loading="lazy" width="600" height="600"><div class="body">
 <h3>Bookmarks</h3><p>Thin two-colour bookmarks. Small, quick, cheap: the easiest way to start.</p><div class="tags"><span class="tag tag-pink">fan art</span></div><p class="small muted">printed and published</p></div></a></div><p style="margin-top:16px"><a href="projects.html">All projects and real prints →</a></p>
 </div></section>
 <section class="block" id="start" aria-labelledby="start-h"><div class="wrap">
@@ -101,12 +102,13 @@
         <li>A clean slicer check is not a finished print.</li>
         <li>No ads, no tracking, no accounts. Nothing here loads from other sites.</li>
       </ul>
-      <p class="small">Built 2026-12-03.</p>
+      <p class="small">Built 2026-12-04.</p>
     </div>
   </div>
 </footer>
 <div class="toast" id="toast" hidden role="status"></div>
 <script src="js/common.js?v=f1fae19a" defer></script>
+<script src="js/theme.js?v=8a6f287a" defer></script>
 
 </body>
 </html>
