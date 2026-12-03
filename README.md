@@ -97,8 +97,10 @@ Preview: `python3 -m http.server 8779 --bind 127.0.0.1 --directory dist`.
    (`../forge-print-archive`, `../3dp-koi`, `../3dp-pantheon`) and from `downloads/` (git-ignored); the build stops if one is missing.
 3. `python3 scripts/build_site.py --check-links --release-base https://github.com/Joona-t/3d-agentic-studio/releases/download/<tag>/`
    (system `python3`: the venv's Python failed every HTTPS request in the link check on 2026-11-08).
-4. Copy `dist/` (no `release/`) over `3d-agentic-studio/` in `Joona-t.github.io`, commit, run the `~/CLAUDE.md` pre-push
-   grep, push `main`, wait for the Pages build, then check the live pages on desktop and at 375 px.
+4. Copy `dist/` (no `release/`) over `3d-agentic-studio/` in `Joona-t.github.io` on a branch (from a worktree on
+   `origin/main`: its main checkout is often on another session's branch), commit, run the `~/CLAUDE.md` pre-push grep,
+   run its `scripts/verify_site.py --runs 3`, open a PR and merge with its `scripts/merge_pr.sh <pr>` (it refuses without a
+   passing run on that commit). Wait for the Pages build, then check the live pages on desktop and at 375 px.
 5. Commit and push this repo, and add a line to the Shipped list in `~/NOW.md`.
 
 ## Tools kept out of the site
