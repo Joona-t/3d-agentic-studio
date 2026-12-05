@@ -3,7 +3,7 @@
 // Exit 1 when any page has a problem or any self-test reports none (a self-test that cannot fail proves nothing).
 //
 //   node scripts/layout_check.mjs                 full matrix (~500 page loads)
-//   node scripts/layout_check.mjs '{"themes":[""],"fonts":[],"fontThemes":[]}'   a narrowed run (window.__layoutOpts)
+//   node scripts/layout_check.mjs '{"themes":["studio"],"fonts":[],"fontThemes":[]}'   a narrowed run (window.__layoutOpts)
 //
 // Why headless: in the desktop app's browser pane a hidden tab throttles timers and the matrix crawls (2026-12-04).
 import { spawn } from "node:child_process";

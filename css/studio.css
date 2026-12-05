@@ -493,8 +493,10 @@ footer .stars { position: absolute; inset: 0; pointer-events: none; background-i
    Glyph Cream and Glyph Basalt: Glyph Grid Studio's two themes with its live glyph field behind the page.
    Seoul Y2K, Gingham Sticker, Holo Mochi and Neon Usagi: the four LoveSpark Korean themes (fleet dashboard tokens).
    Every theme sets every token, so nothing leaks from another. Fonts: SIL OFL, served from fonts/, and a file is only
-   downloaded when its theme or font is chosen. Their @font-face rules live in css/theme-fonts.css, which is only loaded
-   once someone picks a theme or font other than the default, so the default pages carry no extra weight.
+   downloaded when its theme or font is chosen. Neon Usagi is the default (data-theme="kr-neon" on <html>, set by
+   scripts/build_pages.py); Studio pink is data-theme="studio", which no rule below matches, so the base tokens show.
+   Lexend, the Korean themes' body face, is in css/fonts.css; the other faces' @font-face rules live in
+   css/theme-fonts.css, loaded only for Glyph Cream, Glyph Basalt or a chosen reading font.
    ============================================================================================================ */
 
 :root[data-theme="cream"] {
@@ -598,4 +600,4 @@ footer .stars { position: absolute; inset: 0; pointer-events: none; background-i
 @media (max-width: 700px) { .picker .pick-text { display: none; } }   /* the button keeps its aria-label */
 @media (max-width: 700px) { :root[data-font="dyslexic"] .brand { font-size: 1rem; } }   /* its wide letters pushed the theme button under the logo (BUG-818) */
 @media (max-width: 360px) { .brand { font-size: 1.1rem; } }   /* at 320 px the brand, gap and button filled the row to the pixel; themes' 2 px wider button wrapped it (BUG-818) */
-:root:not([data-theme]) #glyphField { display: none; }
+:root[data-theme="studio"] #glyphField { display: none; }

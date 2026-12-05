@@ -506,3 +506,29 @@ the gate, 9 self-tests each proven to fail; the build now runs inside `check.sh`
 
 Checks after these fixes: `check.sh` (full) all green: layout + contrast 504 runs 0 problems, 10/10 self-tests fail
 as they should, Lighthouse 8 pages perf 99–100, a11y 95–100, LCP 1531–1690 ms, budgets ok, links 0 dead.
+
+## 2026-12-05 — v0.8.6, Neon Usagi is the default; the models I use
+
+- **ITER-820** Neon Usagi is the theme a first visit sees (Joona, 2026-12-05: "Have the Neon Usagi glyph grid theme be
+  the default for when people open up. And then we'll have the option there, but it's beautiful so far."). Fixed at the
+  source: `build_pages.py` writes `data-theme="kr-neon"` on `<html>` (works without JavaScript, nothing to flash);
+  Studio pink stays in the menu and is saved as `"studio"`; a theme or font saved before this keeps working. The glyph
+  field now hides only for Studio pink. `layout_check_run.js` always sets a theme, Studio pink included.
+  Colour-scheme meta is now "dark light".
+- Lexend, the Korean themes' body face, moved from `theme-fonts.css` into the inlined `fonts.css` and is preloaded
+  instead of Gowun Dodum. The first full check failed the page budget on that (learn 160/150 KB, make 152/150 KB); the
+  gate was kept and the file cut instead: weights limited to 400-700 (the two the site sets) and Latin only, 39.7 KB to
+  21.0 KB (fontTools `varLib.instancer` + `pyftsubset`). Learn is now 143/150 KB.
+- **ITER-821** Learn page: "The models behind these prints", in Joona's words (2026-12-05): earlier designs with Codex
+  (OpenAI's GPT Astra and Sol), now Claude Opus 5.5 on medium or high; Claude Fable 5.2 only when Opus repeats a mistake
+  on a hard part despite measurements (once so far); local Qwen 3.8 (27B), now Qwen 4 (35B-A3B), not yet used for a
+  print, mostly orchestrated by Claude and making assets for his other projects.
+- Checks: `check.sh` (full) all green: layout + contrast 504 runs 0 problems, self-tests 10/10 can fail, budgets ok,
+  links 0 dead, Lighthouse perf 98-99, a11y 95-100. In a browser at 1440 and 375 px: a first visit is Neon Usagi with
+  the glyph field and theme-fonts.css not loaded; Studio pink survives a reload and hides the field; a saved Glyph
+  Cream + OpenDyslexic is kept. Screenshots looked at in Neon Usagi and Studio pink at both widths.
+- Test-harness note: a Python `http.server` with the default backlog (5) drops Chrome's parallel requests, so a page can
+  load without `theme.js` and look broken at random; set `request_queue_size = 128` (as the Pages repo's layout check does).
+
+RSI: about 1 h 40 min, of which three full checks took about 30 min -> top loss: the first check found the font budget
+only after a full run -> fix: `budget.py dist` alone (seconds) after any change to fonts.css or a preload, before `check.sh`.

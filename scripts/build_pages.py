@@ -57,20 +57,25 @@ def sized(photo, px):
     return cand if cand and (ROOT / cand).exists() else photo
 
 
-# fonts.css is inlined (1.5 KB) and the two above-the-fold fonts preloaded: the headline and lead text are the LCP
+# fonts.css is inlined (about 1.7 KB) and the two above-the-fold fonts preloaded (Black Han Sans for the headline, Lexend
+# for the lead text of the default theme, Neon Usagi): the headline and lead text are the LCP
 # element on every page, and they repaint when the font swaps in (Lighthouse 2026-10-31: 2.3 s with the chain
 # html -> fonts.css -> woff2, all render delay).
 FONTS_CSS = (ROOT / "css" / "fonts.css").read_text().replace("url('../fonts/", "url('fonts/").strip()
 
-# The saved theme and font go on <html> before the first paint (no flash of the pink default). It is the only inline
+# The default theme, Neon Usagi, is written on <html> itself (DEFAULT_THEME), so it holds without JavaScript and there is
+# nothing to flash. A saved theme or font replaces it before the first paint. Studio pink is saved as "studio" (no rule
+# matches it, so the base tokens show). The other faces live in css/theme-fonts.css, fetched only for a saved theme
+# that needs them (Glyph Cream, Glyph Basalt) or a saved reading font. It is the only inline
 # script; the CSP allows exactly this text by its hash, so script-src stays 'self' for everything else.
 THEME_FONTS = f"css/theme-fonts.css?v={ver('css/theme-fonts.css')}"
 THEME_BOOT = ("(()=>{try{const p=JSON.parse(localStorage.getItem('studio-prefs')||'{}'),r=document.documentElement;"
               "if(p.theme)r.dataset.theme=p.theme;if(p.font)r.dataset.font=p.font;"
-              f"if(p.theme||p.font){{const l=document.createElement('link');l.rel='stylesheet';l.href='{THEME_FONTS}';document.head.appendChild(l)}}"
+              f"if(p.font||/^(cream|basalt)$/.test(p.theme||'')){{const l=document.createElement('link');l.rel='stylesheet';l.href='{THEME_FONTS}';document.head.appendChild(l)}}"
               "}catch(e){}})();")
 THEME_BOOT_HASH = "sha256-" + base64.b64encode(hashlib.sha256(THEME_BOOT.encode()).digest()).decode()
-THEMES = [("Studio", None, [("", "Studio pink", "#ffd9e8", "#ff4f9a", "")]),
+DEFAULT_THEME = "kr-neon"   # what a first visit sees; js/theme.js and scripts/layout_check_run.js name it too
+THEMES = [("Studio", None, [("studio", "Studio pink", "#ffd9e8", "#ff4f9a", "")]),
           ("Glyph Grid", None, [("cream", "Glyph Cream", "#efe6d2", "#5e3a24", ""), ("basalt", "Glyph Basalt", "#16171a", "#d9a23b", "")]),
           ("Korean", "한국", [("kr-seoul", "Seoul Y2K", "#dff1ff", "#ff5baa", "서울"), ("kr-gingham", "Gingham Sticker", "#fffafc", "#f6a6c4", "깅엄"),
                               ("kr-holo", "Holo Mochi", "#faf7ff", "#9b6cf0", "모찌"), ("kr-neon", "Neon Usagi", "#120b18", "#ff46d6", "네온")])]
@@ -96,7 +101,7 @@ def layout(path, title, desc, body, base, scripts="", head_extra=""):
     full_title = SITE if path == "index.html" else f"{title} · {SITE}"
     canon = (base + ("" if path == "index.html" else path)) if base else ""
     return f"""<!doctype html>
-<html lang="en" data-v="{ver('js/viewer.js')}{ver('vendor/three.bundle.js')[:4]}">
+<html lang="en" data-theme="{DEFAULT_THEME}" data-v="{ver('js/viewer.js')}{ver('vendor/three.bundle.js')[:4]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -105,7 +110,7 @@ def layout(path, title, desc, body, base, scripts="", head_extra=""):
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{E(full_title)}</title>
 <meta name="description" content="{E(desc)}">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark light">
 {f'<link rel="canonical" href="{E(canon)}">' if canon else ''}
 <meta property="og:title" content="{E(full_title)}">
 <meta property="og:description" content="{E(desc)}">
@@ -113,7 +118,7 @@ def layout(path, title, desc, body, base, scripts="", head_extra=""):
 {f'<meta property="og:url" content="{E(canon)}"><meta property="og:image" content="{E(base)}og.png">' if base else '<meta property="og:image" content="og.png">'}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png" type="image/png">
-<link rel="preload" href="fonts/GowunDodum-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BlackHanSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>{FONTS_CSS}</style>
 <link rel="stylesheet" href="css/studio.css?v={ver('css/studio.css')}">
@@ -280,6 +285,11 @@ def learn(leg):
 <div class="sticker soft"><h3>The agent</h3><ul><li>Writes the scripts that trace drawings and build 3D shapes</li><li>Prepares the printer project file</li><li>Runs the slicer and reads its report</li><li>Writes down what passed, what failed and why</li></ul></div>
 <div class="sticker soft"><h3>You</h3><ul><li>Choose the picture and say what you want</li><li>Look at every result: does it still look like your idea?</li><li>Print the test and judge it with your own eyes</li><li>Decide what to change next</li></ul></div>
 </div><p class="notice ok" style="margin-top:16px">Agents make confident mistakes. Ask them to show evidence (a picture, a slicer report, a measurement), not just to say “done”.</p>""") + \
+        section("models", "What I actually use", "The models behind these prints", """<div class="plain-prose">
+<p><strong>Paid agents.</strong> My earlier designs were made with Codex, using OpenAI's GPT Astra and Sol models. Now I design my 3D prints with Claude Opus 5.5 in Claude Code, on medium effort, or high when a part is tricky.</p>
+<p><strong>The bigger model, rarely.</strong> Claude Fable 5.2 is said to be very good at 3D work, but I seldom need it. I reach for it only when Opus keeps making the same mistake on a hard part (robotics parts, for example) even after I've given it the measurements. That rarely happens: I can think of one time so far.</p>
+<p><strong>Local models.</strong> You could also try Qwen models, which run on your own computer instead of in the cloud. My home AI rig ran Qwen 3.8 (27B) and has now switched to Qwen 4 (35B-A3B). I haven't used Qwen 4 for a 3D print yet. Mostly a Claude model orchestrates Qwen: Opus drives my projects, and the local rig makes assets for my other projects, because that work is slow. Sometimes Qwen runs jobs on its own.</p>
+</div>""") + \
         section("proof", "Five stages of proof", "How sure are we?", ladder + '<p class="small muted" style="margin-top:12px">Every design on this site is labelled with the stages it has actually reached.</p>') + \
         section("words", "Glossary", "Words you will meet", '<details class="under"><summary>Open the glossary (fourteen words)</summary>' + gloss.replace('<h3 style="margin-top:28px">Words you will meet</h3>', "") + "</details>" + under) + \
         section("faq", "Questions", "Beginner questions", faq_items())

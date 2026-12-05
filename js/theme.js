@@ -1,5 +1,6 @@
 // Theme and reading-font menu. The choice is kept in this browser only (localStorage "studio-prefs"); the inline boot
-// script in <head> applies it before the first paint. Glyph and Korean themes draw the Glyph Grid Studio glyph field
+// script in <head> applies it before the first paint. With nothing saved the page keeps the default written on <html>
+// (Neon Usagi); Studio pink is saved as "studio". Glyph and Korean themes draw the Glyph Grid Studio glyph field
 // behind the page; its script loads the first time one of those themes is shown. No network calls beyond this site.
 (() => {
   const root = document.documentElement;
@@ -28,12 +29,12 @@
     menu.querySelectorAll('[data-theme]').forEach(b => b.setAttribute('aria-checked', String((root.dataset.theme || '') === b.dataset.theme)));
     menu.querySelectorAll('[data-font]').forEach(b => b.setAttribute('aria-checked', String((root.dataset.font || '') === b.dataset.font)));
     const cur = menu.querySelector('[data-theme][aria-checked="true"]');
-    btn.setAttribute('aria-label', `Theme and font: ${cur ? cur.dataset.name : 'Studio pink'}`);
+    btn.setAttribute('aria-label', `Theme and font: ${cur ? cur.dataset.name : 'Neon Usagi'}`);
   };
   const set = (k, v) => {
     if (v) root.dataset[k] = v; else delete root.dataset[k];
     const p = read(); if (v) p[k] = v; else delete p[k]; save(p);
-    mark(); field(); if (v) fonts();
+    mark(); field(); if (k === 'font' ? v : /^(cream|basalt)$/.test(v)) fonts();   // Lexend and the studio faces are already on the page
   };
   const open = yes => {
     menu.hidden = !yes; btn.setAttribute('aria-expanded', String(yes));
