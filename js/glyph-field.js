@@ -1,6 +1,6 @@
 /* Glyph field for 3D Agentic Studio: ported from lovespark.love (assets/glyph-field.js), itself from the Forge Lab
  * Notebook and the Glyph Grid Studio site. Shown in the Glyph Cream, Glyph Basalt and Korean themes (CSS decides:
- * #glyphField is display:none in the default studio theme); it re-tints when data-theme changes. Loaded on demand. */
+ * #glyphField is display:none in Studio pink); it re-tints when data-theme changes. Loaded on demand. */
 /* Glyph field — the page background, drawn the way the studio draws.
  *
  * A fixed canvas behind the page holds a character grid of vertical-hatching
