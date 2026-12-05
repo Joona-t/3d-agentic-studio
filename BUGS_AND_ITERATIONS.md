@@ -532,3 +532,20 @@ as they should, Lighthouse 8 pages perf 99–100, a11y 95–100, LCP 1531–1690
 
 RSI: about 1 h 40 min, of which three full checks took about 30 min -> top loss: the first check found the font budget
 only after a full run -> fix: `budget.py dist` alone (seconds) after any change to fonts.css or a preload, before `check.sh`.
+
+## 2026-12-05 — promo video (promo/)
+
+- **ITER-822** A 39 s promo for the site, ported from the fleet dashboard promo (`~/fleet-dashboard/promo`):
+  `capture.mjs` records seven shots of the built `dist/` in headless Chrome (the viewer is dragged with CDP mouse events,
+  as that page has no spin button), `card.html` draws the Neon Usagi caption cards, `render.py` composes beats with
+  ffmpeg, joins them and lays "Same Old Jeans" (NewJeans x tobi lou, tour version, from 13:05 at Joona's word) under
+  them at -14 LUFS. Outputs `out/studio-reel.mp4` (1080x1920) and `out/studio-x.mp4` (1920x1080); `out/` and `music/`
+  are not committed.
+- Fixes on the way: concat lists use relative POSIX paths and card PNGs are keyed on the card file name, so a render on
+  Windows finds the Mac's cards; captions enlarged (reel 70/29, wide 56/25) and the wide column wraps on its own.
+- Device: first rendered on the Forge's CPU while Qwen held both cards; stopped and moved to Ashley PC (Joona's golden
+  rule, 2026-12-05: a taken Forge is not ours).
+- Caveat: the song is a commercial track. Instagram and X may mute it or block the upload; YouTube may claim it.
+
+RSI: the Forge render was wasted work -> top loss: the device was chosen without checking `nvidia-smi` -> fix: the golden
+rule in CLAUDE.md and the video-workflow skill (check the Forge first, else Ashley PC).
