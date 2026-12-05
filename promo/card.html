@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" class="clear"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caption card</title>
+<link rel="stylesheet" href="bubblegum.css">
+<style>
+/* One caption as a bubblegum glass sticker, rendered to PNG by capture.mjs --png (transparent around it).
+   ?k=kicker&t=title (| = line break)&s=subtitle&a=center&bg=1 (bubblegum page behind it)&size=&ssize=&w=full */
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;justify-content:center;padding:0 64px;box-sizing:border-box}
+body.center{align-items:center;text-align:center}
+.box{padding:28px 34px 32px;max-width:100%;box-sizing:border-box}
+.t{font-size:var(--size,66px);font-weight:700;line-height:1.12;letter-spacing:-.01em;margin-top:6px}
+.s{font:500 var(--ssize,28px)/1.5 var(--mono);color:var(--ls-text-muted);margin-top:14px}
+@font-face{font-family:"Cinzel";src:url("fonts/cinzel.woff2") format("woff2");font-weight:400 700}
+@font-face{font-family:"EB Garamond";src:url("fonts/ebgaramond.woff2") format("woff2");font-weight:400 600}
+@font-face{font-family:"Lexend";src:url("fonts/lexend.woff2") format("woff2");font-weight:300 700}
+/* ?skin=<theme>: the caption wears the theme it introduces (its font, card colour and ink), not bubblegum. */
+body.skin .box{background:var(--sk-box);box-shadow:var(--sk-shadow);border:var(--sk-border)}
+body.skin .box::before,body.skin .box::after{display:none}
+body.skin .t{background:none;-webkit-text-fill-color:currentColor;color:var(--sk-ink);font-family:var(--sk-title);letter-spacing:var(--sk-track,0)}
+body.skin .kick{color:var(--sk-kick);font-family:var(--sk-text);letter-spacing:.16em}
+body.skin .s{color:var(--sk-sub);font-family:var(--sk-text);font-weight:400}
+</style></head>
+<body><div class="box sticker"><div class="kick" id="k"></div><div class="t gradtext" id="t"></div><div class="s" id="s"></div></div>
+<script>
+const q = new URLSearchParams(location.search), esc = s => s.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+for (const id of ["k", "t", "s"]) { const v = q.get(id); const e = document.getElementById(id); if (v) e.innerHTML = esc(v).split("|").join("<br>"); else e.remove(); }
+if (q.get("size")) document.body.style.setProperty("--size", q.get("size") + "px");
+if (q.get("ssize")) document.body.style.setProperty("--ssize", q.get("ssize") + "px");
+if (q.get("a") === "center") document.body.classList.add("center");
+if (q.get("bg")) document.documentElement.classList.remove("clear");
+if (q.get("bg") && q.get("skin") === "kr-neon") document.documentElement.style.background = "radial-gradient(80% 50% at 50% -10%,rgba(255,70,214,.22) 0%,transparent 70%),radial-gradient(70% 45% at 100% 110%,rgba(110,17,145,.45) 0%,transparent 70%),#120b18";
+if (q.get("w") === "full") document.querySelector(".box").style.width = "100%";
+const LEX = '"Lexend", "Apple SD Gothic Neo", sans-serif', CIN = '"Cinzel", Georgia, serif', EBG = '"EB Garamond", Georgia, serif';
+const SKINS = {
+  "kr-seoul":   {box: "#fdf9ff", ink: "#3a2a3a", kick: "#b0125f", sub: "#6b4a66", shadow: "6px 6px 0 #c4a8e0", border: "2px solid #c4a8e0", title: LEX, text: LEX},
+  "kr-gingham": {box: "#fffafc", ink: "#2a1824", kick: "#b0124f", sub: "#6e3a57", shadow: "6px 6px 0 #2a1824", border: "3px solid #2a1824", title: LEX, text: LEX},
+  "kr-holo":    {box: "rgba(250,247,255,.97)", ink: "#2b1b4a", kick: "#5b27c0", sub: "#54447a", shadow: "0 16px 40px rgba(140,100,230,.25)", border: "2px solid #fff", title: LEX, text: LEX},
+  "kr-neon":    {box: "rgba(42,23,64,.94)", ink: "#f3eaf2", kick: "#ff8ae6", sub: "#c9b3dc", shadow: "0 0 34px rgba(255,70,214,.45)", border: "2px solid rgba(255,70,214,.6)", title: LEX, text: LEX},
+  "cream":      {box: "#f3ecda", ink: "#2a2418", kick: "#54653f", sub: "#5e5237", shadow: "0 8px 22px rgba(120,90,40,.22)", border: "1px solid #d8c9a6", title: CIN, text: EBG, track: ".03em"},
+  "basalt":     {box: "#1f2125", ink: "#e6d6ad", kick: "#d9a23b", sub: "#9aa0a8", shadow: "0 14px 34px rgba(0,0,0,.6)", border: "1px solid #3a3e44", title: CIN, text: EBG, track: ".03em"},
+};
+const sk = SKINS[q.get("skin")];
+if (sk) { document.body.classList.add("skin"); for (const [k, v] of Object.entries(sk)) document.body.style.setProperty("--sk-" + k, v);
+  document.querySelector(".box").style.borderRadius = {cream: "12px", basalt: "5px"}[q.get("skin")] || ""; }
+</script>
+</body></html>
