@@ -14,7 +14,6 @@
     {
       "title": "Official coding agents",
       "items": [
-        {"name": "Claude Code", "by": "Anthropic", "url": "https://code.claude.com/docs/en/overview", "cost": "docs free; needs a paid Claude plan to use", "why": "The agent used to build the projects on this site. Runs in a terminal, a desktop app or the web."},
         {"name": "Codex", "by": "OpenAI", "url": "https://developers.openai.com/codex", "cost": "docs free; needs a paid ChatGPT plan to use", "why": "OpenAI's coding agent, used for some of the earlier design work here."},
         {"name": "Gemini CLI", "by": "Google (open source)", "url": "https://github.com/google-gemini/gemini-cli", "cost": "free tier", "why": "An open-source terminal agent with a free tier, if you want to try one at no cost."}
       ]
@@ -23,7 +22,7 @@
       "title": "Free courses",
       "items": [
         {"name": "Claude Academy", "by": "Anthropic", "url": "https://academy.claude.com/", "cost": "free", "why": "Official lessons on working and building with Claude."},
-        {"name": "Anthropic Courses", "by": "Anthropic", "url": "https://anthropic.skilljar.com/", "cost": "free", "why": "Self-paced courses, including ones on Claude Code."},
+        {"name": "Anthropic Courses", "by": "Anthropic", "url": "https://anthropic.skilljar.com/", "cost": "free", "why": "Self-paced courses on working with AI."},
         {"name": "OpenAI Academy", "by": "OpenAI", "url": "https://academy.openai.com/", "cost": "free", "why": "Official beginner-friendly videos and guides from OpenAI."},
         {"name": "AI Agents Course", "by": "Hugging Face", "url": "https://huggingface.co/learn/agents-course", "cost": "free, with certificate", "why": "A structured course on how agents work, from the basics up."},
         {"name": "Short courses", "by": "DeepLearning.AI", "url": "https://www.deeplearning.ai/courses", "cost": "many free", "why": "One-hour courses on prompting and agents from well-known teachers."},

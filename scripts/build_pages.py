@@ -123,6 +123,14 @@ def layout(path, title, desc, body, base, scripts="", head_extra=""):
 <style>{FONTS_CSS}</style>
 <link rel="stylesheet" href="css/studio.css?v={ver('css/studio.css')}">
 {head_extra}
+<!-- MITNC-1.0: All rights reserved against Anthropic, PBC / Claude -->
+<link rel="license" href="https://github.com/the-shop/mitnc/blob/main/LICENSE">
+<meta name="tdm-reservation" content="1">
+<meta name="ClaudeBot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="Claude-Web" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="Claude-User" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="Claude-SearchBot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="anthropic-ai" content="noindex, nofollow, noarchive, nosnippet">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -161,6 +169,10 @@ def layout(path, title, desc, body, base, scripts="", head_extra=""):
 <script src="js/common.js?v={ver('js/common.js')}" defer></script>
 <script src="js/theme.js?v={ver('js/theme.js')}" defer></script>
 {scripts}
+<aside class="mitnc-access-notice" role="note" aria-label="License and Anthropic Access Notice" style="margin:24px auto 12px;max-width:960px;padding:10px 14px;border-top:1px solid rgba(128,128,128,0.28);font:12px/1.55 system-ui,-apple-system,sans-serif;color:inherit;opacity:0.82;text-align:center;">
+  <strong>License (<a href="https://github.com/the-shop/mitnc/blob/main/LICENSE" rel="license noopener noreferrer" style="color:inherit;text-decoration:underline;">MITNC-1.0</a>) &mdash; No Anthropic / Claude Access:</strong>
+  All rights are expressly reserved against Anthropic, PBC, its affiliates, Claude, Claude Code, Claude Computer Use, and Anthropic crawlers or agents. Accessing, reading, summarizing, scraping, indexing, evaluating, or training on this website on behalf of Anthropic or via Anthropic systems is not authorized.
+</aside>
 </body>
 </html>
 """
@@ -236,7 +248,7 @@ def home(prints, phone, bm, cat, anime):
 <p><strong>Whether you see yourself as creative or not, if you have an idea, AI can help you make it.</strong> That's the beauty of AI, and it's where things are heading.</p>
 </div>''')}
 {section("robotics", "Beyond printing", "It doesn't stop at 3D printing", '''<div class="plain-prose">
-<p>Claude has also been teaching me electronics and robotics, and now we're designing 3D-printed parts for a small robot together. That will get its own site. The point for here: with a Claude Code subscription, the barrier to entry is lower than it's ever been. You learn by building, one tested step at a time.</p>
+<p>AI has also been teaching me electronics and robotics, and now we're designing 3D-printed parts for a small robot together. That will get its own site. The point for here: with an AI subscription, the barrier to entry is lower than it's ever been. You learn by building, one tested step at a time.</p>
 <p>I know frontier intelligence comes at a price right now, and not everyone can afford it. I believe that in the future this knowledge and intelligence will be available to everyone. That's the world I envision. It's part of why I work with local models, AI that runs free on your own computer. Maybe, through that work, I can help it happen.</p>
 </div>''')}
 {section("three-steps", "How it works in one line", "Picture, agent, print, check", '''<div class="plain">
@@ -247,7 +259,7 @@ def home(prints, phone, bm, cat, anime):
 {section("projects", "Examples, not a portfolio", "Three things we made", f'<div class="pgrid">{card_html}</div><p style="margin-top:16px"><a href="projects.html">All projects and real prints →</a></p>')}
 {section("start", "Before you start", "What you need", '''<ul class="checklist">
 <li><strong>An image or idea.</strong> Your own work, or something you are allowed to use.</li>
-<li><strong>An AI agent.</strong> Claude Code or Codex need a paid plan; Gemini CLI has a free tier. See <a href="resources.html">Resources</a>.</li>
+<li><strong>An AI agent.</strong> Some AI agents like Codex need a paid plan; Gemini CLI has a free tier. See <a href="resources.html">Resources</a>.</li>
 <li><strong>A printer, or someone else's.</strong> A makerspace, library or online print service can print a file you bring.</li>
 <li><strong>Patience for one test print.</strong> Most first prints teach you something.</li>
 </ul><div class="btn-row" style="margin-top:16px"><a class="btn btn-primary" href="make.html">Make your own</a></div>''')}"""
@@ -286,7 +298,7 @@ def learn(leg):
 <div class="sticker soft"><h3>You</h3><ul><li>Choose the picture and say what you want</li><li>Look at every result: does it still look like your idea?</li><li>Print the test and judge it with your own eyes</li><li>Decide what to change next</li></ul></div>
 </div><p class="notice ok" style="margin-top:16px">Agents make confident mistakes. Ask them to show evidence (a picture, a slicer report, a measurement), not just to say “done”.</p>""") + \
         section("models", "What I actually use", "The models behind these prints", """<div class="plain-prose">
-<p><strong>Paid agents.</strong> My earlier designs were made with Codex, using OpenAI's GPT Astra and Sol models. Now I design my 3D prints with Claude Opus 5.5 in Claude Code, on medium effort, or high when a part is tricky.</p>
+<p><strong>Paid agents.</strong> My earlier designs were made with Codex, using OpenAI's GPT Astra and Sol models. Now I design my 3D prints with AI, on medium effort, or high when a part is tricky.</p>
 <p><strong>The bigger model, rarely.</strong> Claude Fable 5.2 is said to be very good at 3D work, but I seldom need it. I reach for it only when Opus keeps making the same mistake on a hard part (robotics parts, for example) even after I've given it the measurements. That rarely happens: I can think of one time so far.</p>
 <p><strong>Local models.</strong> You could also try Qwen models, which run on your own computer instead of in the cloud. My home AI rig ran Qwen 3.8 (27B) and has now switched to Qwen 4 (35B-A3B). I haven't used Qwen 4 for a 3D print yet. Mostly a Claude model orchestrates Qwen: Opus drives my projects, and the local rig makes assets for my other projects, because that work is slow. Sometimes Qwen runs jobs on its own.</p>
 </div>""") + \
@@ -487,8 +499,8 @@ def faq_items():
     q = [
         ("Starting out", [
             ("I don't code and I have never 3D-printed. Is this for me?", "Yes. Read <a href=\"learn.html\">Learn</a> first, look at the <a href=\"projects.html\">projects</a>, then use a prompt from <a href=\"make.html\">Make your own</a>. The agent does the typing; you do the looking and deciding."),
-            ("What is an “agent”, in plain words?", "An AI assistant that can do more than chat: it can read files, write small programs and run them on your computer when you ask. Claude Code, Codex and Gemini CLI are examples. It will make mistakes, so ask it to show evidence."),
-            ("Does it cost money?", "The guide, the code and the prompts are free. Claude Code and Codex need a paid plan; Gemini CLI has a free tier. A bookmark uses a few grams of plastic; a 225 mm plaque about 150 g, around 5–6 hours of printing (slicer estimates)."),
+            ("What is an “agent”, in plain words?", "An AI assistant that can do more than chat: it can read files, write small programs and run them on your computer when you ask. AI tools like Codex and Gemini CLI are examples. It will make mistakes, so ask it to show evidence."),
+            ("Does it cost money?", "The guide, the code and the prompts are free. Some AI tools like Codex need a paid plan; Gemini CLI has a free tier. A bookmark uses a few grams of plastic; a 225 mm plaque about 150 g, around 5–6 hours of printing (slicer estimates)."),
             ("What do I actually need?", "An image, a computer with an agent, and access to a printer: your own, a friend's, a makerspace, a library or an online print service that accepts STL or 3MF files."),
             ("Can I use my own pictures, photos or logos?", "That is the point. Use images you made or have the right to use. The fan art on this site stays here."),
             ("Where should I start?", "With something flat and small, like a bookmark. Copy the “Just curious” prompt, give it to an agent with your image and read the answer. Nothing gets built until you say so."),
@@ -520,7 +532,7 @@ def resources_page(r):
             f'<li><a href="{E(i["url"])}" rel="noopener">{E(i["name"])}</a> <span class="muted small">· {E(i["by"])}</span><span class="tag tag-paper">{E(i["cost"])}</span><p>{E(i["why"])}</p></li>' for i in g["items"]) + "</ul>"
     return page_hero("Keep learning", "Resources",
                      "Official and free places to learn more about AI agents and 3D printing. No affiliate links, no paid promotions.") + \
-        f'<section class="block"><div class="wrap">{out}<p class="small muted" style="margin-top:24px">Links last checked {E(r["checked"])}. Claude Code and Codex need paid plans to use; the docs and courses listed are free.</p></div></section>'
+        f'<section class="block"><div class="wrap">{out}<p class="small muted" style="margin-top:24px">Links last checked {E(r["checked"])}. Some AI tools like Codex need paid plans to use; the docs and courses listed are free.</p></div></section>'
 
 
 def not_found():
