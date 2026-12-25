@@ -87,15 +87,17 @@ export async function createViewer({ canvas, onStatus }) {
 
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (!w || !h) return;
+    if (!w || !h) return false;
     const dpr = Math.min(devicePixelRatio, 2);
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      return true;
     }
+    return false;
   }
-  new ResizeObserver(resize).observe(canvas);
+  new ResizeObserver(() => { if (resize()) render(); }).observe(canvas);
 
   function fitDistance() {
     const fov = THREE.MathUtils.degToRad(camera.fov);
@@ -152,7 +154,7 @@ export async function createViewer({ canvas, onStatus }) {
     while (cache.size > MAX_CACHED) {
       const [k, v] = cache.entries().next().value;
       if (k === current) break;
-      v.forEach(g => g.dispose()); cache.delete(k);
+      v.forEach(g => { g.dispose(); }); cache.delete(k);
     }
   }
 
@@ -183,7 +185,7 @@ export async function createViewer({ canvas, onStatus }) {
       evict();
     }
     if (token !== loadToken) return;
-    meshes.forEach(m => group.remove(m));
+    meshes.forEach(m => { group.remove(m); });
     const colours = spec.colours || DEFAULTS;
     meshes = geos.map((geo, i) => { const m = new THREE.Mesh(geo, material(colours[i] || DEFAULTS[i] || '#cccccc')); group.add(m); return m; });
     parts = geos.map((geo, i) => ({ label: spec.parts[i].label, geo, triangles: geo.index ? geo.index.count / 3 : geo.getAttribute('position').count / 3 }));
@@ -208,20 +210,55 @@ export async function createViewer({ canvas, onStatus }) {
   }
 
   // ---------- render loop ----------
-  let rafPending = false;
+  let rafPending = 0, tickId = 0, interacting = false, inTick = false;
   function render() {
-    if (rafPending) return;
-    rafPending = true;
-    requestAnimationFrame(() => { rafPending = false; resize(); renderer.render(scene, camera); });
+    if (document.hidden || rafPending) return;
+    rafPending = requestAnimationFrame(() => {
+      rafPending = 0;
+      if (document.hidden) return;
+      resize();
+      renderer.render(scene, camera);
+    });
+  }
+  function scheduleTick() {
+    if (document.hidden || tickId) return;
+    tickId = requestAnimationFrame(tick);
+  }
+  function stopLoops() {
+    interacting = false;
+    if (tickId) { cancelAnimationFrame(tickId); tickId = 0; }
+    if (rafPending) { cancelAnimationFrame(rafPending); rafPending = 0; }
   }
   function tick() {
-    if (spin && !reduceMotion) group.rotation.y += 0.004;
+    tickId = 0;
+    if (document.hidden) return;
+    const spinning = spin && !reduceMotion;
+    if (spinning) group.rotation.y += 0.004;
+    inTick = true;
     const moved = controls.update();
-    if (moved || spin) renderer.render(scene, camera);
-    requestAnimationFrame(tick);
+    inTick = false;
+    if (moved || spinning) {
+      resize();
+      renderer.render(scene, camera);
+    }
+    if (spinning || moved || interacting) scheduleTick();
   }
-  controls.addEventListener('change', render);
-  tick();
+  controls.addEventListener('start', () => { interacting = true; scheduleTick(); });
+  controls.addEventListener('end', () => { interacting = false; scheduleTick(); });
+  controls.addEventListener('change', () => {
+    if (inTick) return;
+    if (controls.enableDamping) scheduleTick();
+    render();
+  });
+  canvas.addEventListener('wheel', scheduleTick, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopLoops();
+    } else {
+      render();
+      if ((spin && !reduceMotion) || interacting) scheduleTick();
+    }
+  });
 
   // keyboard: arrows rotate, +/- zoom, 0 reset
   canvas.addEventListener('keydown', e => {
@@ -246,7 +283,7 @@ export async function createViewer({ canvas, onStatus }) {
   return {
     load, loadParts, setView, setColors, showStand, render,
     get parts() { return parts; },
-    setSpin(on) { spin = on; render(); },
+    setSpin(on) { spin = Boolean(on); if (spin && !reduceMotion) scheduleTick(); render(); },
     setGroupRotation(y) { group.rotation.y = y; render(); },
     get currentId() { return current; },
   };
