@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>LoveSpark 3D Asset &amp; FF7R Character Inspector</title>
+  <meta name="description" content="100% offline luxury obsidian and champagne-gold WebGL2 3D GLB/VRM asset and character inspector workbench with 85mm portrait optics, L3 mesh audit, render debug shaders, studio lighting rigs, and 4-angle PNG contact sheet export.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/inspector.css">
+</head>
+<body>
+  <div class="shell" id="inspector-shell">
+    <header class="studio-header" id="studio-header">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">✦</div>
+        <div class="brand-titles">
+          <h1 class="brand-title">LOVESPARK 3D INSPECTOR</h1>
+          <p class="brand-subtitle">Offline WebGL2 · GLB / VRM Look-Dev &amp; L3 Mesh Audit</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="subject-strip" role="group" aria-label="Built-in calibrated reference meshes">
+          <button type="button" class="btn is-active" data-subject="craniofacial-bust" aria-pressed="true">Craniofacial Bust</button>
+          <button type="button" class="btn" data-subject="cloth-mantle" aria-pressed="false">Draped Mantle</button>
+          <button type="button" class="btn" data-subject="hard-surface-benchmark" aria-pressed="false">Look-Dev Ball</button>
+        </div>
+
+        <div class="action-strip">
+          <button type="button" class="btn btn-outline-gold" id="btn-load-glb">Load GLB / VRM</button>
+          <button type="button" class="btn btn-gold" id="btn-contact-sheet">4-Angle PNG</button>
+          <input type="file" id="glb-file-input" accept=".glb,.gltf,.vrm" hidden>
+        </div>
+      </div>
+    </header>
+
+    <main class="workbench" id="inspector-workbench">
+      <section class="stage-col" aria-label="Interactive WebGL2 3D viewport">
+        <div class="viewport-card" id="viewport-card">
+          <canvas id="viewport-canvas" aria-label="Interactive 3D asset turntable canvas"></canvas>
+
+          <div class="hud-top">
+            <div class="hud-pill">
+              <span class="hud-subject" id="hud-subject-name">Craniofacial Bust</span>
+              <span class="status-badge" id="hud-status-badge" data-status="pass">L3 PASS</span>
+            </div>
+            <div class="hud-pill">
+              <span class="hud-fps" id="hud-fps">60 FPS</span>
+            </div>
+          </div>
+
+          <div class="hud-bottom">
+            <div class="hud-pill hud-mono" id="hud-camera-meta">85mm (16.1°) · 3/4 Hero · PBR Lit · Fashion 3-Pt</div>
+            <div class="hud-pill hud-mono hud-drop-hint">Drop .GLB / .VRM</div>
+          </div>
+
+          <div class="drop-overlay" id="drop-overlay" hidden>
+            <p class="drop-overlay-title">DROP LOCAL GLB / GLTF / VRM</p>
+            <p class="drop-overlay-sub">Runs instant offline binary L3 audit + Meshopt decoding + morph target extraction</p>
+          </div>
+        </div>
+
+        <div class="camera-deck" id="camera-deck">
+          <div class="deck-row">
+            <span class="deck-label">Studio Inspection Views</span>
+            <div class="view-grid" role="group" aria-label="Camera angle presets">
+              <button type="button" class="btn" data-view="front" aria-pressed="false">Front 0°</button>
+              <button type="button" class="btn is-active" data-view="threeQuarter" aria-pressed="true">3/4 Hero</button>
+              <button type="button" class="btn" data-view="leftProfile" aria-pressed="false">90° Profile</button>
+              <button type="button" class="btn" data-view="rear" aria-pressed="false">Rear 180°</button>
+              <button type="button" class="btn" data-view="submental" aria-pressed="false">Submental</button>
+            </div>
+          </div>
+
+          <div class="deck-row">
+            <span class="deck-label">Portrait Optics &amp; Turntable</span>
+            <div class="lens-grid" role="group" aria-label="Camera focal length and turntable controls">
+              <button type="button" class="btn" data-lens="100" aria-pressed="false">100mm</button>
+              <button type="button" class="btn is-active" data-lens="85" aria-pressed="true">85mm</button>
+              <button type="button" class="btn" data-lens="50" aria-pressed="false">50mm</button>
+              <button type="button" class="btn" data-lens="35" aria-pressed="false">35mm</button>
+              <button type="button" class="btn is-active" id="btn-turntable" aria-pressed="true">Spin: On</button>
+              <button type="button" class="btn" id="btn-reset-view">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector-col" id="inspector-panel" aria-label="Technical art audit and look-dev controls">
+        <section class="panel-card audit-card" id="audit-card" aria-labelledby="audit-heading">
+          <div class="panel-head">
+            <h2 class="panel-title" id="audit-heading">L3 Mesh &amp; GLB Audit</h2>
+            <span class="status-badge" id="audit-status-badge" data-status="pass">L3 PASS</span>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <span class="metric-k">Triangles</span>
+              <span class="metric-v" id="metric-tris">—</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-k">Vertices</span>
+              <span class="metric-v" id="metric-verts">—</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-k">Mesh / Mat</span>
+              <span class="metric-v" id="metric-meshes">—</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-k">Textures</span>
+              <span class="metric-v" id="metric-textures">—</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-k">Bones</span>
+              <span class="metric-v" id="metric-bones">—</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-k">Bounds (W×H×D)</span>
+              <span class="metric-v" id="metric-bounds">—</span>
+            </div>
+          </div>
+
+          <div class="checks-grid" id="audit-checks-grid"></div>
+          <div class="audit-alert" id="audit-alert-box" hidden role="status"></div>
+        </section>
+
+        <section class="panel-card debug-card" id="debug-card" aria-labelledby="debug-heading">
+          <div class="panel-head">
+            <h2 class="panel-title" id="debug-heading">Render Debug Modes</h2>
+            <span class="meta-tag">WEBGL2 SHADERS</span>
+          </div>
+
+          <div class="control-grid-2" role="group" aria-label="Shading debug mode">
+            <button type="button" class="btn is-active" data-mode="pbr" aria-pressed="true">PBR Lit</button>
+            <button type="button" class="btn" data-mode="clay" aria-pressed="false">MatCap Clay</button>
+            <button type="button" class="btn" data-mode="normals" aria-pressed="false">World Normals</button>
+            <button type="button" class="btn" data-mode="roughmetal" aria-pressed="false">Rough / Metal</button>
+          </div>
+
+          <div class="overlay-divider" role="group" aria-label="Diagnostic geometry overlays">
+            <button type="button" class="btn" id="btn-wireframe" aria-pressed="false">Wireframe Overlay</button>
+            <button type="button" class="btn" id="btn-skeleton" aria-pressed="false">Skeleton Bones</button>
+          </div>
+        </section>
+
+        <section class="panel-card lighting-card" id="lighting-card" aria-labelledby="lighting-heading">
+          <div class="panel-head">
+            <h2 class="panel-title" id="lighting-heading">Studio Lighting Rigs</h2>
+            <span class="meta-tag">PMREM OFFLINE</span>
+          </div>
+
+          <div class="control-grid-2" role="group" aria-label="Studio lighting environment">
+            <button type="button" class="btn is-active" data-rig="fashion" aria-pressed="true">Fashion 3-Point</button>
+            <button type="button" class="btn" data-rig="golden" aria-pressed="false">Golden Hour</button>
+            <button type="button" class="btn" data-rig="penthouse" aria-pressed="false">Penthouse Twilight</button>
+            <button type="button" class="btn" data-rig="macbeth" aria-pressed="false">Neutral Macbeth</button>
+          </div>
+
+          <div class="exposure-row">
+            <div class="morph-row-head">
+              <label for="exposure-slider" class="morph-name">Exposure (ACES Filmic)</label>
+              <span class="morph-val" id="exposure-val">1.12 EV</span>
+            </div>
+            <input type="range" id="exposure-slider" class="morph-range" min="0.60" max="1.80" step="0.02" value="1.12">
+          </div>
+        </section>
+
+        <section class="panel-card morphs-card" id="morphs-card" aria-labelledby="morphs-heading">
+          <div class="panel-head">
+            <h2 class="panel-title" id="morphs-heading">Morph Targets / Blendshapes</h2>
+            <div class="panel-meta-group">
+              <span class="meta-tag" id="morph-count-tag">0 ACTIVE</span>
+              <button type="button" class="btn btn-micro" id="btn-reset-morphs">Reset</button>
+            </div>
+          </div>
+          <div class="morphs-list" id="morph-sliders-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="studio-footer" id="studio-footer">
+      <div class="shortcut-strip">
+        <span><kbd>1</kbd>–<kbd>5</kbd> Angle Snaps</span>
+        <span><kbd>W</kbd> Wireframe</span>
+        <span><kbd>B</kbd> Bones</span>
+        <span><kbd>Space</kbd> Spin</span>
+        <span><kbd>R</kbd> Frame</span>
+      </div>
+      <div>
+        <span>100% Offline Vendored Three.js r170 · Zero CDN · </span>
+        <a class="footer-link" href="../index.html">Back to 3D Agentic Studio</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="studio-toast" id="studio-toast" hidden role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
